@@ -1,19 +1,19 @@
 # 새벽 MVP 목록
 
-hermes-a1의 새벽 MVP 봇(`nightly-mvp`)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-05 14:58 KST
+hermes-a1의 새벽 MVP 봇(`nightly-mvp`)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-05 16:01 KST
 
 - 앱 5개 (완성 4 · 실패 1) · 보관 1개
 - 실행 7회 · 코드 9,409줄 · 테스트 85개
 - 보관하지 않은 앱은 마지막 작업 뒤 약 45일이 지나면 서버에서 정리됩니다.
-- 데모는 GitHub Pages에서 바로 열립니다: https://jeiel85.github.io/mvp-list/
+- 데모는 보관해서 공개 저장소로 올라간 앱만 있습니다(각 저장소의 GitHub Pages).
 
 | 날짜 | 앱 | 상태 | 작업 횟수 | 코드(줄) | 테스트 | 최근 작업: 된 것 / 남은 것 | 링크 |
 |---|---|---|---|---|---|---|---|
-| 2026-12-05 | [사진입체 스튜디오](#parallax-photo-studio) | 진행 중 (~2027-01-20 정리) | 1 | 2,114 | 18 | 7 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-05-parallax-photo-studio/) |
-| 2026-12-03 | [뜨개차트](#knit-chart-studio) | 보관 | 3 | 3,198 | 35 | 6 / 3 | [데모](https://jeiel85.github.io/mvp-list/2026-12-03-knit-chart-studio/) · [저장소](https://github.com/jeiel85/mvp-knit-chart-studio) |
+| 2026-12-05 | [사진입체 스튜디오](#parallax-photo-studio) | 진행 중 (~2027-01-20 정리) | 1 | 2,114 | 18 | 7 / 6 | - |
+| 2026-12-03 | [뜨개차트](#knit-chart-studio) | 보관 | 3 | 3,198 | 35 | 6 / 3 | [데모](https://jeiel85.github.io/mvp-knit-chart-studio/) · [저장소](https://github.com/jeiel85/mvp-knit-chart-studio) |
 | 2026-12-02 | [슬롭린트](#slop-lint) | 실패 | 0 | 191 | - | 0 / 0 | - |
-| 2026-12-01 | [살림장부](#pocket-ledger) | 진행 중 (~2027-01-16 정리) | 1 | 1,794 | 18 | 9 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01_231340-pocket-ledger/) |
-| 2026-12-01 | [보표런](#sight-reading-sprint) | 진행 중 (~2027-01-16 정리) | 2 | 2,112 | 14 | 3 / 0 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01-sight-reading-sprint/) |
+| 2026-12-01 | [살림장부](#pocket-ledger) | 진행 중 (~2027-01-16 정리) | 1 | 1,794 | 18 | 9 / 6 | - |
+| 2026-12-01 | [보표런](#sight-reading-sprint) | 진행 중 (~2027-01-16 정리) | 2 | 2,112 | 14 | 3 / 0 | - |
 
 <a id="parallax-photo-studio"></a>
 ## 사진입체 스튜디오 (`parallax-photo-studio`)
