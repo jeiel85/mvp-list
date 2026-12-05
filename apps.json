@@ -1,0 +1,259 @@
+[
+ {
+  "date": "2026-12-01",
+  "dir": "2026-12-01-sight-reading-sprint",
+  "slug": "sight-reading-sprint",
+  "title": "보표런",
+  "one_liner": "피아노 입문자가 화면 악보를 보고 건반을 눌러 60초 동안 얼마나 정확하게 읽는지 매일 연습하는 웹 앱",
+  "target_user": "악보 읽기가 느린 피아노 입문자와 독학생",
+  "monetization": "기본 음계 외에 조표·리듬·덧줄 난이도별 악보 팩을 1회 결제로 해금. 독학 피아노 학습자는 이미 교재와 앱에 소액을 지출하는 습관이 있어 전환 장벽이 낮습니다.",
+  "source": "https://piano.alexitc.com",
+  "inspired_by": "Show HN: Web app to practice piano from a MIDI file",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": null,
+    "job": null,
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   },
+   {
+    "run": "2026-12-01_170719",
+    "job": "improve",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-01 16:13 nightly MVP 2026-12-01: sight-reading-sprint",
+   "2026-12-01 17:11 MVP 2026-12-01_170719 (improve): sight-reading-sprint"
+  ],
+  "files": 8,
+  "code_lines": 2112,
+  "tests": "14",
+  "test_summary": "14 tests passed; browser smoke loadErrors [] clickErrors []",
+  "done": [
+   "연습 시작 버튼 위에 오늘 날짜로 기록된 연습 횟수를 표시",
+   "연습을 마쳐 기록이 저장되거나 기록을 지우면 오늘 연습 횟수가 바로 갱신됨",
+   "오늘 연습 횟수를 세는 순수 함수 countSessionsOn과 단위 테스트 추가"
+  ],
+  "not_done": [],
+  "next": [
+   "오늘 연습 횟수를 주간 연습 횟수와 함께 보여 주는 요약 카드 추가",
+   "자정이 지나도 열린 화면에서 오늘 날짜와 횟수가 자동으로 갱신되게 하기",
+   "연습 횟수와 정확도 추이를 함께 보는 간단한 주간 그래프 추가"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-16",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-01-sight-reading-sprint/"
+ },
+ {
+  "date": "2026-12-01",
+  "dir": "2026-12-01_231340-pocket-ledger",
+  "slug": "pocket-ledger",
+  "title": "살림장부",
+  "one_liner": "수입과 지출을 빠르게 적고 이번 달 합계와 남은 잔액을 한눈에 확인하는 가계부.",
+  "target_user": "가입과 스프레드시트가 부담스러운 1인 가구·학생·사회초년생처럼 매일 씀씀이를 간단히 기록하고 싶은 사람",
+  "monetization": "무료 기본 장부에 월별 요약 리포트, 색상 테마, CSV 내보내기 같은 부가 기능을 1회 결제(약 3,000~5,000원)로 판매한다. 기록을 오래 쌓는 사용자일수록 백업·내보내기 수요가 크고, 서버 없이 브라우저에 저장해 운영 비용이 거의 없어 현실적이다.",
+  "source": "owner",
+  "inspired_by": "주인님 요청",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-01_231340",
+    "job": "new",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-01 23:24 MVP 2026-12-01_231340 (new): pocket-ledger"
+  ],
+  "files": 6,
+  "code_lines": 1794,
+  "tests": "18",
+  "test_summary": "18 tests passed; browser smoke loadErrors=[] clickErrors=[]",
+  "done": [
+   "지출·수입 기록 추가 (금액, 카테고리, 날짜, 선택 메모)",
+   "전체 잔액과 선택한 달의 수입·지출·순액 요약",
+   "월·카테고리 필터로 기록 탐색",
+   "기록 수정·삭제와 즉시 재계산",
+   "localStorage 저장으로 새로고침 후에도 유지",
+   "CSV 내보내기 (BOM 포함, 엑셀 한글 호환)",
+   "입력 검증과 필드별 한국어 오류 메시지",
+   "휴대폰 우선 반응형 레이아웃, 빈 상태, 키보드 접근성",
+   "순수 로직 모듈과 node:test 단위 테스트 18개"
+  ],
+  "not_done": [
+   "서버 동기화·기기 간 백업 없음 (브라우저 저장 공간을 지우면 데이터가 사라짐)",
+   "예산 설정, 반복 지출, 목표 저축, 그래프 리포트 없음",
+   "카테고리를 사용자가 직접 추가·수정할 수 없음",
+   "요약 합계는 월 필터만 반영하고 카테고리 필터는 목록에만 적용됨",
+   "CSV 가져오기, 다중 통화, 공유 기능 없음",
+   "서비스 워커 기반 설치형 오프라인 앱(PWA)은 아님"
+  ],
+  "next": [
+   "월별 카테고리 지출 그래프와 전월 대비 리포트를 유료 부가 기능으로 붙이기",
+   "CSV 가져오기·내보내기와 브라우저 백업 파일을 묶어 데이터 이전 불안을 줄이기",
+   "예산 알림과 반복 지출 자동 기록을 추가해 매일 다시 열어 보는 습관을 만들기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-16",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-01_231340-pocket-ledger/"
+ },
+ {
+  "date": "2026-12-02",
+  "dir": "2026-12-02-slop-lint",
+  "slug": "slop-lint",
+  "title": "슬롭린트",
+  "one_liner": "AI가 쓴 글을 붙여넣으면 상투적 표현과 기계적인 문장을 짚어 주고, 한 번에 자연스럽게 고칠 수 있게 해 줍니다.",
+  "target_user": "AI로 초안을 쓰고 퇴고에 시간을 쓰는 마케터, 에디터, 비영어권 실무자",
+  "monetization": "브랜드 보이스 규칙 팩과 리포트 내보내기를 약 $9 1회 결제로 판매. 매일 퇴고하는 실무자는 반복 사용하므로 자기만의 규칙을 저장하고 공유하는 기능에 지불할 이유가 있다.",
+  "source": "https://draftmux.raine.dev/",
+  "inspired_by": "Show HN: A GUI for polishing the text your coding agent writes",
+  "state": "실패",
+  "fail_reason": "구현 실패 (app/index.html이 만들어지지 않음)",
+  "runs": [],
+  "commits": [],
+  "files": 1,
+  "code_lines": 191,
+  "tests": "-",
+  "test_summary": "",
+  "done": [],
+  "not_done": [],
+  "next": [],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-17",
+  "demo": null
+ },
+ {
+  "date": "2026-12-03",
+  "dir": "2026-12-03-knit-chart-studio",
+  "slug": "knit-chart-studio",
+  "title": "뜨개차트",
+  "one_liner": "이름이나 문구를 입력하면 뜨개·십자수용 픽셀 도안과 단별 코 안내를 만들어 주는 도구",
+  "target_user": "선물용 니트나 십자수를 직접 뜨는 취미 뜨개인과 소규모 핸드메이드 판매자",
+  "monetization": "고해상도 인쇄용 도안과 추가 서체·팔레트를 1회 결제로 해금한다. Etsy와 Ravelry에서 개인 맞춤 도안이 꾸준히 유료로 거래되는 점이 근거다.",
+  "source": "https://artspark.ai/knit",
+  "inspired_by": "Show HN: Type anything, knit a real sweater",
+  "state": "보관",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-03",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   },
+   {
+    "run": "2026-12-03_144133",
+    "job": "improve",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   },
+   {
+    "run": "2026-12-04",
+    "job": "improve",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-03 02:25 MVP 2026-12-03 (trend): knit-chart-studio",
+   "2026-12-03 14:50 MVP 2026-12-03_144133 (improve): knit-chart-studio",
+   "2026-12-04 02:11 MVP 2026-12-04 (improve): knit-chart-studio"
+  ],
+  "files": 8,
+  "code_lines": 3198,
+  "tests": "35",
+  "test_summary": "35 tests passed with node --test app/; browser smoke loadErrors=[] and clickErrors=[] at 375px",
+  "done": [
+   "십자수 모드에 실 가닥 수(1·2·3가닥) 선택을 추가하고 실 소요량 계산에 반영",
+   "실 소요량 여유분을 10~20%에서 조절할 수 있게 하고 전체·색별 미터에 반영",
+   "프로젝트 저장 데이터에 가닥 수와 여유분을 함께 저장하고 불러오기에서도 복원",
+   "저장 목록에 만들 것, 선택한 게이지·카운트, 가닥 수, 가로 코 수를 표시",
+   "도안·통계·색 범례·단별 안내를 함께 인쇄하는 인쇄 버튼과 인쇄용 스타일 추가",
+   "바뀐 계산과 저장 데이터에 대한 node:test 테스트 추가"
+  ],
+  "not_done": [
+   "인쇄는 브라우저 인쇄 기능을 쓰므로 A4 다중 페이지 자동 분할이나 PDF 전용 레이아웃은 아직 없음",
+   "이전에 저장한 프로젝트에는 가닥 수·여유분이 없어 기본값(2가닥, 10%)으로 불러온 뒤 다시 저장해야 함",
+   "여유분은 추정 미터에 일괄 적용되며 실 브랜드·장력·색별 손실 차이까지 보정하지는 않음"
+  ],
+  "next": [
+   "인쇄물을 A4 여러 장으로 나누고 페이지마다 도안 조각과 범례를 반복 배치하기",
+   "실 브랜드·굵기별 미터 환산 보정값을 고르게 해 소요량 추정을 더 정확하게 만들기",
+   "저장한 프로젝트 카드에 가닥 수·여유분과 완성 치수 미리보기를 함께 보여 주기"
+  ],
+  "kept": true,
+  "repo": "https://github.com/jeiel85/mvp-knit-chart-studio",
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-03-knit-chart-studio/"
+ },
+ {
+  "date": "2026-12-05",
+  "dir": "2026-12-05-parallax-photo-studio",
+  "slug": "parallax-photo-studio",
+  "title": "사진입체 스튜디오",
+  "one_liner": "정지 사진 한 장에 깊이를 칠하고 짧은 패럴랙스 루프 영상으로 내려받을 수 있습니다.",
+  "target_user": "제품 사진과 인물 사진으로 릴스·틱톡·랜딩페이지용 짧은 모션 클립을 만드는 프리랜서 디자이너와 1인 셀러",
+  "monetization": "워터마크 없는 1080p 내보내기와 모션 프리셋 팩을 1회 구매(약 6달러)로 판매합니다. 디자이너들은 이미 LUT·프리셋 팩에 돈을 쓰고, 내보내기 직전이 가장 자연스러운 결제 지점이기 때문입니다.",
+  "source": "https://github.com/antfu/img-auto-parallax",
+  "inspired_by": "antfu/img-auto-parallax",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-05",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-05 02:22 MVP 2026-12-05 (trend): parallax-photo-studio"
+  ],
+  "files": 6,
+  "code_lines": 2114,
+  "tests": "18",
+  "test_summary": "18 tests passed · browser smoke 16/16 buttons with 0 load/click errors · sample→depth edit→preset→save/load→WebM export flow passed",
+  "done": [
+   "드래그 앤 드롭·파일 선택 사진 업로드와 캔버스 렌더링, 전 과정 클라이언트 사이드 처리",
+   "밝기와 세로 위치를 이용한 자동 깊이 추정 및 근거리/원거리 붓 깊이 편집",
+   "움직임 크기·방향·루프 길이를 조절하는 실시간 패럴랙스 미리보기",
+   "MediaRecorder 기반 WebM 루프 내보내기, 무료 워터마크와 프로 데모 제거 토글",
+   "프로젝트(사진+깊이+설정)와 모션 프리셋의 localStorage 저장·불러오기·삭제",
+   "샘플 사진 즉시 생성으로 바로 체험 가능",
+   "모바일 우선 반응형 UI, 한국어 안내·검증 메시지, 키보드 포커스, 오프라인 동작"
+  ],
+  "not_done": [
+   "깊이 추정이 AI 모델이 아니라 밝기·세로 위치 기반 휴리스틱이라 복잡한 사진은 붓 보정이 필요합니다.",
+   "붓 실행 취소/다시 실행과 브러시 커서 미리보기가 없습니다.",
+   "여러 프로젝트 관리, 프로젝트 이름 지정, 내보내기 해상도 선택이 없습니다.",
+   "워터마크 제거는 실제 결제가 아닌 로컬 데모 토글입니다.",
+   "Safari 등 MediaRecorder를 지원하지 않는 브라우저에서는 WebM 내보내기가 되지 않습니다.",
+   "localStorage 용량이 부족하면 프로젝트 저장이 실패할 수 있습니다."
+  ],
+  "next": [
+   "깊이 추정을 온디바이스 경량 모델로 업그레이드하고 붓 undo/redo와 브러시 커서를 추가하기",
+   "1080p/4K 해상도 선택과 워터마크 제거 유료 라이선스(결제·복원)를 붙이기",
+   "프리셋 팩 판매, 여러 프로젝트 관리, 릴스·틱톡용 세로/정사각 비율 템플릿을 제공하기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-20",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-05-parallax-photo-studio/"
+ }
+]
