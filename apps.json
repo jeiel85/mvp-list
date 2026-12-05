@@ -9,7 +9,7 @@
   "monetization": "기본 음계 외에 조표·리듬·덧줄 난이도별 악보 팩을 1회 결제로 해금. 독학 피아노 학습자는 이미 교재와 앱에 소액을 지출하는 습관이 있어 전환 장벽이 낮습니다.",
   "source": "https://piano.alexitc.com",
   "inspired_by": "Show HN: Web app to practice piano from a MIDI file",
-  "state": "진행 중",
+  "state": "보관",
   "fail_reason": "",
   "runs": [
    {
@@ -46,10 +46,10 @@
    "자정이 지나도 열린 화면에서 오늘 날짜와 횟수가 자동으로 갱신되게 하기",
    "연습 횟수와 정확도 추이를 함께 보는 간단한 주간 그래프 추가"
   ],
-  "kept": false,
-  "repo": null,
-  "prune_after": "2027-01-16",
-  "demo": null
+  "kept": true,
+  "repo": "https://github.com/jeiel85/mvp-sight-reading-sprint",
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-sight-reading-sprint/"
  },
  {
   "date": "2026-12-01",
@@ -61,7 +61,7 @@
   "monetization": "무료 기본 장부에 월별 요약 리포트, 색상 테마, CSV 내보내기 같은 부가 기능을 1회 결제(약 3,000~5,000원)로 판매한다. 기록을 오래 쌓는 사용자일수록 백업·내보내기 수요가 크고, 서버 없이 브라우저에 저장해 운영 비용이 거의 없어 현실적이다.",
   "source": "owner",
   "inspired_by": "주인님 요청",
-  "state": "진행 중",
+  "state": "보관",
   "fail_reason": "",
   "runs": [
    {
@@ -103,10 +103,10 @@
    "CSV 가져오기·내보내기와 브라우저 백업 파일을 묶어 데이터 이전 불안을 줄이기",
    "예산 알림과 반복 지출 자동 기록을 추가해 매일 다시 열어 보는 습관을 만들기"
   ],
-  "kept": false,
-  "repo": null,
-  "prune_after": "2027-01-16",
-  "demo": null
+  "kept": true,
+  "repo": "https://github.com/jeiel85/mvp-pocket-ledger",
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-pocket-ledger/"
  },
  {
   "date": "2026-12-02",
@@ -211,7 +211,7 @@
   "monetization": "워터마크 없는 1080p 내보내기와 모션 프리셋 팩을 1회 구매(약 6달러)로 판매합니다. 디자이너들은 이미 LUT·프리셋 팩에 돈을 쓰고, 내보내기 직전이 가장 자연스러운 결제 지점이기 때문입니다.",
   "source": "https://github.com/antfu/img-auto-parallax",
   "inspired_by": "antfu/img-auto-parallax",
-  "state": "진행 중",
+  "state": "보관",
   "fail_reason": "",
   "runs": [
    {
@@ -251,9 +251,9 @@
    "1080p/4K 해상도 선택과 워터마크 제거 유료 라이선스(결제·복원)를 붙이기",
    "프리셋 팩 판매, 여러 프로젝트 관리, 릴스·틱톡용 세로/정사각 비율 템플릿을 제공하기"
   ],
-  "kept": false,
-  "repo": null,
-  "prune_after": "2027-01-20",
-  "demo": null
+  "kept": true,
+  "repo": "https://github.com/jeiel85/mvp-parallax-photo-studio",
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-parallax-photo-studio/"
  }
 ]
