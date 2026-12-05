@@ -1,20 +1,29 @@
 # 새벽 MVP 목록
 
-hermes-a1의 새벽 MVP 봇(`nightly-mvp`)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-05 17:06 KST
+hermes-a1의 새벽 MVP 봇(`nightly-mvp`)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-06 02:05 KST
 
-- 앱 6개 (완성 5 · 실패 1) · 보관 4개
+- 앱 7개 (완성 5 · 실패 2) · 보관 4개
 - 실행 8회 · 코드 11,118줄 · 테스트 85개
 - 보관하지 않은 앱은 마지막 작업 뒤 약 45일이 지나면 서버에서 정리됩니다.
 - 데모는 보관해서 공개 저장소로 올라간 앱만 있습니다(각 저장소의 GitHub Pages).
 
 | 날짜 | 앱 | 상태 | 작업 횟수 | 코드(줄) | 테스트 | 최근 작업: 된 것 / 남은 것 | 링크 |
 |---|---|---|---|---|---|---|---|
+| 2026-12-06 | [](#) | 실패 | 0 | 0 | - | 0 / 0 | - |
 | 2026-12-05 | [슬롭 검사기](#slop-lint) | 진행 중 (~2027-01-20 정리) | 1 | 1,709 | - | 9 / 6 | - |
 | 2026-12-05 | [사진입체 스튜디오](#parallax-photo-studio) | 보관 | 1 | 2,114 | 18 | 7 / 6 | [데모](https://jeiel85.github.io/mvp-parallax-photo-studio/) · [저장소](https://github.com/jeiel85/mvp-parallax-photo-studio) |
 | 2026-12-03 | [뜨개차트](#knit-chart-studio) | 보관 | 3 | 3,198 | 35 | 6 / 3 | [데모](https://jeiel85.github.io/mvp-knit-chart-studio/) · [저장소](https://github.com/jeiel85/mvp-knit-chart-studio) |
 | 2026-12-02 | [슬롭린트](#slop-lint) | 실패 | 0 | 191 | - | 0 / 0 | - |
 | 2026-12-01 | [살림장부](#pocket-ledger) | 보관 | 1 | 1,794 | 18 | 9 / 6 | [데모](https://jeiel85.github.io/mvp-pocket-ledger/) · [저장소](https://github.com/jeiel85/mvp-pocket-ledger) |
 | 2026-12-01 | [보표런](#sight-reading-sprint) | 보관 | 2 | 2,112 | 14 | 3 / 0 | [데모](https://jeiel85.github.io/mvp-sight-reading-sprint/) · [저장소](https://github.com/jeiel85/mvp-sight-reading-sprint) |
+
+<a id=""></a>
+##  (``)
+
+> 
+
+- **상태**: 실패 — 결과 파일 없음
+- **규모**: 파일 0개 · 코드 0줄 · 테스트 기록 없음
 
 <a id="slop-lint"></a>
 ## 슬롭 검사기 (`slop-lint`)

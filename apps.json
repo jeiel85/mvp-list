@@ -312,5 +312,31 @@
   "repo": null,
   "prune_after": "2027-01-20",
   "demo": null
+ },
+ {
+  "date": "2026-12-06",
+  "dir": "2026-12-06-",
+  "slug": "",
+  "title": "",
+  "one_liner": "",
+  "target_user": "",
+  "monetization": "",
+  "source": "",
+  "inspired_by": "",
+  "state": "실패",
+  "fail_reason": "결과 파일 없음",
+  "runs": [],
+  "commits": [],
+  "files": 0,
+  "code_lines": 0,
+  "tests": "-",
+  "test_summary": "",
+  "done": [],
+  "not_done": [],
+  "next": [],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-21",
+  "demo": null
  }
 ]
