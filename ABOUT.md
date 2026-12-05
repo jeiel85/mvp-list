@@ -1,12 +1,11 @@
 # 이 저장소
 
-- `README.md`, `apps.json`: 앱별 작업량 목록
-- `docs/`: 데모(GitHub Pages, https://jeiel85.github.io/mvp-list/)
+새벽 MVP 봇이 만든 앱의 목록과 작업량(`README.md`, `apps.json`)만 둡니다. 데모는 여기서 띄우지 않습니다.
+보관해서 공개 저장소(`jeiel85/mvp-<앱>`)로 올라간 앱은 그 저장소의 GitHub Pages가 데모이고, 목록은 그 주소로 링크합니다.
 
-모두 `scripts/build.py`가 hermes-a1 서버의 새벽 MVP 봇 기록으로 만듭니다. 직접 고치지 말고 서버에서 다시 만드세요.
+hermes-a1 서버에서 봇이 실행될 때마다 `mvp-list-sync.service`(hermes-setting `nightly-mvp/list-sync.sh`)가
+`scripts/build.py`로 다시 만들어 푸시합니다. 직접 고치지 마세요. 손으로 돌릴 때:
 
 ```bash
 cd ~/projects/mvp-list && python3 scripts/build.py && git add -A && git commit -m '목록 갱신' && git push
 ```
-
-공개 저장소입니다. 서버 주소(Tailscale)가 들어간 데모가 있으면 `build.py`가 멈추고 복사하지 않습니다.
