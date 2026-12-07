@@ -510,5 +510,60 @@
   "repo": null,
   "prune_after": "2027-01-22",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-07_180124-burst-photo-culler/"
+ },
+ {
+  "date": "2026-12-08",
+  "dir": "2026-12-08-rocket-stability-lab",
+  "slug": "rocket-stability-lab",
+  "title": "모형 로켓 설계실",
+  "one_liner": "부품을 조립해 모형 로켓을 설계하고 무게중심·압력중심 안정성과 예상 고도를 바로 확인할 수 있다.",
+  "target_user": "직접 모형 로켓을 만들어 발사하는 취미 개발자와 STEM 동아리 학생",
+  "monetization": "날개·동체 템플릿 팩과 인쇄용 SVG 도면 내보내기를 1회 결제로 판매한다. 취미 로켓 제작자는 키트와 도면에 이미 돈을 쓰고, 반복 설계할수록 템플릿 수요가 생긴다.",
+  "source": "https://www.henryspeiser.com/projects/custom-rocket",
+  "inspired_by": "Show HN: We built a supersonic rocket from scratch",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-08",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-08 06:13 MVP 2026-12-08 (trend): rocket-stability-lab"
+  ],
+  "files": 6,
+  "code_lines": 2020,
+  "tests": "20",
+  "test_summary": "20 tests passed; headless Chromium smoke test pressed all 9 buttons with empty loadErrors and clickErrors",
+  "done": [
+   "노즈·동체·날개·모터 부품 기반 설계 입력과 실시간 측면 도면 캔버스",
+   "카드보드 도해 근사 기반 무게중심(CG)·압력중심(CP) 및 구경 단위 안정 여유 계산",
+   "단순 점질량 비행 시뮬레이션으로 예상 최고 고도·최고 속도·최고점 시간·총 비행 시간 계산",
+   "고도-시간 선형 차트 캔버스와 이륙 추력·저고도 경고",
+   "날개 1장 1:1 mm 도면 SVG 및 PNG 내보내기",
+   "입력 검증과 필드별 한국어 오류 메시지, 키보드 접근성, 375px 모바일 우선 레이아웃",
+   "예시 설계 3종과 localStorage 설계 저장·불러오기·삭제",
+   "순수 로직 모듈(app/logic.js)과 node:test 단위 테스트 20개"
+  ],
+  "not_done": [
+   "안정성은 Barrowman 해석이 아닌 면적 기반 카드보드 도해 근사라 정밀도에 한계가 있음",
+   "비행 모델이 1자유도 점질량이라 바람·자세 안정성·날개 플러터·낙하산 회수를 반영하지 않음",
+   "실제 모터 데이터베이스와 추력 곡선이 없고 평균 추력·연소 시간만 입력함",
+   "날개 도면만 내보내며 동체·노즈 전개도, 조립 설명서, 다단/클러스터 로켓은 없음",
+   "영국 단위 변환과 설계 공유/동기화 기능은 없음"
+  ],
+  "next": [
+   "실제 모터 제조사 데이터(추력 곡선·총 임펄스)를 내장해 예상 고도 정확도와 신뢰를 높이기",
+   "날개·동체·노즈 전개도를 묶은 인쇄용 템플릿 팩을 유료 1회 결제 상품으로 만들기",
+   "안정성 경고와 추천 수정안을 자동 제시하는 설계 코치, 저장한 설계의 링크 공유 기능 추가하기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-23",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-08-rocket-stability-lab/"
  }
 ]
