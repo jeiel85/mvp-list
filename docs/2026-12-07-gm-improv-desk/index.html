@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>즉석 GM 데스크 — 세션 중 바로 쓰는 NPC·장소·사건 카드</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40" role="img" focusable="false">
+          <rect x="5" y="5" width="30" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="14" cy="14" r="2.4" fill="currentColor"/>
+          <circle cx="26" cy="14" r="2.4" fill="currentColor"/>
+          <circle cx="20" cy="20" r="2.4" fill="currentColor"/>
+          <circle cx="14" cy="26" r="2.4" fill="currentColor"/>
+          <circle cx="26" cy="26" r="2.4" fill="currentColor"/>
+        </svg>
+      </span>
+      <div>
+        <h1>즉석 GM 데스크</h1>
+        <p class="tagline">세션 중에 바로 뽑는 NPC · 장소 · 사건 카드</p>
+      </div>
+    </div>
+
+    <form class="seed-bar" id="seedForm" autocomplete="off">
+      <label for="seedInput">시드</label>
+      <input id="seedInput" name="seed" type="text" maxlength="40" placeholder="비워 두면 자동" aria-describedby="seedHelp">
+      <button type="button" id="seedRandomBtn">시드 뽑기</button>
+      <button type="submit" id="generateBtn" class="primary">새 카드</button>
+    </form>
+    <p id="seedHelp" class="seed-help">같은 시드와 같은 테이블이면 언제나 같은 카드가 나옵니다.</p>
+  </header>
+
+  <main id="main" class="layout">
+    <section class="panel workbench" aria-labelledby="workTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="workTitle">작업대</h2>
+          <p class="section-sub">종류를 고르고 시드를 정한 뒤 카드를 뽑으세요.</p>
+        </div>
+      </div>
+
+      <div class="kind-tabs" role="tablist" aria-label="카드 종류">
+        <button type="button" class="kind-tab" role="tab" data-kind="npc" aria-selected="true">NPC</button>
+        <button type="button" class="kind-tab" role="tab" data-kind="location" aria-selected="false">장소</button>
+        <button type="button" class="kind-tab" role="tab" data-kind="hook" aria-selected="false">사건 훅</button>
+      </div>
+      <p class="kind-hint" id="kindHint"></p>
+
+      <div id="cardMount" class="card-mount">
+        <div class="empty-state">
+          <p class="empty-title">아직 카드가 없습니다.</p>
+          <p>위의 <strong>새 카드</strong> 버튼을 눌러 첫 장면을 만들어 보세요.</p>
+        </div>
+      </div>
+
+      <div class="tag-row">
+        <label for="tagInput">태그</label>
+        <input id="tagInput" type="text" maxlength="120" placeholder="예: 항구, 1화, 긴장" autocomplete="off" aria-describedby="tagHelp">
+        <p id="tagHelp" class="field-help">쉼표나 띄어쓰기로 구분, 최대 5개</p>
+      </div>
+
+      <div class="card-actions">
+        <button type="button" id="copyBtn">카드 복사</button>
+        <button type="button" id="saveBtn" class="primary">즐겨찾기 저장</button>
+        <button type="button" id="printBtn">인쇄</button>
+      </div>
+    </section>
+
+    <section class="panel favorites" aria-labelledby="favTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="favTitle">즐겨찾기</h2>
+          <p class="section-sub">저장한 카드는 이 브라우저에만 남습니다.</p>
+        </div>
+        <span class="count-pill" id="favCount" aria-live="polite">0장</span>
+      </div>
+
+      <div class="filter-row">
+        <label class="visually-hidden" for="filterInput">즐겨찾기 검색</label>
+        <input id="filterInput" type="search" placeholder="태그나 제목으로 찾기" autocomplete="off">
+        <button type="button" id="clearFilterBtn">지우기</button>
+      </div>
+
+      <div id="favList" class="fav-list">
+        <div class="empty-state small">
+          <p class="empty-title">저장된 카드가 없습니다.</p>
+          <p>마음에 든 카드에 태그를 붙여 저장하면 여기에 쌓입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel tables" aria-labelledby="tablesTitle">
+      <details id="tableDetails">
+        <summary>
+          <span id="tablesTitle">롤 테이블 편집</span>
+          <span class="count-pill muted" id="customCount">사용자 0개</span>
+        </summary>
+        <div class="details-body">
+          <p class="section-sub">항목을 한 줄에 하나씩 적으면 이 브라우저에서만 기본 테이블을 덮어씁니다.</p>
+
+          <label for="tableKind">카드 종류</label>
+          <select id="tableKind">
+            <option value="npc">NPC</option>
+            <option value="location">장소</option>
+            <option value="hook">사건 훅</option>
+          </select>
+
+          <div id="tableEditor" class="table-editor"></div>
+
+          <div class="button-row">
+            <button type="button" id="saveTablesBtn" class="primary">테이블 저장</button>
+            <button type="button" id="resetTablesBtn">기본값 복원</button>
+          </div>
+
+          <div class="json-box">
+            <label for="jsonArea">JSON 가져오기 / 내보내기</label>
+            <textarea id="jsonArea" rows="8" spellcheck="false" placeholder='{"tables":{"npc":{"role":["새 역할"]}}}'></textarea>
+            <div class="button-row">
+              <button type="button" id="exportBtn">JSON 내보내기</button>
+              <button type="button" id="importBtn">JSON 가져오기</button>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <footer class="site-footer">
+    <p>오프라인에서 동작하며, 입력한 데이터는 이 브라우저의 localStorage에만 저장됩니다.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

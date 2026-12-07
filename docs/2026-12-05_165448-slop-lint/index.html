@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>슬롭 검사기 · AI 글투 점검</title>
+    <meta
+      name="description"
+      content="AI 초안에 자주 나오는 상투적 표현과 군더더기를 찾아 점수로 보여 주고, 더 쉬운 말로 고칠 수 있게 도와주는 오프라인 웹 도구입니다."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="./index.html" aria-label="슬롭 검사기 홈">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="3" y="3" width="26" height="26" rx="8" fill="currentColor" opacity="0.12" />
+            <path d="M10 11h9M10 16h12M10 21h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="22" cy="21" r="4.5" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="m25.5 24.5 3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span>슬롭 검사기</span>
+        </a>
+        <p class="tagline">AI 초안의 상투적인 말을 찾아 내 말투로 다듬는 검사기</p>
+        <p class="privacy-note">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9V7a5 5 0 0 1 10 0v2m-11 0h12v8H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          붙여넣은 글은 이 브라우저 밖으로 나가지 않습니다.
+        </p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="card input-card" aria-labelledby="inputTitle">
+        <div class="section-head">
+          <h2 id="inputTitle">검사할 글</h2>
+          <span class="badge">기기 안에서만 처리</span>
+        </div>
+        <label class="sr-only" for="editor">검사할 글 입력</label>
+        <textarea
+          id="editor"
+          maxlength="200000"
+          spellcheck="false"
+          placeholder="AI로 쓴 초안을 붙여넣으세요. 입력하는 즉시 점수와 표시가 바뀝니다."
+        ></textarea>
+        <div class="meta-row">
+          <span id="charCount">0자</span>
+          <span id="wordCount">0단어</span>
+        </div>
+        <div class="actions">
+          <button type="button" id="sampleBtn" class="btn secondary">예시 넣기</button>
+          <button type="button" id="clearBtn" class="btn ghost">비우기</button>
+        </div>
+      </section>
+
+      <section class="card score-card" aria-labelledby="scoreTitle">
+        <div class="score-top">
+          <div>
+            <h2 id="scoreTitle">슬롭 점수</h2>
+            <p class="score-number"><span id="scoreValue">0</span><span class="unit">점</span></p>
+            <p id="scoreGrade" class="grade" aria-live="polite">아직 비어 있어요</p>
+          </div>
+          <div class="score-ring" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle id="scoreRing" class="ring-fg" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <span id="scoreRingLabel">0</span>
+          </div>
+        </div>
+        <div class="meter"><span id="scoreBar"></span></div>
+        <p id="scoreHint" class="score-hint">검사할 글을 붙여넣으면 점수가 나타납니다.</p>
+        <dl class="stats">
+          <div><dt>문제 표현</dt><dd id="matchCount">0곳</dd></div>
+          <div><dt>서로 다른 표현</dt><dd id="uniqueCount">0가지</dd></div>
+          <div><dt>가장 많은 유형</dt><dd id="topCategory">-</dd></div>
+        </dl>
+      </section>
+
+      <section class="card" aria-labelledby="filterTitle">
+        <div class="section-head">
+          <h2 id="filterTitle">유형별로 켜고 끄기</h2>
+          <span class="muted" id="enabledCount"></span>
+        </div>
+        <div id="categoryToggles" class="chips"></div>
+        <p class="hint">끈 유형은 점수와 표시에서 제외됩니다.</p>
+      </section>
+
+      <section class="card" aria-labelledby="previewTitle">
+        <div class="section-head">
+          <h2 id="previewTitle">표시된 글</h2>
+          <span class="muted">색칠된 부분이 문제 표현</span>
+        </div>
+        <div id="preview" class="preview empty">
+          아직 글이 없습니다. 위에 글을 붙여넣거나 ‘예시 넣기’를 눌러 보세요.
+        </div>
+        <div id="legend" class="legend" aria-label="유형 색상 안내"></div>
+      </section>
+
+      <section class="card" aria-labelledby="suggestTitle">
+        <div class="section-head">
+          <h2 id="suggestTitle">대체 표현</h2>
+          <span class="muted" id="suggestionCount"></span>
+        </div>
+        <p id="suggestionSummary" class="muted">문제 표현이 발견되면 더 쉬운 말을 제안합니다.</p>
+        <ul id="suggestionList" class="suggestion-list"></ul>
+        <div class="actions">
+          <button type="button" id="copyCleanBtn" class="btn primary">정리본 복사</button>
+          <button type="button" id="copyOriginalBtn" class="btn ghost">원문 복사</button>
+        </div>
+        <p id="copyStatus" class="status" role="status"></p>
+      </section>
+
+      <section class="card" aria-labelledby="rulesTitle">
+        <div class="section-head">
+          <h2 id="rulesTitle">규칙 관리</h2>
+          <span class="muted" id="ruleCount">규칙 0개</span>
+        </div>
+        <p class="muted">기본 규칙을 고쳐 쓰거나 내 표현을 추가할 수 있습니다. 모든 변경은 이 기기에 저장됩니다.</p>
+        <form id="ruleForm" novalidate>
+          <label for="ruleSelect">목록에서 규칙 고르기</label>
+          <select id="ruleSelect"></select>
+          <div class="form-grid">
+            <label for="rulePhrase">검사할 표현</label>
+            <input id="rulePhrase" type="text" maxlength="80" autocomplete="off" placeholder="예: 매우" />
+            <label for="ruleReplacement">대체 표현 (비워도 됨)</label>
+            <input id="ruleReplacement" type="text" maxlength="80" autocomplete="off" placeholder="예: 아주" />
+            <label for="ruleCategory">유형</label>
+            <select id="ruleCategory"></select>
+            <label for="ruleWeight">가중치</label>
+            <select id="ruleWeight">
+              <option value="1">1 · 가볍게</option>
+              <option value="2">2 · 보통</option>
+              <option value="3">3 · 강하게</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="submit" id="saveRuleBtn" class="btn primary">새 규칙 추가</button>
+            <button type="button" id="newRuleBtn" class="btn ghost">새 규칙</button>
+            <button type="button" id="deleteRuleBtn" class="btn ghost danger" disabled>선택 삭제</button>
+            <button type="button" id="resetRulesBtn" class="btn ghost">기본 규칙 복원</button>
+          </div>
+          <p id="ruleStatus" class="status" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>슬롭 검사기는 자기 점검을 위한 도구입니다. 점수는 참고만 하고 최종 판단은 직접 해 주세요.</p>
+      <p>글과 규칙은 브라우저 저장소(localStorage)에만 보관됩니다.</p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

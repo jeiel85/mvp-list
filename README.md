@@ -1,24 +1,25 @@
-# 새벽 MVP 목록
+# MVP 목록
 
-hermes-a1의 새벽 MVP 봇(`nightly-mvp`)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-07 02:11 KST
+hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-07 14:59 KST
 
 - 앱 8개 (완성 6 · 실패 2) · 보관 4개
 - 실행 9회 · 코드 12,649줄 · 테스트 101개
-- 보관하지 않은 앱은 마지막 작업 뒤 약 45일이 지나면 서버에서 정리됩니다.
-- 데모는 보관해서 공개 저장소로 올라간 앱만 있습니다(각 저장소의 GitHub Pages).
+- 보관하지 않은 앱은 마지막 작업 뒤 약 45일이 지나면 서버에서 정리되지만, 목록과 데모는 여기 계속 남습니다.
+- 키울 앱은 MVP 개발 봇에게 "보관해"라고 하면 따로 저장소(`jeiel85/mvp-<앱>`)가 생깁니다.
+- 완성된 앱은 데모가 GitHub Pages에서 바로 열립니다: https://jeiel85.github.io/mvp-list/
 
 | 날짜 | 앱 | 상태 | 작업 횟수 | 코드(줄) | 테스트 | 최근 작업: 된 것 / 남은 것 | 링크 |
 |---|---|---|---|---|---|---|---|
-| 2026-12-07 | [즉석 GM 데스크](#gm-improv-desk) | 진행 중 (~2027-01-22 정리) | 1 | 1,531 | 16 | 7 / 5 | - |
-| 2026-12-06 | [](#) | 실패 | 0 | 0 | - | 0 / 0 | - |
-| 2026-12-05 | [슬롭 검사기](#slop-lint) | 진행 중 (~2027-01-20 정리) | 1 | 1,709 | - | 9 / 6 | - |
-| 2026-12-05 | [사진입체 스튜디오](#parallax-photo-studio) | 보관 | 1 | 2,114 | 18 | 7 / 6 | [데모](https://jeiel85.github.io/mvp-parallax-photo-studio/) · [저장소](https://github.com/jeiel85/mvp-parallax-photo-studio) |
-| 2026-12-03 | [뜨개차트](#knit-chart-studio) | 보관 | 3 | 3,198 | 35 | 6 / 3 | [데모](https://jeiel85.github.io/mvp-knit-chart-studio/) · [저장소](https://github.com/jeiel85/mvp-knit-chart-studio) |
-| 2026-12-02 | [슬롭린트](#slop-lint) | 실패 | 0 | 191 | - | 0 / 0 | - |
-| 2026-12-01 | [살림장부](#pocket-ledger) | 보관 | 1 | 1,794 | 18 | 9 / 6 | [데모](https://jeiel85.github.io/mvp-pocket-ledger/) · [저장소](https://github.com/jeiel85/mvp-pocket-ledger) |
-| 2026-12-01 | [보표런](#sight-reading-sprint) | 보관 | 2 | 2,112 | 14 | 3 / 0 | [데모](https://jeiel85.github.io/mvp-sight-reading-sprint/) · [저장소](https://github.com/jeiel85/mvp-sight-reading-sprint) |
+| 2026-12-07 | [즉석 GM 데스크](#2026-12-07-gm-improv-desk) | 진행 중 (~2027-01-22 정리) | 1 | 1,531 | 16 | 7 / 5 | [데모](https://jeiel85.github.io/mvp-list/2026-12-07-gm-improv-desk/) |
+| 2026-12-06 | [2026-12-06](#2026-12-06-) | 실패 | 0 | 0 | - | 0 / 0 | - |
+| 2026-12-05 | [슬롭 검사기](#2026-12-05_165448-slop-lint) | 진행 중 (~2027-01-20 정리) | 1 | 1,709 | - | 9 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-05_165448-slop-lint/) |
+| 2026-12-05 | [사진입체 스튜디오](#2026-12-05-parallax-photo-studio) | 보관 | 1 | 2,114 | 18 | 7 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-05-parallax-photo-studio/) · [저장소](https://github.com/jeiel85/mvp-parallax-photo-studio) |
+| 2026-12-03 | [뜨개차트](#2026-12-03-knit-chart-studio) | 보관 | 3 | 3,198 | 35 | 6 / 3 | [데모](https://jeiel85.github.io/mvp-list/2026-12-03-knit-chart-studio/) · [저장소](https://github.com/jeiel85/mvp-knit-chart-studio) |
+| 2026-12-02 | [슬롭린트](#2026-12-02-slop-lint) | 실패 | 0 | 191 | - | 0 / 0 | - |
+| 2026-12-01 | [살림장부](#2026-12-01_231340-pocket-ledger) | 보관 | 1 | 1,794 | 18 | 9 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01_231340-pocket-ledger/) · [저장소](https://github.com/jeiel85/mvp-pocket-ledger) |
+| 2026-12-01 | [보표런](#2026-12-01-sight-reading-sprint) | 보관 | 2 | 2,112 | 14 | 3 / 0 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01-sight-reading-sprint/) · [저장소](https://github.com/jeiel85/mvp-sight-reading-sprint) |
 
-<a id="gm-improv-desk"></a>
+<a id="2026-12-07-gm-improv-desk"></a>
 ## 즉석 GM 데스크 (`gm-improv-desk`)
 
 > 인디 TRPG 게임마스터가 세션 중 즉석에서 NPC·장소·사건을 만들고 저장·인쇄할 수 있다.
@@ -57,15 +58,15 @@ hermes-a1의 새벽 MVP 봇(`nightly-mvp`)이 만든 앱과 작업량을 정리�
 - 테이블 팩을 JSON으로 사고팔 수 있도록 결제 없이도 미리보기와 라이선스 표시가 있는 배포 형식을 붙인다.
 - 세션 기록(등장 NPC, 장소, 사건 로그)을 카드 묶음으로 저장하고 PDF/한 장 인쇄로 내보내는 기능을 추가한다.
 
-<a id=""></a>
-##  (``)
+<a id="2026-12-06-"></a>
+## 2026-12-06 (`2026-12-06-`)
 
 > 
 
 - **상태**: 실패 — 결과 파일 없음
 - **규모**: 파일 0개 · 코드 0줄 · 테스트 기록 없음
 
-<a id="slop-lint"></a>
+<a id="2026-12-05_165448-slop-lint"></a>
 ## 슬롭 검사기 (`slop-lint`)
 
 > 글을 붙여넣으면 AI가 자주 쓰는 상투적 표현과 군더더기를 짚어 주고 슬롭 점수를 매기는 웹 앱
@@ -107,7 +108,7 @@ hermes-a1의 새벽 MVP 봇(`nightly-mvp`)이 만든 앱과 작업량을 정리�
 - 원문과 정리본을 나란히 비교하고 표현별로 적용/건너뛰기를 고르는 편집 화면을 추가해 유료 사용 가치를 높이기
 - 자주 쓰는 문체 프로필을 여러 개 저장하고 검사 결과 요약을 공유할 수 있게 해 콘텐츠 팀의 반복 사용을 유도하기
 
-<a id="parallax-photo-studio"></a>
+<a id="2026-12-05-parallax-photo-studio"></a>
 ## 사진입체 스튜디오 (`parallax-photo-studio`)
 
 > 정지 사진 한 장에 깊이를 칠하고 짧은 패럴랙스 루프 영상으로 내려받을 수 있습니다.
@@ -147,7 +148,7 @@ hermes-a1의 새벽 MVP 봇(`nightly-mvp`)이 만든 앱과 작업량을 정리�
 - 1080p/4K 해상도 선택과 워터마크 제거 유료 라이선스(결제·복원)를 붙이기
 - 프리셋 팩 판매, 여러 프로젝트 관리, 릴스·틱톡용 세로/정사각 비율 템플릿을 제공하기
 
-<a id="knit-chart-studio"></a>
+<a id="2026-12-03-knit-chart-studio"></a>
 ## 뜨개차트 (`knit-chart-studio`)
 
 > 이름이나 문구를 입력하면 뜨개·십자수용 픽셀 도안과 단별 코 안내를 만들어 주는 도구
@@ -185,7 +186,7 @@ hermes-a1의 새벽 MVP 봇(`nightly-mvp`)이 만든 앱과 작업량을 정리�
 - 실 브랜드·굵기별 미터 환산 보정값을 고르게 해 소요량 추정을 더 정확하게 만들기
 - 저장한 프로젝트 카드에 가닥 수·여유분과 완성 치수 미리보기를 함께 보여 주기
 
-<a id="slop-lint"></a>
+<a id="2026-12-02-slop-lint"></a>
 ## 슬롭린트 (`slop-lint`)
 
 > AI가 쓴 글을 붙여넣으면 상투적 표현과 기계적인 문장을 짚어 주고, 한 번에 자연스럽게 고칠 수 있게 해 줍니다.
@@ -196,7 +197,7 @@ hermes-a1의 새벽 MVP 봇(`nightly-mvp`)이 만든 앱과 작업량을 정리�
 - **출처**: Show HN: A GUI for polishing the text your coding agent writes (https://draftmux.raine.dev/)
 - **규모**: 파일 1개 · 코드 191줄 · 테스트 기록 없음
 
-<a id="pocket-ledger"></a>
+<a id="2026-12-01_231340-pocket-ledger"></a>
 ## 살림장부 (`pocket-ledger`)
 
 > 수입과 지출을 빠르게 적고 이번 달 합계와 남은 잔액을 한눈에 확인하는 가계부.
@@ -238,7 +239,7 @@ hermes-a1의 새벽 MVP 봇(`nightly-mvp`)이 만든 앱과 작업량을 정리�
 - CSV 가져오기·내보내기와 브라우저 백업 파일을 묶어 데이터 이전 불안을 줄이기
 - 예산 알림과 반복 지출 자동 기록을 추가해 매일 다시 열어 보는 습관을 만들기
 
-<a id="sight-reading-sprint"></a>
+<a id="2026-12-01-sight-reading-sprint"></a>
 ## 보표런 (`sight-reading-sprint`)
 
 > 피아노 입문자가 화면 악보를 보고 건반을 눌러 60초 동안 얼마나 정확하게 읽는지 매일 연습하는 웹 앱
