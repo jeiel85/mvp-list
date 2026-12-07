@@ -8,7 +8,8 @@
   ~/nightly-mvp/site/<앱>/            (데모 파일 → docs/<앱>/, 이 저장소의 GitHub Pages로 공개)
 
 완성된 앱은 보관 여부와 상관없이 모두 여기 docs/에 데모를 둔다(2026-12-07 — 앱마다 저장소를
-만들지 않고 한 곳에 모음). 공개 저장소이므로 서버 주소(Tailscale 100.64/10)가 든 데모는 그 앱만
+만들지 않고 한 곳에 모음). 서버에서 45일 뒤 정리된 앱도 지난 apps.json과 docs/<앱>/을 이어받아
+목록과 데모가 계속 쌓인다(상태 "정리됨"). 앱별 저장소는 주인이 보관한 앱만 따로 만든다. 공개 저장소이므로 서버 주소(Tailscale 100.64/10)가 든 데모는 그 앱만
 빼고 경고를 남긴다. 보관한 앱은 저장소(jeiel85/mvp-<slug>) 링크도 단다.
 
 사용: python3 scripts/build.py   (저장소 루트에서)
@@ -132,16 +133,37 @@ def collect() -> list[dict]:
     return apps
 
 
+def carry_over(apps: list[dict]) -> list[dict]:
+    """서버에서 정리돼 이번에 안 보이는 앱을 지난 apps.json에서 이어받는다(데모는 docs/에 남아 있을 때만)."""
+    try:
+        old = json.loads(Path("apps.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return apps
+    now = {a["dir"] for a in apps}
+    for a in old if isinstance(old, list) else []:
+        if not isinstance(a, dict) or not a.get("dir") or a["dir"] in now:
+            continue
+        a["archived"] = True
+        if a.get("state") != "실패":
+            a["state"] = "정리됨"
+        a["prune_after"] = ""
+        if a.get("demo") and not (DOCS / a["dir"] / "index.html").is_file():
+            a["demo"] = None
+        apps.append(a)
+    return sorted(apps, key=lambda a: a["dir"])
+
+
 def md(apps: list[dict]) -> str:
     now = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
     ok = [a for a in apps if a["state"] != "실패"]
     out = [
-        "# 새벽 MVP 목록", "",
-        f"hermes-a1의 새벽 MVP 봇(`nightly-mvp`)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: {now} KST", "",
+        "# MVP 목록", "",
+        f"hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: {now} KST", "",
         f"- 앱 {len(apps)}개 (완성 {len(ok)} · 실패 {len(apps) - len(ok)}) · 보관 {sum(a['kept'] for a in apps)}개",
         f"- 실행 {sum(len(a['runs']) for a in apps)}회 · 코드 {sum(a['code_lines'] for a in apps):,}줄 · "
         f"테스트 {sum(int(a['tests']) for a in apps if a['tests'].isdigit())}개",
-        f"- 보관하지 않은 앱은 마지막 작업 뒤 약 {KEEP_DAYS}일이 지나면 서버에서 정리됩니다.",
+        f"- 보관하지 않은 앱은 마지막 작업 뒤 약 {KEEP_DAYS}일이 지나면 서버에서 정리되지만, 목록과 데모는 여기 계속 남습니다.",
+        "- 키울 앱은 MVP 개발 봇에게 \"보관해\"라고 하면 따로 저장소(`jeiel85/mvp-<앱>`)가 생깁니다.",
         f"- 완성된 앱은 데모가 GitHub Pages에서 바로 열립니다: {PAGES_URL}/", "",
         "| 날짜 | 앱 | 상태 | 작업 횟수 | 코드(줄) | 테스트 | 최근 작업: 된 것 / 남은 것 | 링크 |",
         "|---|---|---|---|---|---|---|---|",
@@ -181,17 +203,21 @@ def md(apps: list[dict]) -> str:
 
 
 def copy_demos(apps: list[dict]) -> None:
-    """docs/를 지우고 데모가 있는 앱의 일반 파일만 다시 복사한다(숨김 파일·링크 제외).
+    """서버에 아직 있는 앱의 데모를 일반 파일만 다시 복사한다(숨김 파일·링크 제외).
 
+    정리돼 이어받은 앱(상태 "정리됨" 등, SITE에 없음)의 docs/<앱>/은 그대로 둔다. 목록에 없는 폴더는 지운다.
     서버 주소가 든 파일이 있으면 그 앱의 데모만 통째로 빼고(demo=None) 경고한다. 한 앱 때문에
     목록 전체가 갱신되지 않는 일이 없게 한다.
     """
-    if DOCS.exists():
-        shutil.rmtree(DOCS)
-    DOCS.mkdir()
+    DOCS.mkdir(exist_ok=True)
     (DOCS / ".nojekyll").write_bytes(b"")
+    live = {a["dir"] for a in apps if not a.get("archived")}
+    kept_old = {a["dir"] for a in apps if a.get("archived") and a.get("demo")}
+    for d in DOCS.iterdir():
+        if d.is_dir() and d.name not in kept_old:
+            shutil.rmtree(d)
     for a in apps:
-        if not a["demo"]:
+        if not a["demo"] or a["dir"] not in live:
             continue
         src = SITE / a["dir"]
         files: list[tuple[Path, bytes]] = []
@@ -250,7 +276,7 @@ li p{{margin:4px 0}} small{{color:var(--muted)}} a{{color:inherit}}
 
 
 def main() -> None:
-    apps = collect()
+    apps = carry_over(collect())
     copy_demos(apps)
     (DOCS / "index.html").write_text(index_html(apps), encoding="utf-8")
     Path("apps.json").write_text(json.dumps(apps, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
