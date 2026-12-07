@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="카이사르, 비즈네르, 회전자 암호를 직접 돌려보고 매일 한 문제를 푸는 오프라인 암호 해독 데스크.">
+  <title>암호 해독 데스크 · 매일 한 통의 암호문</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="회전자 아이콘">
+        <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="24" cy="24" r="5" fill="currentColor"/>
+        <path d="M24 4v8M24 36v8M4 24h8M36 24h8M10 10l6 6M32 32l6 6M38 10l-6 6M16 32l-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <p class="eyebrow">오프라인 암호 연구</p>
+        <h1>암호 해독 데스크</h1>
+      </div>
+      <div class="streak-chip" id="headerStreak" aria-live="polite">
+        <span class="streak-flame" aria-hidden="true">◆</span>
+        <span>연속 <strong id="headerStreakValue">0</strong>일</span>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="주요 화면">
+      <button class="tab-btn is-active" type="button" data-view="workbench" aria-controls="view-workbench" aria-current="page">작업대</button>
+      <button class="tab-btn" type="button" data-view="puzzles" aria-controls="view-puzzles">퍼즐 서재</button>
+      <button class="tab-btn" type="button" data-view="daily" aria-controls="view-daily">오늘의 문제</button>
+      <button class="tab-btn" type="button" data-view="records" aria-controls="view-records">기록</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="view is-active" id="view-workbench" aria-labelledby="workbenchTitle">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">작업대 01</p>
+          <h2 id="workbenchTitle">직접 돌려보는 암호 작업대</h2>
+          <p class="lede">문장을 넣으면 세 가지 암호가 즉시 움직입니다. 열쇠를 바꾸고 글자 하나가 어떻게 변하는지 확인해 보세요.</p>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <div class="panel composer">
+          <div class="field-block">
+            <span class="field-label" id="cipherGroupLabel">암호 방식</span>
+            <div class="segmented" role="group" aria-labelledby="cipherGroupLabel">
+              <button class="seg-btn is-active" type="button" data-cipher="caesar" aria-pressed="true">카이사르</button>
+              <button class="seg-btn" type="button" data-cipher="vigenere" aria-pressed="false">비즈네르</button>
+              <button class="seg-btn" type="button" data-cipher="rotor" aria-pressed="false">회전자</button>
+            </div>
+          </div>
+
+          <div class="key-controls" id="keyControls">
+            <div class="key-pane" data-key-pane="caesar">
+              <label class="field-label" for="caesarShift">이동 칸 <output id="shiftValue" for="caesarShift">3</output></label>
+              <input id="caesarShift" class="range" type="range" min="0" max="25" value="3" step="1">
+              <p class="field-help">A를 3칸 밀면 D가 됩니다. 음수 방향은 복호화에서 처리합니다.</p>
+            </div>
+            <div class="key-pane" data-key-pane="vigenere" hidden>
+              <label class="field-label" for="vigenereKey">열쇠 단어</label>
+              <input id="vigenereKey" class="text-input" type="text" value="MOON" maxlength="24" autocomplete="off" spellcheck="false" placeholder="예: MOON">
+              <p class="field-help">영문자만 사용합니다. 열쇠 길이만큼 이동 폭이 반복됩니다.</p>
+            </div>
+            <div class="key-pane" data-key-pane="rotor" hidden>
+              <span class="field-label">회전자 시작 위치 (I · II · III)</span>
+              <div class="rotor-inputs">
+                <label>I <input id="rotor0" class="text-input num-input" type="number" min="0" max="25" value="3" inputmode="numeric"></label>
+                <label>II <input id="rotor1" class="text-input num-input" type="number" min="0" max="25" value="7" inputmode="numeric"></label>
+                <label>III <input id="rotor2" class="text-input num-input" type="number" min="0" max="25" value="11" inputmode="numeric"></label>
+              </div>
+              <p class="field-help">0~25 사이 숫자입니다. 회전자는 글자마다 오른쪽부터 한 칸씩 돌아갑니다.</p>
+            </div>
+          </div>
+
+          <div class="mode-row">
+            <label class="field-label" for="modeSelect">처리 방향</label>
+            <select id="modeSelect" class="select-input">
+              <option value="encrypt">암호화</option>
+              <option value="decrypt">복호화</option>
+            </select>
+          </div>
+
+          <div class="field-block">
+            <label class="field-label" for="textInput">넣을 문장</label>
+            <textarea id="textInput" class="text-area" rows="4" maxlength="400" spellcheck="false" placeholder="여기에 영문 문장을 입력하세요.">THE QUICK BROWN FOX</textarea>
+            <div class="inline-actions">
+              <button class="btn btn-quiet" type="button" id="exampleBtn">예문 넣기</button>
+              <button class="btn btn-quiet" type="button" id="clearBtn">지우기</button>
+            </div>
+          </div>
+          <p class="form-error" id="workbenchError" role="alert" hidden></p>
+        </div>
+
+        <div class="panel output-panel">
+          <div class="output-head">
+            <span class="field-label">결과</span>
+            <button class="btn btn-small" type="button" id="copyBtn">복사</button>
+          </div>
+          <output class="output-text" id="outputText" for="textInput">WKH TXLFN EURZQ IRA</output>
+          <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+
+          <div class="trace-block">
+            <div class="trace-head">
+              <span class="field-label">글자별 변환</span>
+              <span class="trace-caption">앞 12글자</span>
+            </div>
+            <div class="trace-list" id="traceList" aria-live="polite"></div>
+            <p class="field-help" id="rotorNote" hidden>회전자 암호는 같은 설정으로 한 번 더 돌리면 원문으로 돌아옵니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-puzzles" aria-labelledby="puzzlesTitle" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">퍼즐 서재</p>
+          <h2 id="puzzlesTitle">퍼즐 서재</h2>
+          <p class="lede">여덟 통의 손글 암호문입니다. 힌트는 한 단계씩 열 수 있고, 작업대에서 직접 해독한 뒤 정답을 확인하세요.</p>
+        </div>
+        <p class="progress-pill" id="puzzleProgress">0 / 8 해결</p>
+      </div>
+      <div class="puzzle-list" id="puzzleList"></div>
+    </section>
+
+    <section class="view" id="view-daily" aria-labelledby="dailyTitle" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">오늘의 전송</p>
+          <h2 id="dailyTitle">오늘의 암호문</h2>
+          <p class="lede">날짜가 바뀌면 새 암호문이 도착합니다. 하루 한 문제를 풀면 연속 기록이 이어집니다.</p>
+        </div>
+      </div>
+      <div id="dailyPanel"></div>
+    </section>
+
+    <section class="view" id="view-records" aria-labelledby="recordsTitle" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">현장 기록</p>
+          <h2 id="recordsTitle">해독 기록</h2>
+          <p class="lede">모든 기록은 이 브라우저에만 남습니다. 서버도, 계정도, 추적도 없습니다.</p>
+        </div>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="panel">
+        <div class="output-head">
+          <span class="field-label">최근 해결한 날</span>
+          <button class="btn btn-small" type="button" id="resetBtn">기록 초기화</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+        <div class="reset-confirm" id="resetConfirm" hidden>
+          <p>정말 모든 해독 기록과 연속 일수를 지울까요? 되돌릴 수 없습니다.</p>
+          <div class="inline-actions">
+            <button class="btn btn-danger" type="button" id="resetYes">모두 지우기</button>
+            <button class="btn btn-quiet" type="button" id="resetNo">취소</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>만든 곳: 암호 해독 데스크 · 모든 계산은 이 기기 안에서만 이루어집니다.</p>
+    <p class="footer-small">카이사르 · 비즈네르 · 단순화한 3로터 암호</p>
+  </footer>
+
+  <noscript>
+    <div class="noscript">이 앱은 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜 주세요.</div>
+  </noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
