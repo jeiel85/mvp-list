@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>스프라이트 정리실 — 픽셀 시트 정리·미리보기</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="">
+          <rect x="2" y="2" width="12" height="12" rx="2" fill="#b8f24a"/>
+          <rect x="18" y="2" width="12" height="12" rx="2" fill="#58d3ff"/>
+          <rect x="2" y="18" width="12" height="12" rx="2" fill="#ff8ac2"/>
+          <path d="M19 25l4-7 4 7z" fill="#ffd45e"/>
+        </svg>
+      </span>
+      <div>
+        <h1>스프라이트 정리실</h1>
+        <p class="tagline">AI 픽셀 시트를 자르고, 정렬하고, 바로 게임에 넣으세요</p>
+      </div>
+    </div>
+    <div id="autosaveBadge" class="badge" aria-live="polite">자동 저장 대기</div>
+  </header>
+
+  <main class="layout">
+    <div class="panel controls" aria-label="편집 도구">
+      <section class="block">
+        <div class="block-head"><h2>1. 시트 가져오기</h2></div>
+        <div id="dropzone" class="dropzone">
+          <input id="fileInput" type="file" accept="image/png,image/webp,image/jpeg" hidden>
+          <p class="drop-title">PNG·WEBP 시트를 끌어다 놓으세요</p>
+          <p class="hint">투명 배경 PNG를 권장합니다. 파일은 브라우저 밖으로 나가지 않습니다.</p>
+          <div class="row">
+            <button type="button" id="chooseFileBtn" class="btn btn-primary">파일 선택</button>
+            <button type="button" id="demoBtn" class="btn">예제 시트</button>
+          </div>
+        </div>
+        <p id="sourceInfo" class="hint" aria-live="polite">아직 시트가 없습니다. 예제로 먼저 둘러보세요.</p>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>2. 자르기</h2></div>
+        <div class="field-grid">
+          <label class="field">행
+            <input id="rowsInput" type="number" min="1" max="64" value="4" inputmode="numeric">
+          </label>
+          <label class="field">열
+            <input id="colsInput" type="number" min="1" max="64" value="4" inputmode="numeric">
+          </label>
+        </div>
+        <button type="button" id="sliceBtn" class="btn btn-primary btn-wide">이 설정으로 자르기</button>
+        <p id="sliceInfo" class="hint" aria-live="polite">행과 열을 정한 뒤 자르기를 누르세요.</p>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>3. 다듬기와 정렬</h2></div>
+        <label class="check">
+          <input id="trimToggle" type="checkbox" checked>
+          <span>여백 자동 자르기</span>
+        </label>
+        <label class="field">투명도 기준 <output id="alphaOut">8</output>
+          <input id="alphaThreshold" type="range" min="0" max="128" value="8">
+        </label>
+        <label class="field">공통 기준점
+          <select id="anchorSelect">
+            <option value="bottom-center" selected>아래 중앙</option>
+            <option value="center">정중앙</option>
+            <option value="bottom-left">아래 왼쪽</option>
+            <option value="bottom-right">아래 오른쪽</option>
+            <option value="top-center">위 중앙</option>
+            <option value="center-left">왼쪽 중앙</option>
+            <option value="center-right">오른쪽 중앙</option>
+            <option value="top-left">위 왼쪽</option>
+            <option value="top-right">위 오른쪽</option>
+          </select>
+        </label>
+        <p class="hint">미리보기의 십자선이 기준점(피벗) 위치입니다.</p>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>4. 애니메이션</h2></div>
+        <div class="row row-wrap">
+          <button type="button" id="prevFrameBtn" class="btn btn-icon" aria-label="이전 프레임">◀</button>
+          <button type="button" id="playBtn" class="btn btn-primary">재생</button>
+          <button type="button" id="nextFrameBtn" class="btn btn-icon" aria-label="다음 프레임">▶</button>
+        </div>
+        <div class="field-grid">
+          <label class="field">FPS
+            <input id="fpsInput" type="number" min="1" max="60" value="10" inputmode="numeric">
+          </label>
+          <label class="field">속도
+            <input id="fpsRange" type="range" min="1" max="60" value="10">
+          </label>
+        </div>
+        <label class="check">
+          <input id="onionToggle" type="checkbox">
+          <span>잔상(어니언 스킨) 켜기</span>
+        </label>
+        <label class="field">잔상 강도 <output id="onionOut">35%</output>
+          <input id="onionOpacity" type="range" min="5" max="80" value="35">
+        </label>
+        <label class="field">프레임 <output id="frameOut">0 / 0</output>
+          <input id="frameSlider" type="range" min="0" max="0" value="0">
+        </label>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>5. 색 정리</h2></div>
+        <label class="check">
+          <input id="bgToggle" type="checkbox">
+          <span>배경색 지우기</span>
+        </label>
+        <div class="row">
+          <label class="field field-inline">배경색
+            <input id="bgColor" type="color" value="#0f1115">
+          </label>
+          <button type="button" id="sampleCornerBtn" class="btn">모서리 색 집기</button>
+        </div>
+        <label class="field">허용 오차 <output id="bgTolOut">24</output>
+          <input id="bgTolerance" type="range" min="0" max="120" value="24">
+        </label>
+        <hr>
+        <label class="check">
+          <input id="paletteToggle" type="checkbox">
+          <span>팔레트에 색 맞추기</span>
+        </label>
+        <div class="field-grid">
+          <label class="field">최대 색 수
+            <input id="paletteMax" type="number" min="2" max="64" value="16" inputmode="numeric">
+          </label>
+          <label class="field">색 허용 오차
+            <input id="paletteTolerance" type="number" min="0" max="255" value="48" inputmode="numeric">
+          </label>
+        </div>
+        <div id="paletteSwatches" class="swatches" aria-label="추출된 팔레트"></div>
+      </section>
+
+      <section class="block">
+        <div class="block-head"><h2>6. 내보내기</h2></div>
+        <div class="row row-wrap">
+          <button type="button" id="exportPngBtn" class="btn btn-primary">PNG 시트</button>
+          <button type="button" id="exportJsonBtn" class="btn">JSON 메타</button>
+        </div>
+        <button type="button" id="resetBtn" class="btn btn-ghost btn-wide">모두 지우기</button>
+        <p class="hint">정리된 시트는 최대 프레임 크기에 맞춰 다시 배치됩니다.</p>
+      </section>
+    </div>
+
+    <section class="stage" aria-label="미리보기">
+      <div class="stage-head">
+        <div>
+          <h2>미리보기</h2>
+          <p id="previewMeta" class="hint">프레임 0개</p>
+        </div>
+        <div class="stage-tools">
+          <label class="check check-tight">
+            <input id="gridToggle" type="checkbox" checked>
+            <span>가이드 표시</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="previewCanvas" width="320" height="320" aria-label="스프라이트 애니메이션 미리보기">
+          미리보기를 표시할 수 없는 브라우저입니다.
+        </canvas>
+        <div id="emptyPreview" class="empty">
+          <span class="empty-mark" aria-hidden="true">▦</span>
+          <strong>아직 정리할 시트가 없어요</strong>
+          <span>예제 시트로 시작하거나 PNG 파일을 불러오세요.</span>
+        </div>
+      </div>
+
+      <div class="transport">
+        <span id="playState" class="status-pill" aria-live="polite">정지</span>
+        <span id="frameReadout" class="hint">선택한 프레임이 없습니다.</span>
+      </div>
+
+      <div>
+        <h3 class="strip-title">프레임</h3>
+        <div id="thumbStrip" class="thumb-strip" aria-label="프레임 목록">
+          <p class="hint">시트를 자르면 프레임 썸네일이 여기에 표시됩니다.</p>
+        </div>
+      </div>
+
+      <p id="statusLine" class="status-line" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">이 도구는 자바스크립트가 필요합니다.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

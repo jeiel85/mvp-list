@@ -620,5 +620,60 @@
   "repo": null,
   "prune_after": "2027-01-23",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-08_120122-lowpoly-island-forge/"
+ },
+ {
+  "date": "2026-12-08",
+  "dir": "2026-12-08_180012-sprite-sheet-surgeon",
+  "slug": "sprite-sheet-surgeon",
+  "title": "스프라이트 정리실",
+  "one_liner": "인디 개발자가 AI로 만든 픽셀 스프라이트 시트를 잘라 정렬하고, 애니메이션으로 미리 본 뒤 깔끔한 시트와 JSON으로 내보낼 수 있다.",
+  "target_user": "AI 이미지 도구로 픽셀 아트를 뽑아 쓰는 1인 인디 게임 개발자와 게임잼 참가자",
+  "monetization": "무료 슬라이서로 유입을 만들고, 애니메이션 프리셋과 팔레트 팩을 1회 구매 상품으로 판매한다. 게임잼 직전에 바로 쓸 수 있는 소재라는 점이 구매 근거다.",
+  "source": "https://github.com/xikhar/pixelcore",
+  "inspired_by": "xikhar/pixelcore",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-08_180012",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-08 18:14 MVP 2026-12-08_180012 (trend): sprite-sheet-surgeon"
+  ],
+  "files": 6,
+  "code_lines": 1837,
+  "tests": "-",
+  "test_summary": "20 unit tests passed; browser smoke clicked 10 buttons with loadErrors and clickErrors both empty",
+  "done": [
+   "PNG·WEBP·JPEG 드래그 앤 드롭 및 파일 선택 가져오기, 예제 시트",
+   "행·열 수동 자르기와 명확한 입력 검증 메시지",
+   "프레임별 투명 여백 자동 자르기, 공통 기준점 정렬, 피벗 십자선 미리보기",
+   "FPS 조절, 재생·일시정지, 프레임 이동, 잔상(어니언 스킨)",
+   "배경색 제거와 모서리 색 자동 집기, 허용 오차 조절",
+   "전체 프레임 대상 팔레트 추출 및 색 스냅",
+   "정리된 PNG 시트와 JSON 프레임 메타데이터 내보내기",
+   "localStorage 자동 저장·복원, 375px 모바일과 데스크톱 반응형 UI",
+   "키보드 접근, 한국어 UI, lang·title, 오프라인 동작"
+  ],
+  "not_done": [
+   "이미지에서 행·열을 자동 감지하지 않아 사용자가 직접 입력해야 함",
+   "여백 자동 자르기는 알파 기준이라 불투명 배경은 배경색 제거를 먼저 켜야 함",
+   "팔레트 추출이 정확한 RGB 빈도 기반이라 그라데이션·노이즈 이미지에는 거칠 수 있음",
+   "프레임 순서 드래그 변경, 다중 시트 관리, 4096px 초과 이미지는 지원하지 않음"
+  ],
+  "next": [
+   "AI 생성 시트의 행·열과 프레임 경계를 자동 감지해 첫 진입 장벽 낮추기",
+   "걷기·점프·공격 애니메이션 프리셋과 팔레트 팩을 1회 구매 상품으로 붙여 수익화하기",
+   "Unity·Godot·Phaser용 JSON 템플릿과 프로젝트 단위 저장을 추가해 재방문 이유 만들기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-23",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-08_180012-sprite-sheet-surgeon/"
  }
 ]
