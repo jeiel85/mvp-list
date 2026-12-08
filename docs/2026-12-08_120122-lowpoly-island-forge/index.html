@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="씨앗값과 슬라이더로 로우폴리 섬 지형을 만들고 PNG로 내려받는 오프라인 공방.">
+  <title>로우폴리 월드 공방 — 섬 지형 생성기</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M4 35 17 15l9 13 6-8 12 15Z" fill="#4f9145"/>
+        <path d="m17 15 9 13-9 7-8-20Z" fill="#7fb95b"/>
+        <path d="m32 20 12 15H20Z" fill="#326b3d"/>
+        <path d="M2 38c9 4 17-3 26 1s12 1 18-2v9H2Z" fill="#2b9aa0"/>
+        <circle cx="38" cy="10" r="4" fill="#e9b44c"/>
+      </svg>
+      <div>
+        <h1>로우폴리 월드 공방</h1>
+        <p class="tagline">씨앗값 하나로 나만의 섬을 깎고, PNG로 가져가세요.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-card" aria-labelledby="stage-title">
+      <div class="stage-topline">
+        <h2 id="stage-title" class="sr-only">섬 미리보기</h2>
+        <span class="chip" id="seedChip">씨앗 · —</span>
+        <span class="chip" id="statsChip">봉우리 —</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="scene" tabindex="0" aria-label="로우폴리 섬 지형. 캔버스를 누르거나 화살표 키로 지점을 옮기고 Enter로 편집합니다."></canvas>
+        <p class="canvas-hint" id="canvasHint">지형을 누르면 선택한 도구가 적용돼요.</p>
+      </div>
+      <div class="view-bar" role="group" aria-label="시점 조작">
+        <button type="button" class="icon-btn" data-action="rotate-left" aria-label="시점을 왼쪽으로 회전">↺</button>
+        <button type="button" class="icon-btn" data-action="rotate-right" aria-label="시점을 오른쪽으로 회전">↻</button>
+        <span class="view-spacer"></span>
+        <button type="button" class="icon-btn" data-action="zoom-out" aria-label="축소">−</button>
+        <output class="zoom-label" id="zoomLabel" aria-live="off">100%</output>
+        <button type="button" class="icon-btn" data-action="zoom-in" aria-label="확대">+</button>
+        <button type="button" class="text-btn" data-action="reset-view">시점 초기화</button>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="섬 설정">
+      <section class="card">
+        <h2>섬 만들기</h2>
+        <label class="field-label" for="seedInput">씨앗값</label>
+        <div class="input-row">
+          <input id="seedInput" name="seed" type="text" maxlength="24" autocomplete="off"
+            spellcheck="false" placeholder="예: 고요한 여우" aria-describedby="seedHelp seedError">
+          <button type="button" id="applySeed" class="primary-btn">적용</button>
+        </div>
+        <p class="help" id="seedHelp">같은 씨앗값과 설정이면 언제나 같은 섬이 만들어져요.</p>
+        <p class="error" id="seedError" role="alert" hidden></p>
+
+        <div class="slider-field">
+          <div class="slider-head">
+            <label for="sizeRange">섬 크기</label>
+            <output id="sizeValue" for="sizeRange">72%</output>
+          </div>
+          <input id="sizeRange" type="range" min="35" max="115" value="72" step="1">
+        </div>
+        <div class="slider-field">
+          <div class="slider-head">
+            <label for="waterRange">수면 높이</label>
+            <output id="waterValue" for="waterRange">38%</output>
+          </div>
+          <input id="waterRange" type="range" min="0" max="90" value="38" step="1">
+        </div>
+        <div class="slider-field">
+          <div class="slider-head">
+            <label for="roughRange">거칠기</label>
+            <output id="roughValue" for="roughRange">50%</output>
+          </div>
+          <input id="roughRange" type="range" min="0" max="100" value="50" step="1">
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="generateBtn" class="primary-btn">새 섬 만들기</button>
+          <button type="button" id="undoBtn" class="ghost-btn">되돌리기</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>바이옴 테마</h2>
+        <div class="theme-grid" id="themeGrid" role="group" aria-label="바이옴 테마 선택"></div>
+      </section>
+
+      <section class="card">
+        <h2>편집 도구</h2>
+        <div class="tool-row" role="group" aria-label="지형 편집 도구">
+          <button type="button" class="tool-btn" data-tool="raise" aria-pressed="true">
+            <span aria-hidden="true">▲</span> 높이기
+          </button>
+          <button type="button" class="tool-btn" data-tool="lower" aria-pressed="false">
+            <span aria-hidden="true">▼</span> 낮추기
+          </button>
+        </div>
+        <p class="help">캔버스를 누르면 그 지점 주변이 부드럽게 바뀌어요. 캔버스에 포커스한 뒤 화살표 키 + Enter로도 편집할 수 있어요.</p>
+      </section>
+
+      <section class="card">
+        <h2>저장 · 내보내기</h2>
+        <div class="action-row wrap">
+          <button type="button" id="saveBtn" class="ghost-btn">저장</button>
+          <button type="button" id="loadBtn" class="ghost-btn">불러오기</button>
+          <button type="button" id="exportBtn" class="primary-btn">PNG 내보내기</button>
+        </div>
+        <div class="slot" id="slotInfo">
+          <strong>저장된 월드</strong>
+          <span id="slotDetail">아직 저장된 월드가 없어요.</span>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>모든 작업은 이 브라우저 안에만 저장됩니다. 인터넷 연결 없이 동작해요.</p>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

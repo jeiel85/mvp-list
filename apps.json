@@ -565,5 +565,60 @@
   "repo": null,
   "prune_after": "2027-01-23",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-08-rocket-stability-lab/"
+ },
+ {
+  "date": "2026-12-08",
+  "dir": "2026-12-08_120122-lowpoly-island-forge",
+  "slug": "lowpoly-island-forge",
+  "title": "로우폴리 월드 공방",
+  "one_liner": "게임 개발자와 지도 제작자가 씨앗값과 슬라이더만으로 로우폴리 섬 지형을 만들고 PNG로 내려받을 수 있다.",
+  "target_user": "게임 잼에 참여하는 인디 게임 개발자와 테이블탑 RPG용 지도를 빠르게 만들고 싶은 취미 지도 제작자",
+  "monetization": "고해상도(4K) 내보내기와 프리미엄 바이옴 팔레트 팩을 1회 결제로 판매한다. 게임 잼·프로토타입용 에셋에 소액을 지불하는 인디 개발자층이 이미 존재하고 로우폴리 에셋 마켓도 활성화되어 있기 때문이다.",
+  "source": "https://helsinki.catjam.fi/",
+  "inspired_by": "Show HN: Low-Poly Version of Helsinki",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-08_120122",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-08 12:16 MVP 2026-12-08_120122 (trend): lowpoly-island-forge"
+  ],
+  "files": 10,
+  "code_lines": 1483,
+  "tests": "-",
+  "test_summary": "node --test app/ 16개 통과, 브라우저 스모크 loadErrors/clickErrors 비어 있음(17/17 버튼 클릭)",
+  "done": [
+   "씨앗값 기반 절차적 섬 생성과 섬 크기·수면 높이·거칠기 슬라이더",
+   "등각 투영 Canvas 로우폴리 삼각형 렌더링과 플랫 셰이딩",
+   "클릭/키보드로 높이기·낮추기 지형 편집, 회전·확대/축소·시점 초기화",
+   "정글·극지·사막·황혼 4가지 바이옴 테마 즉시 적용",
+   "현재 화면 PNG 내보내기",
+   "localStorage 자동 저장·수동 저장·불러오기와 빈 상태 안내",
+   "씨앗값 입력 검증, 되돌리기, 봉우리·육지 비율 요약",
+   "모바일 우선 반응형 레이아웃과 키보드 포커스/ARIA 상태"
+  ],
+  "not_done": [
+   "지형 편집은 고정 25×25 격자에만 적용되며 브러시 크기·강도 세부 조절은 없음",
+   "저장 슬롯이 하나뿐이라 여러 월드 이름 관리나 파일 가져오기는 없음",
+   "물은 별도 평면이 아니라 수면 아래 삼각형을 물색으로 칠해 아주 확대하면 각진 물결이 보임",
+   "4K 고해상도 내보내기, 프리미엄 팔레트, 나무·집 같은 소품 배치는 미구현",
+   "한국어 폰트를 번들하지 않아 CJK 폰트가 없는 환경에서는 글자가 네모로 보일 수 있음"
+  ],
+  "next": [
+   "고해상도(4K) PNG와 투명 배경 내보내기를 유료 옵션으로 분리해 인디 개발자에게 판매하기",
+   "여러 월드 저장 슬롯과 JSON 가져오기·내보내기, 바이옴별 소품 팩을 추가해 재방문 이유 만들기",
+   "게임 잼용 배경 세트·지도 프리셋을 묶은 유료 팩과 사용량 기반 결제를 실험하기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-23",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-08_120122-lowpoly-island-forge/"
  }
 ]
