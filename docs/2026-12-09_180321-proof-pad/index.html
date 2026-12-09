@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="명제논리 식의 진리표와 반례를 확인하고, 자연연역 증명을 한 줄씩 검증하는 오프라인 학습 도구.">
+  <title>증명 패드 · 진리표와 자연연역 연습</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <rect x="3" y="3" width="34" height="34" rx="9" fill="currentColor" opacity=".12"></rect>
+        <path d="M10 13h13M10 20h9M10 27h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+        <path d="m23 25 3.2 3.2L33 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <div>
+        <h1>증명 패드</h1>
+        <p class="tagline">진리표 · 반례 · 자연연역을 한 화면에서</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="saveBtn" class="ghost">저장</button>
+      <button type="button" id="shareBtn" class="ghost">공유 링크</button>
+    </div>
+  </header>
+
+  <p id="toast" class="toast" role="status" aria-live="polite"></p>
+
+  <nav class="tabs" role="tablist" aria-label="도구 선택">
+    <button type="button" role="tab" id="tab-truth" data-tab="truth" aria-selected="true" aria-controls="pane-truth">진리표</button>
+    <button type="button" role="tab" id="tab-inference" data-tab="inference" aria-selected="false" aria-controls="pane-inference" tabindex="-1">반례 찾기</button>
+    <button type="button" role="tab" id="tab-proof" data-tab="proof" aria-selected="false" aria-controls="pane-proof" tabindex="-1">증명</button>
+    <button type="button" role="tab" id="tab-practice" data-tab="practice" aria-selected="false" aria-controls="pane-practice" tabindex="-1">연습</button>
+  </nav>
+
+  <main id="main">
+    <section id="pane-truth" role="tabpanel" aria-labelledby="tab-truth" tabindex="0">
+      <div class="card">
+        <h2>진리표 만들기</h2>
+        <p class="lede">식을 입력하면 변수 조합마다의 참·거짓을 표로 보여 줍니다. 최대 6개 변수까지 계산합니다.</p>
+        <label for="formulaInput">명제논리 식</label>
+        <input id="formulaInput" name="formula" type="text" value="p → (q ∧ ¬r)"
+          autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="formulaHelp formulaError">
+        <p id="formulaHelp" class="hint">연산자: ¬(not) ∧(and) ∨(or) →(→) ↔(↔). 예: <code>(p ∧ q) → r</code></p>
+        <div class="keypad" role="group" aria-label="기호 빠른 입력">
+          <button type="button" class="key" data-insert="¬">¬</button>
+          <button type="button" class="key" data-insert="∧">∧</button>
+          <button type="button" class="key" data-insert="∨">∨</button>
+          <button type="button" class="key" data-insert="→">→</button>
+          <button type="button" class="key" data-insert="↔">↔</button>
+          <button type="button" class="key" data-insert="(">(</button>
+          <button type="button" class="key" data-insert=")">)</button>
+          <button type="button" class="key" data-insert="⊥">⊥</button>
+        </div>
+        <div class="examples" role="group" aria-label="예시 식">
+          <button type="button" class="chip" data-example="p → (q ∧ ¬r)">예시 1</button>
+          <button type="button" class="chip" data-example="(p → q) ↔ (¬q → ¬p)">대우</button>
+          <button type="button" class="chip" data-example="(p ∨ q) ∧ ¬(p ∧ q)">배타적 선언</button>
+        </div>
+        <p id="formulaError" class="error" role="alert"></p>
+        <div id="truthSummary" class="summary" aria-live="polite"></div>
+        <div id="truthTableWrap" class="table-wrap"></div>
+      </div>
+      <details class="card info-card">
+        <summary>문법 도움말</summary>
+        <ul>
+          <li><code>¬</code>는 가장 세게, <code>∧</code>·<code>∨</code>가 그다음, <code>→</code>·<code>↔</code>가 가장 약하게 묶입니다.</li>
+          <li><code>~</code>, <code>&amp;</code>, <code>|</code>, <code>-&gt;</code>, <code>&lt;-&gt;</code> 같은 ASCII 표기도 받습니다.</li>
+          <li>변수 이름은 영문·한글 모두 가능합니다. 예: <code>비가온다 → 우산</code></li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="pane-inference" role="tabpanel" aria-labelledby="tab-inference" tabindex="0" hidden>
+      <div class="card">
+        <h2>반례 찾기</h2>
+        <p class="lede">전제가 모두 참인데 결론이 거짓인 조합이 있는지 찾습니다. 반례가 없으면 그 추론은 타당합니다.</p>
+        <label for="premiseInput">전제 <span class="hint-inline">한 줄에 하나</span></label>
+        <textarea id="premiseInput" name="premises" rows="3" spellcheck="false">p → q
+p</textarea>
+        <label for="conclusionInput">결론</label>
+        <input id="conclusionInput" name="conclusion" type="text" value="q" autocomplete="off" spellcheck="false" aria-describedby="inferenceError">
+        <button type="button" id="checkInferenceBtn" class="primary">반례 찾기</button>
+        <p id="inferenceError" class="error" role="alert"></p>
+        <div id="inferenceResult" class="summary" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="pane-proof" role="tabpanel" aria-labelledby="tab-proof" tabindex="0" hidden>
+      <div class="card proof-goal">
+        <h2>자연연역 증명</h2>
+        <p class="lede">목표 식을 정하고 한 줄씩 추가하세요. 규칙과 인용 줄이 맞는지 즉시 검사합니다.</p>
+        <label for="goalInput">목표 식</label>
+        <input id="goalInput" name="goal" type="text" value="q" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="proof-grid">
+        <div class="card">
+          <div class="proof-toolbar">
+            <h3>증명 줄</h3>
+            <span id="proofBadge" class="badge" aria-live="polite"></span>
+          </div>
+          <div id="proofLines" class="proof-lines"></div>
+          <div id="proofStatus" class="summary" aria-live="polite"></div>
+        </div>
+        <form id="lineForm" class="card line-form" novalidate>
+          <h3>줄 추가</h3>
+          <label for="lineFormula">식</label>
+          <input id="lineFormula" name="lineFormula" type="text" autocomplete="off" spellcheck="false" placeholder="예: p ∧ q">
+          <label for="lineRule">규칙</label>
+          <select id="lineRule" name="lineRule"></select>
+          <p id="ruleHelp" class="hint"></p>
+          <label for="lineRefs">인용 줄 번호 <span class="hint-inline">쉼표로 구분</span></label>
+          <input id="lineRefs" name="lineRefs" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1, 2">
+          <label for="lineDepth">들여쓰기</label>
+          <select id="lineDepth" name="lineDepth">
+            <option value="0">0 · 전제/최상위</option>
+            <option value="1">1 · 하위 증명</option>
+            <option value="2">2 · 하위 증명 안</option>
+            <option value="3">3 · 더 안쪽</option>
+            <option value="4">4 · 더 깊이</option>
+            <option value="5">5 · 최대 깊이</option>
+          </select>
+          <button type="submit" id="addLineBtn" class="primary">줄 추가</button>
+          <p id="lineError" class="error" role="alert"></p>
+          <div class="form-actions">
+            <button type="button" id="undoBtn" class="ghost">마지막 줄 삭제</button>
+            <button type="button" id="clearProofBtn" class="ghost">전체 비우기</button>
+          </div>
+        </form>
+      </div>
+      <details class="card info-card">
+        <summary>규칙 빠른 안내</summary>
+        <ul>
+          <li><strong>→I</strong>와 <strong>¬I</strong>는 ‘가정’ 줄과 그 안의 마지막 줄을 인용하고, 반드시 들여쓰기를 되돌린 뒤 씁니다.</li>
+          <li><strong>∨E</strong>는 <code>A∨B</code>, <code>A→C</code>, <code>B→C</code>를 인용해 <code>C</code>를 얻습니다.</li>
+          <li>각 줄의 <em>들여쓰기 조정</em>·<em>삭제</em> 버튼으로 구조를 고칠 수 있습니다.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="pane-practice" role="tabpanel" aria-labelledby="tab-practice" tabindex="0" hidden>
+      <div class="card">
+        <h2>연습 문제</h2>
+        <p class="lede">힌트를 먼저 보고, 직접 증명한 뒤 풀이를 펼쳐 비교해 보세요. 문제를 작업대로 보내면 전제와 목표가 채워집니다.</p>
+        <div id="problemList" class="problem-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>모든 계산은 이 브라우저 안에서만 이루어집니다. 서버 전송·로그인·추적 없음.</p>
+    <p><span id="storageNote">작업은 이 기기에 자동 저장됩니다.</span></p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
