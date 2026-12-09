@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CSV 파일로 그룹별 성과 차트와 고객사용 한 장 리포트를 만드는 오프라인 도구">
+  <title>리포트 한 장 · CSV로 만드는 성과 리포트</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="9" fill="currentColor"></rect>
+          <rect x="8" y="17" width="4" height="7" rx="1.4" fill="#fff"></rect>
+          <rect x="14" y="12" width="4" height="12" rx="1.4" fill="#fff"></rect>
+          <rect x="20" y="8" width="4" height="16" rx="1.4" fill="#fff"></rect>
+        </svg>
+        <span>리포트 한 장</span>
+      </div>
+      <span class="privacy-pill">오프라인 · 브라우저 안에서만</span>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">CSV → 한 장 리포트</p>
+      <h1>숫자는 CSV로,<br>리포트는 한 장으로.</h1>
+      <p class="lede">광고·SNS 성과 CSV를 끌어다 놓으면 그룹별 차트와 고객사용 리포트를 바로 만들 수 있어요. 설치도, 로그인도, 데이터 업로드도 없습니다.</p>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+    <div class="layout">
+      <div class="col">
+        <section class="card" aria-labelledby="import-title">
+          <div class="card-head">
+            <h2 id="import-title">1. 데이터 불러오기</h2>
+            <span class="hint">CSV</span>
+          </div>
+          <div id="dropzone" class="dropzone">
+            <svg class="drop-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <path d="M24 32V10m0 0-8 8m8-8 8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M8 30v5a5 5 0 0 0 5 5h22a5 5 0 0 0 5-5v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+            </svg>
+            <p><strong>CSV 파일을 끌어다 놓으세요</strong></p>
+            <label class="file-label" for="fileInput">파일 선택</label>
+            <input id="fileInput" class="sr-only" type="file" accept=".csv,text/csv,text/plain">
+            <p class="fine">쉼표·세미콜론·탭 구분과 따옴표를 지원합니다 · 최대 5MB</p>
+          </div>
+          <div class="row-actions">
+            <button type="button" id="sampleBtn" class="btn btn-primary">예시 데이터 불러오기</button>
+            <button type="button" id="resetBtn" class="btn btn-ghost">초기화</button>
+          </div>
+          <div id="datasetMeta" class="dataset-meta" hidden>
+            <div class="meta-top">
+              <span id="datasetName" class="file-chip"></span>
+              <span id="datasetCounts" class="meta-count"></span>
+            </div>
+            <ul id="datasetTypes" class="type-list" aria-label="감지된 열 유형"></ul>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="recent-title">
+          <div class="card-head">
+            <h2 id="recent-title">최근 데이터</h2>
+            <span class="hint">이 브라우저</span>
+          </div>
+          <ul id="recentList" class="list"></ul>
+          <p id="recentEmpty" class="empty-note">저장된 데이터가 없습니다. CSV를 불러오면 최근 3개까지 여기에 보관됩니다.</p>
+        </section>
+
+        <section class="card" aria-labelledby="tpl-title">
+          <div class="card-head">
+            <h2 id="tpl-title">리포트 템플릿</h2>
+            <span class="hint">재사용</span>
+          </div>
+          <div class="field">
+            <label for="templateName">템플릿 이름</label>
+            <div class="inline">
+              <input id="templateName" type="text" maxlength="40" placeholder="예: A사 월간 채널 리포트" autocomplete="off">
+              <button type="button" id="saveTemplateBtn" class="btn btn-secondary">템플릿 저장</button>
+            </div>
+          </div>
+          <ul id="templateList" class="list"></ul>
+          <p id="templateEmpty" class="empty-note">저장된 템플릿이 없습니다. 지금 설정을 저장해 두면 다음 달에 한 번에 불러올 수 있어요.</p>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card" aria-labelledby="builder-title">
+          <div class="card-head">
+            <h2 id="builder-title">2. 리포트 구성</h2>
+            <span class="hint">클릭 몇 번</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="groupBy">그룹 기준</label>
+              <select id="groupBy"></select>
+            </div>
+            <div class="field">
+              <label for="agg">집계</label>
+              <select id="agg">
+                <option value="sum">합계</option>
+                <option value="avg">평균</option>
+                <option value="count">건수</option>
+                <option value="min">최솟값</option>
+                <option value="max">최댓값</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="valueCol">값 열</label>
+              <select id="valueCol"></select>
+            </div>
+            <div class="field">
+              <label for="sort">정렬</label>
+              <select id="sort">
+                <option value="value_desc">값 큰 순</option>
+                <option value="value_asc">값 작은 순</option>
+                <option value="name">이름순</option>
+                <option value="original">원본 순서</option>
+              </select>
+            </div>
+          </div>
+          <fieldset class="field chart-type">
+            <legend>차트 종류</legend>
+            <label class="seg"><input type="radio" name="chartType" value="bar" checked><span>막대</span></label>
+            <label class="seg"><input type="radio" name="chartType" value="line"><span>선</span></label>
+          </fieldset>
+          <div class="filter-box">
+            <label class="check"><input type="checkbox" id="filterOn"> 필터 사용</label>
+            <div id="filterFields" class="grid-3" hidden>
+              <div class="field">
+                <label for="filterCol">필터 열</label>
+                <select id="filterCol"></select>
+              </div>
+              <div class="field">
+                <label for="filterOp">조건</label>
+                <select id="filterOp"></select>
+              </div>
+              <div class="field">
+                <label for="filterValue">값</label>
+                <input id="filterValue" type="text" placeholder="예: 검색" autocomplete="off">
+              </div>
+            </div>
+          </div>
+          <p id="builderError" class="inline-error" role="alert" hidden></p>
+        </section>
+
+        <section class="card" aria-labelledby="chart-title">
+          <div class="card-head">
+            <h2 id="chart-title">3. 차트 미리보기</h2>
+            <span class="hint" id="chartHint">데이터 대기 중</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartCanvas" role="img" aria-label="아직 데이터가 없습니다"></canvas>
+          </div>
+          <div id="stats" class="stats" hidden>
+            <div class="stat"><span class="stat-label">총 합계</span><strong id="statTotal">–</strong></div>
+            <div class="stat"><span class="stat-label">그룹 평균</span><strong id="statAvg">–</strong></div>
+            <div class="stat"><span class="stat-label">그룹 수</span><strong id="statGroups">–</strong></div>
+            <div class="stat"><span class="stat-label">분석 행</span><strong id="statRows">–</strong></div>
+          </div>
+          <div id="tableWrap" class="table-wrap" hidden>
+            <table>
+              <caption class="sr-only">집계 결과 표</caption>
+              <thead>
+                <tr>
+                  <th scope="col">그룹</th>
+                  <th scope="col" id="tableValueHead">값</th>
+                  <th scope="col" class="num" id="tableCountHead">건수</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+          <div class="row-actions">
+            <button type="button" id="pngBtn" class="btn btn-primary">PNG 리포트 저장</button>
+            <button type="button" id="csvBtn" class="btn btn-secondary">표 CSV 저장</button>
+          </div>
+          <p class="fine">PNG는 1080 × 1350 크기의 한 장 리포트로 저장됩니다.</p>
+        </section>
+
+        <section class="card" aria-labelledby="report-title">
+          <div class="card-head">
+            <h2 id="report-title">4. 고객사용 리포트</h2>
+            <span class="hint">1080 × 1350</span>
+          </div>
+          <div class="report-preview">
+            <canvas id="reportCanvas" role="img" aria-label="고객사용 리포트 미리보기"></canvas>
+          </div>
+          <details class="branding">
+            <summary>브랜드와 제목 바꾸기</summary>
+            <div class="grid-2">
+              <div class="field">
+                <label for="titleInput">리포트 제목</label>
+                <input id="titleInput" type="text" maxlength="80" placeholder="월간 성과 리포트" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="clientInput">고객사명</label>
+                <input id="clientInput" type="text" maxlength="60" placeholder="예: (주)봄마케팅" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="brandInput">브랜드명</label>
+                <input id="brandInput" type="text" maxlength="40" placeholder="내 브랜드" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="logoInput">로고 글자 (최대 3자)</label>
+                <input id="logoInput" type="text" maxlength="3" placeholder="예: RM" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="accentInput">브랜드 색상</label>
+                <div class="color-row">
+                  <input id="accentInput" type="color" value="#0f766e">
+                  <span class="fine">로고와 차트에 함께 적용됩니다.</span>
+                </div>
+              </div>
+            </div>
+          </details>
+          <p class="fine">제목·고객사명·브랜드 색상은 PNG 리포트에 그대로 들어갑니다.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>리포트 한 장 · 모든 데이터는 브라우저 안에서만 처리되고 저장됩니다.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

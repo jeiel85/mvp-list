@@ -1,15 +1,16 @@
 # MVP 목록
 
-hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-09 06:18 KST
+hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-09 12:21 KST
 
-- 앱 14개 (완성 12 · 실패 2) · 보관 4개
-- 실행 15회 · 코드 23,900줄 · 테스트 154개
+- 앱 15개 (완성 13 · 실패 2) · 보관 4개
+- 실행 16회 · 코드 26,697줄 · 테스트 154개
 - 보관하지 않은 앱은 마지막 작업 뒤 약 45일이 지나면 서버에서 정리되지만, 목록과 데모는 여기 계속 남습니다.
 - 키울 앱은 MVP 개발 봇에게 "보관해"라고 하면 따로 저장소(`jeiel85/mvp-<앱>`)가 생깁니다.
 - 완성된 앱은 데모가 GitHub Pages에서 바로 열립니다: https://jeiel85.github.io/mvp-list/
 
 | 날짜 | 앱 | 상태 | 작업 횟수 | 코드(줄) | 테스트 | 최근 작업: 된 것 / 남은 것 | 링크 |
 |---|---|---|---|---|---|---|---|
+| 2026-12-09 | [리포트 한 장](#2026-12-09_120024-one-page-report) | 진행 중 (~2027-01-24 정리) | 1 | 2,797 | - | 11 / 8 | [데모](https://jeiel85.github.io/mvp-list/2026-12-09_120024-one-page-report/) |
 | 2026-12-09 | [문맥 단어밭](#2026-12-09-context-vocab-garden) | 진행 중 (~2027-01-24 정리) | 1 | 1,926 | 19 | 6 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-09-context-vocab-garden/) |
 | 2026-12-08 | [스프라이트 정리실](#2026-12-08_180012-sprite-sheet-surgeon) | 진행 중 (~2027-01-23 정리) | 1 | 1,837 | - | 9 / 4 | [데모](https://jeiel85.github.io/mvp-list/2026-12-08_180012-sprite-sheet-surgeon/) |
 | 2026-12-08 | [로우폴리 월드 공방](#2026-12-08_120122-lowpoly-island-forge) | 진행 중 (~2027-01-23 정리) | 1 | 1,483 | - | 8 / 5 | [데모](https://jeiel85.github.io/mvp-list/2026-12-08_120122-lowpoly-island-forge/) |
@@ -24,6 +25,52 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 | 2026-12-02 | [슬롭린트](#2026-12-02-slop-lint) | 실패 | 0 | 191 | - | 0 / 0 | - |
 | 2026-12-01 | [살림장부](#2026-12-01_231340-pocket-ledger) | 보관 | 1 | 1,794 | 18 | 9 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01_231340-pocket-ledger/) · [저장소](https://github.com/jeiel85/mvp-pocket-ledger) |
 | 2026-12-01 | [보표런](#2026-12-01-sight-reading-sprint) | 보관 | 2 | 2,112 | 14 | 3 / 0 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01-sight-reading-sprint/) · [저장소](https://github.com/jeiel85/mvp-sight-reading-sprint) |
+
+<a id="2026-12-09_120024-one-page-report"></a>
+## 리포트 한 장 (`one-page-report`)
+
+> CSV 파일을 올리면 클릭 몇 번으로 그룹별 성과 차트와 고객사용 한 장 리포트를 만들어 PNG로 내려받을 수 있어요.
+
+- **상태**: 진행 중
+- **누구를 위해**: 매달 광고·SNS 성과를 CSV로 받아 고객사에 리포트를 만들어야 하는 프리랜서 마케터와 퍼포먼스 분석가
+- **수익 가설**: 핵심 기능은 무료로 제공하고, 로고·브랜드 색상 적용, 무제한 리포트 템플릿 저장, 고해상도 PNG 내보내기를 1회 결제(예: $9) 프로 언락으로 판매한다. 매달 반복되는 고객 리포트 작업을 줄이고 결과물을 전문적으로 보이게 하려는 프리랜서에게 지불 이유가 분명하다.
+- **출처**: Show HN: Postbird – Lightweight Postgres GUI for Mac, Linux and Windows (https://postbirdapp.com/)
+- **규모**: 파일 13개 · 코드 2,797줄 · 30 node:test tests passed; browser smoke at 375px: loadErrors 0, clickErrors 0, external requests 0
+
+**작업 이력**
+
+1. `2026-12-09_120024` 트렌드에서 새로 만듦 — 완료
+
+**최근 작업에서 된 것**
+
+- Drag-and-drop or file-picker CSV import with quoted fields, escaped quotes, embedded newlines, BOM removal, delimiter detection (comma/semicolon/tab), duplicate-header handling and ragged-row padding
+- Automatic column type detection (number/date/text) with Korean type chips, including currency separators, parentheses negatives and percent values
+- Guided pivot builder: group-by column, numeric value column, sum/average/count/min/max, four sort modes and optional type-aware filter (contains, equals, comparisons, empty/not empty)
+- Instant Canvas bar and line chart with zero baseline, nice ticks, compact 억/만 axis labels, value labels, truncated/rotated category labels and aria-label
+- Aggregated preview table with a 100-row cap, plus separate count-column handling for count aggregation
+- User-branded 1080×1350 one-page PNG report (canvas) with title, client, brand name, 3-character logo monogram, accent color, chart, summary cards and top-group table
+- Aggregated-table CSV export with UTF-8 BOM and correct quoting, including a dedicated two-column count export
+- localStorage persistence: last 3 datasets (reload/delete) and up to 20 named report templates (apply/delete), plus saved branding settings; graceful quota-failure messages
+- Built-in 24-row Korean advertising sample dataset for instant trial
+- Mobile-first Korean UI at 375px and desktop, empty states, inline validation, keyboard-accessible controls, skip link, lang and title
+- Offline-only implementation: no build step, no npm dependencies, no CDN, no network calls, no external fonts or images
+
+**남은 것**
+
+- Logo is a text monogram only; image/SVG logo upload is not implemented
+- CSV only — no XLSX, JSON, Google Sheets or pasted-table import
+- No multi-dataset merge/join or period-over-period comparison
+- Report table shows only the top 7 groups; the full list is available only via CSV export
+- Chart has no hover tooltips or keyboard exploration of individual data points (the HTML table is the accessible alternative)
+- Very large CSVs (tens of thousands of rows) may feel slow; hard-stopped at 60,000 rows / 5MB
+- No PDF/PPT export, dark mode, English UI, cloud sync or share links
+- No automated visual regression or accessibility audit beyond the browser smoke run; Korean glyph rendering depends on the OS/browser having a Korean font
+
+**다음에 할 일**
+
+- 1회 결제 Pro 언락($9)을 붙이기: 로고 이미지 업로드, 브랜드 프리셋 저장, PDF/PPT 내보내기, 워터마크 제거를 묶어 반복 리포트 비용을 줄이는 가치를 판매
+- 실제 마케터 5명의 월간 CSV로 테스트해 템플릿 재사용률과 리포트 완성까지 걸리는 시간을 측정하고, 유료 전환 퍼널(예시 데이터 → 첫 PNG → 템플릿 저장 → 언락)을 설계
+- 고객사 전달 워크플로를 강화: 서버 없는 리포트 파일 번들(HTML+PNG+CSV) 내보내기, 전월 대비 비교, 예약 리마인더로 매달 반복 사용을 습관화
 
 <a id="2026-12-09-context-vocab-garden"></a>
 ## 문맥 단어밭 (`context-vocab-garden`)
