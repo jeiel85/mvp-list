@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>스티커 시트 공방 — 사진으로 도무송 스티커 만들기</title>
+    <meta
+      name="description"
+      content="사진 한 장을 원형·하트·별 모양 도무송 스티커 시트로 만들고 A4/Letter 300 DPI PNG로 인쇄하는 브라우저 도구."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="6" y="6" width="36" height="36" rx="9" fill="currentColor" opacity=".12" />
+          <circle cx="18" cy="19" r="6" fill="currentColor" />
+          <path d="M28 13l2.2 6.3L37 21l-6.8 1.7L28 29l-2.2-6.3L19 21l6.8-1.7z" fill="currentColor" />
+          <rect x="14" y="30" width="20" height="5" rx="2.5" fill="currentColor" opacity=".7" />
+        </svg>
+        <div>
+          <h1>스티커 시트 공방</h1>
+          <p class="brand-sub">사진 한 장 → 도무송 스티커 시트</p>
+        </div>
+      </div>
+      <p class="tagline">
+        원하는 모양으로 자르고, 흰 테두리와 배열을 다듬어 인쇄용 300 DPI PNG로 내려받으세요.
+        사진과 작업 내용은 이 브라우저 밖으로 나가지 않습니다.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="card photo" aria-labelledby="photo-title">
+        <div class="card-head">
+          <span class="step">1</span>
+          <div>
+            <h2 id="photo-title">사진 넣기</h2>
+            <p class="sub">JPG, PNG, WEBP · 10MB 이하</p>
+          </div>
+        </div>
+        <div class="row wrap">
+          <label class="file-btn" for="fileInput">
+            사진 선택
+            <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+          </label>
+          <button id="sampleBtn" class="btn ghost" type="button">샘플 사진 쓰기</button>
+        </div>
+        <p id="photoEmpty" class="empty-note">아직 사진이 없어요. 사진을 고르거나 샘플로 먼저 둘러보세요.</p>
+        <div id="sourceWrap" class="source-wrap" hidden>
+          <canvas id="sourceCanvas" width="640" height="400" aria-label="편집 중인 사진 미리보기"></canvas>
+          <p id="bgInfo" class="hint"></p>
+        </div>
+        <div class="field-group" id="bgTools">
+          <label class="check">
+            <input id="bgOn" type="checkbox" />
+            <span>배경색 지우기</span>
+          </label>
+          <label class="field" for="tolerance">
+            <span class="field-label">색 허용 범위 <output id="toleranceOut">40</output></span>
+            <input id="tolerance" type="range" min="0" max="150" step="1" value="40" />
+          </label>
+          <div class="row wrap">
+            <button id="autoBgBtn" class="btn small ghost" type="button">배경색 자동 선택</button>
+            <button id="resetBgBtn" class="btn small ghost" type="button">배경 복원</button>
+          </div>
+          <p class="hint">사진 네 모서리의 색을 기준으로 비슷한 색을 투명하게 만듭니다. 허용 범위를 올리면 더 많이 지워집니다.</p>
+        </div>
+      </section>
+
+      <section class="card preview" aria-labelledby="preview-title">
+        <div class="card-head">
+          <span class="step">4</span>
+          <div>
+            <h2 id="preview-title">시트 미리보기</h2>
+            <p class="sub">재단선은 점선으로 표시됩니다</p>
+          </div>
+        </div>
+        <div class="sheet-frame">
+          <canvas id="sheetCanvas" width="680" height="962" aria-label="스티커 시트 미리보기"></canvas>
+        </div>
+        <p id="layoutNote" class="hint" aria-live="polite">사진을 넣으면 시트가 여기에 나타납니다.</p>
+      </section>
+
+      <section class="card shape" aria-labelledby="shape-title">
+        <div class="card-head">
+          <span class="step">2</span>
+          <div>
+            <h2 id="shape-title">모양과 테두리</h2>
+            <p class="sub">도무송 재단 모양을 고르세요</p>
+          </div>
+        </div>
+        <label class="field" for="shapeSelect">
+          <span class="field-label">스티커 모양</span>
+          <select id="shapeSelect">
+            <option value="circle">원형</option>
+            <option value="rounded">둥근 사각형</option>
+            <option value="star">별</option>
+            <option value="heart">하트</option>
+            <option value="custom">직접 그린 외곽선</option>
+          </select>
+        </label>
+        <label class="field" for="borderRange">
+          <span class="field-label">흰 테두리 <output id="borderOut">3 mm</output></span>
+          <input id="borderRange" type="range" min="0" max="12" step="1" value="3" />
+        </label>
+        <div id="customWrap" class="custom-wrap" hidden>
+          <canvas id="drawCanvas" width="480" height="300" aria-label="직접 그리는 외곽선 캔버스"></canvas>
+          <div class="row wrap">
+            <button id="drawToggleBtn" class="btn small" type="button">그리기 시작</button>
+            <button id="clearOutlineBtn" class="btn small ghost" type="button">외곽선 지우기</button>
+          </div>
+          <p class="hint" id="drawHint">‘그리기 시작’을 누른 뒤 캔버스에 닫힌 모양을 그려 주세요. 세 점 이상이면 적용됩니다.</p>
+        </div>
+      </section>
+
+      <section class="card sheet" aria-labelledby="sheet-title">
+        <div class="card-head">
+          <span class="step">3</span>
+          <div>
+            <h2 id="sheet-title">시트 배열</h2>
+            <p class="sub">크기, 간격, 개수를 조절하세요</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <label class="field" for="paperSelect">
+            <span class="field-label">용지</span>
+            <select id="paperSelect">
+              <option value="a4">A4 · 210 × 297 mm</option>
+              <option value="letter">Letter · 216 × 279 mm</option>
+            </select>
+          </label>
+          <label class="field" for="countRange">
+            <span class="field-label">개수 <output id="countOut">6개</output></span>
+            <input id="countRange" type="range" min="1" max="30" step="1" value="6" />
+          </label>
+        </div>
+        <label class="field" for="sizeRange">
+          <span class="field-label">스티커 크기 <output id="sizeOut">50 mm</output></span>
+          <input id="sizeRange" type="range" min="25" max="90" step="1" value="50" />
+        </label>
+        <div class="grid-2">
+          <label class="field" for="spacingRange">
+            <span class="field-label">간격 <output id="spacingOut">4 mm</output></span>
+            <input id="spacingRange" type="range" min="0" max="20" step="1" value="4" />
+          </label>
+          <label class="field" for="rotationRange">
+            <span class="field-label">기본 회전 <output id="rotationOut">0°</output></span>
+            <input id="rotationRange" type="range" min="-180" max="180" step="5" value="0" />
+          </label>
+        </div>
+        <label class="field" for="jitterRange">
+          <span class="field-label">회전 흔들림 <output id="jitterOut">±6°</output></span>
+          <input id="jitterRange" type="range" min="0" max="45" step="1" value="6" />
+        </label>
+        <label class="check">
+          <input id="cutLines" type="checkbox" checked />
+          <span>재단선 표시 (인쇄용 PNG에도 포함)</span>
+        </label>
+      </section>
+
+      <section class="card save" aria-labelledby="save-title">
+        <div class="card-head">
+          <span class="step">5</span>
+          <div>
+            <h2 id="save-title">저장하고 인쇄하기</h2>
+            <p class="sub">프로젝트는 이 브라우저에만 저장됩니다</p>
+          </div>
+        </div>
+        <label class="field" for="projectName">
+          <span class="field-label">프로젝트 이름</span>
+          <input id="projectName" type="text" maxlength="40" placeholder="예: 봄 다이어리 스티커" autocomplete="off" />
+        </label>
+        <div class="row wrap">
+          <button id="saveBtn" class="btn" type="button">이 시트 저장</button>
+          <button id="exportBtn" class="btn primary" type="button">300 DPI PNG 내려받기</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p class="hint">
+          내려받은 PNG는 A4 300 DPI(2480 × 3508 px) 기준입니다. 인쇄할 때 ‘실제 크기’와 ‘고품질’을 선택하세요.
+        </p>
+      </section>
+
+      <section class="card projects" aria-labelledby="projects-title">
+        <div class="card-head">
+          <span class="step soft">★</span>
+          <div>
+            <h2 id="projects-title">저장한 시트</h2>
+            <p class="sub">불러오면 사진과 설정이 그대로 돌아옵니다</p>
+          </div>
+        </div>
+        <p id="projectsEmpty" class="empty-note">아직 저장한 시트가 없어요. 위에서 이름을 적고 저장해 보세요.</p>
+        <ul id="projectList" class="project-list"></ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>스티커 시트 공방 · 모든 계산은 기기 안에서 이루어집니다.</p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
