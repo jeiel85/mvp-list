@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="평면으로 벽을 그리고 가구를 배치하면 아이소 입체 뷰로 바로 확인할 수 있는 방 설계 도구입니다." />
+    <title>아이소 방 설계 · 평면 스케치를 입체로</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M20 4 35 12v16L20 36 5 28V12Z" fill="#efe6d7" stroke="#5c5044" stroke-width="1.6" />
+          <path d="M20 4v16m0 0 15-8m-15 8L5 12" fill="none" stroke="#5c5044" stroke-width="1.6" />
+          <path d="M20 20v16" fill="none" stroke="#d9722b" stroke-width="1.8" />
+        </svg>
+        <div>
+          <h1>아이소 방 설계</h1>
+          <p>평면으로 그리고, 입체로 바로 확인하세요.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="fitBtn" type="button" class="ghost">화면 맞춤</button>
+        <button id="newBtn" type="button" class="ghost danger">새 도면</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel" aria-label="도면 도구와 요약">
+        <section class="panel-section tools-section">
+          <h2>도구</h2>
+          <div class="segmented" role="group" aria-label="편집 모드">
+            <button type="button" class="mode-btn active" data-mode="select" aria-pressed="true">선택</button>
+            <button type="button" class="mode-btn" data-mode="wall" aria-pressed="false">벽 그리기</button>
+            <button type="button" class="mode-btn" data-mode="furniture" aria-pressed="false">가구 놓기</button>
+          </div>
+          <label class="field" for="furnitureType">
+            <span>가구 종류</span>
+            <select id="furnitureType">
+              <option value="bed">침대 (1.5 × 2.0 m)</option>
+              <option value="desk">책상 (1.2 × 0.6 m)</option>
+              <option value="sofa">소파 (1.8 × 0.85 m)</option>
+              <option value="shelf">선반 (0.9 × 0.35 m)</option>
+            </select>
+          </label>
+          <div class="row">
+            <label class="field" for="wallHeight">
+              <span>벽 높이 (m)</span>
+              <input id="wallHeight" type="number" min="0.5" max="5" step="0.1" value="2.4" inputmode="decimal" />
+            </label>
+            <label class="field" for="wallThickness">
+              <span>벽 두께 (m)</span>
+              <input id="wallThickness" type="number" min="0.04" max="0.6" step="0.02" value="0.12" inputmode="decimal" />
+            </label>
+          </div>
+          <label class="checkbox">
+            <input id="snapToggle" type="checkbox" checked />
+            <span>25cm 격자에 맞추기</span>
+          </label>
+          <p id="inputError" class="error" role="alert" hidden></p>
+          <div class="row">
+            <button id="deleteBtn" type="button" class="ghost">선택 삭제</button>
+            <button id="rotateBtn" type="button" class="ghost">90° 회전</button>
+          </div>
+        </section>
+
+        <section class="panel-section metrics-section">
+          <h2>지금 도면</h2>
+          <dl class="metrics">
+            <div>
+              <dt>바닥 면적</dt>
+              <dd id="areaValue">—</dd>
+            </div>
+            <div>
+              <dt>벽 총 길이</dt>
+              <dd id="wallLengthValue">0.00 m</dd>
+            </div>
+            <div>
+              <dt>가구</dt>
+              <dd id="furnitureValue">0개</dd>
+            </div>
+          </dl>
+          <p id="areaHint" class="hint">벽이 닫히면 바닥 면적이 계산됩니다.</p>
+          <div id="warningBox" class="warnings" aria-live="polite"></div>
+        </section>
+
+        <section class="panel-section save-section">
+          <h2>저장 · 내보내기</h2>
+          <label class="field" for="planName">
+            <span>도면 이름</span>
+            <input id="planName" type="text" maxlength="40" placeholder="예: 원룸 이사 배치" />
+          </label>
+          <div class="row">
+            <button id="saveBtn" type="button">브라우저에 저장</button>
+            <button id="exampleBtn" type="button" class="ghost">예시 방</button>
+          </div>
+          <div class="row">
+            <button id="pngBtn" type="button">PNG 내보내기</button>
+            <button id="svgBtn" type="button">SVG 내보내기</button>
+          </div>
+          <p id="storageMsg" class="status" role="status" aria-live="polite"></p>
+          <div id="savedList" class="saved-list"></div>
+        </section>
+      </aside>
+
+      <section class="views" aria-label="도면 캔버스">
+        <div class="view-card">
+          <div class="view-head">
+            <h2>평면 편집</h2>
+            <span id="modeHint" class="chip">선택 모드</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="topCanvas" tabindex="0" aria-label="평면 편집 캔버스. 벽과 가구를 그리고 옮길 수 있습니다."></canvas>
+          </div>
+        </div>
+        <div class="view-card">
+          <div class="view-head">
+            <h2>아이소 입체 뷰</h2>
+            <span class="chip soft">실시간</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="isoCanvas" aria-label="아이소 입체 뷰 캔버스"></canvas>
+          </div>
+        </div>
+        <p class="help">단축키: <kbd>Delete</kbd> 삭제 · <kbd>R</kbd> 회전 · <kbd>1</kbd> 선택 · <kbd>2</kbd> 벽 · <kbd>3</kbd> 가구</p>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

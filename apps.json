@@ -1023,5 +1023,63 @@
   "repo": null,
   "prune_after": "2027-01-25",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-10_180224-sealed-file-capsule/"
+ },
+ {
+  "date": "2026-12-11",
+  "dir": "2026-12-11-iso-room-planner",
+  "slug": "iso-room-planner",
+  "title": "아이소 방 설계",
+  "one_liner": "방 도면을 그리고 벽을 세우면 즉시 입체 아이소 뷰로 가구 배치를 미리 볼 수 있다",
+  "target_user": "이사나 셀프 인테리어를 앞두고 가구 배치를 미리 확인하려는 1인 가구와 소규모 공간 기획자",
+  "monetization": "무료 도구에 원룸·스튜디오·카페 배치 템플릿 팩 10종을 약 $5 1회 구매로 판매한다. 페이퍼 플래너와 인테리어 앱에서 사람들이 이미 배치 템플릿에 돈을 내는 시장이 근거다.",
+  "source": "https://commonplace-technologies.github.io/kernel/testbed/",
+  "inspired_by": "Show HN: A modeling kernel for architecture based on paper surfaces, built solo",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-11",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-11 06:23 MVP 2026-12-11 (trend): iso-room-planner"
+  ],
+  "files": 9,
+  "code_lines": 2519,
+  "tests": "16",
+  "test_summary": "16 tests passed (node --test app/), 헤드리스 Chromium loadErrors·clickErrors 없음, 드로잉/리사이즈/저장/불러오기/내보내기 상호작용 검증 완료",
+  "done": [
+   "25cm 격자 평면 편집기: 벽 드래그 생성, 본체 이동, 끝점 리사이즈(공유 코너 동시 이동), 삭제",
+   "벽 높이·두께 조절 및 선택한 벽에 즉시 적용",
+   "Canvas 기반 실시간 아이소 입체 압출 뷰(가까운 벽은 반투명 처리)",
+   "침대·책상·소파·선반 배치와 90도 회전, 평면/입체 동시 표시",
+   "벽이 닫힌 방의 바닥 면적과 벽 총 길이 실시간 계산",
+   "가구 겹침, 벽-가구 겹침, 가구 사이 60cm 미만 통로 경고",
+   "localStorage 도면 저장·불러오기·삭제 및 자동 임시 저장",
+   "현재 아이소 뷰 PNG 내보내기와 도면 SVG 내보내기",
+   "모바일 375px 우선 반응형 레이아웃, 키보드 단축키, 입력 검증 메시지, 한국어 UI",
+   "16개 순수 함수 단위 테스트와 헤드리스 브라우저 버튼/상호작용 검증"
+  ],
+  "not_done": [
+   "실행 취소/다시 실행 없음",
+   "문·창 개구부, 다중 방, 곡선 벽 미지원(닫힌 단일 다각형만 면적 계산)",
+   "가구 크기 직접 입력과 자유 회전 미지원(90도 단위만 가능)",
+   "모바일 핀치 줌 없음(화면 맞춤과 휠 줌만 지원)",
+   "PNG는 현재 입체 뷰만 내보내며 평면 도면 PDF/공유 링크는 없음",
+   "두꺼운 벽 모서리의 아이소 렌더링에 미세한 이음선이 보일 수 있음"
+  ],
+  "next": [
+   "원룸·스튜디오·카페 배치 템플릿 팩 10종을 만들어 유료 팩(약 $5)으로 판매하고, 무료에는 1~2개만 제공하기",
+   "문·창 개구부와 벽 자동 연결, 실행 취소를 추가해 실제 이사·인테리어 계획에 끝까지 쓸 수 있는 도구로 만들기",
+   "완성된 배치를 PDF 체크리스트나 공유 가능한 이미지로 내보내는 기능을 붙여 부동산·소규모 공간 기획자용 유료 기능으로 확장하기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-26",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-11-iso-room-planner/"
  }
 ]
