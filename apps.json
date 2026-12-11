@@ -1081,5 +1081,31 @@
   "repo": null,
   "prune_after": "2027-01-26",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-11-iso-room-planner/"
+ },
+ {
+  "date": "2026-12-11",
+  "dir": "2026-12-11_120224-",
+  "slug": "",
+  "title": "2026-12-11_120224",
+  "one_liner": "",
+  "target_user": "",
+  "monetization": "",
+  "source": "",
+  "inspired_by": "",
+  "state": "실패",
+  "fail_reason": "결과 파일 없음",
+  "runs": [],
+  "commits": [],
+  "files": 0,
+  "code_lines": 0,
+  "tests": "-",
+  "test_summary": "",
+  "done": [],
+  "not_done": [],
+  "next": [],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-26",
+  "demo": null
  }
 ]
