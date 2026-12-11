@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="사진 한 장을 깊이와 테두리를 조절해 3D 프린터용 부조판 STL로 만드는 브라우저 공방.">
+  <title>부조판 공방 — 사진으로 만드는 3D 부조판</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#controls">설정으로 건너뛰기</a>
+
+  <div class="app">
+    <header class="hero">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="3" y="3" width="42" height="42" rx="10" fill="#f0dfd0"/>
+          <path d="M10 34V21l7-5 7 4 7-8 7 5v17z" fill="#b4552d"/>
+          <path d="M10 34h28v5H10z" fill="#7d3a1e"/>
+          <circle cx="34" cy="15" r="3.5" fill="#f8e7bd"/>
+        </svg>
+        <div>
+          <p class="eyebrow">사진 → 3D 부조판</p>
+          <h1>부조판 공방</h1>
+        </div>
+      </div>
+      <p class="tagline">
+        사진을 불러와 깊이와 테두리를 다듬고, 슬라이서에 바로 넣을 수 있는
+        물샘 없는 부조판 STL로 내려받으세요. 설치도, 로그인도 필요 없습니다.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="preview-col" aria-labelledby="previewTitle">
+        <div class="card preview-card">
+          <div class="card-head">
+            <h2 id="previewTitle">미리보기</h2>
+            <span class="badge" id="meshStats">사진을 기다리는 중</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="previewCanvas" tabindex="0" role="img"
+              aria-label="3D 부조판 미리보기. 마우스로 끌거나 방향키로 회전할 수 있습니다."></canvas>
+            <div id="previewEmpty" class="preview-empty">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="7" y="14" width="50" height="36" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                <path d="M13 43l12-13 9 9 7-8 10 12z" fill="currentColor" opacity=".28"/>
+                <circle cx="43" cy="24" r="4" fill="currentColor" opacity=".5"/>
+              </svg>
+              <p>아직 사진이 없습니다.</p>
+              <p class="small">사진을 고르거나 예시 사진으로 먼저 둘러보세요.</p>
+              <button type="button" id="demoStart" class="btn btn-primary">예시 사진으로 시작</button>
+            </div>
+          </div>
+          <div class="preview-bar">
+            <p class="hint">끌어서 회전 · 방향키 회전 · 휠 확대 · 높이는 보기 좋게 과장</p>
+            <button type="button" id="resetView" class="btn btn-quiet btn-small">시점 초기화</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls-col" id="controls" aria-label="부조판 설정">
+        <form id="settingsForm" class="card controls" novalidate>
+          <div class="section">
+            <h2>1. 사진</h2>
+            <div class="photo-row">
+              <label class="file-drop" for="photoInput">
+                <span class="file-drop-title">사진 불러오기</span>
+                <span class="file-drop-sub">JPG · PNG · WEBP</span>
+                <input type="file" id="photoInput" accept="image/*" class="visually-hidden">
+              </label>
+              <button type="button" id="demoBtn" class="btn btn-quiet">예시 사진</button>
+            </div>
+            <p class="photo-name" id="photoName">선택된 사진이 없습니다.</p>
+          </div>
+
+          <div class="section">
+            <h2>2. 사진 톤</h2>
+            <div class="field">
+              <div class="field-head">
+                <label for="brightness">밝기</label>
+                <output id="brightnessOut" for="brightness">0</output>
+              </div>
+              <input type="range" id="brightness" min="-100" max="100" step="1" value="0">
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="contrast">대비</label>
+                <output id="contrastOut" for="contrast">110%</output>
+              </div>
+              <input type="range" id="contrast" min="50" max="200" step="1" value="110">
+            </div>
+            <label class="check">
+              <input type="checkbox" id="invert">
+              <span>밝은 곳을 낮게 (높이 반전)</span>
+            </label>
+          </div>
+
+          <div class="section">
+            <h2>3. 부조와 테두리</h2>
+            <div class="field">
+              <div class="field-head">
+                <label for="reliefDepth">부조 깊이</label>
+                <output id="reliefDepthOut" for="reliefDepth">3.0 mm</output>
+              </div>
+              <input type="range" id="reliefDepth" min="0.4" max="10" step="0.1" value="3">
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="baseThickness">받침 두께</label>
+                <output id="baseThicknessOut" for="baseThickness">2.0 mm</output>
+              </div>
+              <input type="range" id="baseThickness" min="0.6" max="6" step="0.1" value="2">
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="borderStyle">테두리 모양</label>
+              </div>
+              <select id="borderStyle">
+                <option value="bevel" selected>경사 테두리</option>
+                <option value="flat">평평한 테두리</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="borderPct">테두리 너비</label>
+                <output id="borderPctOut" for="borderPct">9%</output>
+              </div>
+              <input type="range" id="borderPct" min="3" max="24" step="0.5" value="9">
+            </div>
+          </div>
+
+          <div class="section">
+            <h2>4. 판 크기</h2>
+            <div class="size-grid">
+              <div class="field">
+                <label for="width">가로 (mm)</label>
+                <input type="number" id="width" min="20" max="300" step="1" value="120" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="height">세로 (mm)</label>
+                <input type="number" id="height" min="20" max="300" step="1" value="90" inputmode="numeric">
+              </div>
+            </div>
+            <p class="field-note">20~300mm. 사진은 판 비율에 맞춰 가운데를 기준으로 잘립니다.</p>
+            <p id="settingsError" class="error" role="alert" hidden></p>
+          </div>
+
+          <div class="section">
+            <h2>5. STL 내보내기</h2>
+            <div class="field">
+              <label for="exportQuality">메시 해상도</label>
+              <select id="exportQuality">
+                <option value="96">가볍게 · 96</option>
+                <option value="144" selected>표준 · 144</option>
+                <option value="200">정밀 · 200</option>
+              </select>
+            </div>
+            <button type="button" id="exportBtn" class="btn btn-primary btn-block" disabled>STL 내려받기</button>
+            <p class="field-note" id="exportNote">사진을 불러오면 내보낼 수 있습니다.</p>
+          </div>
+
+          <div class="section">
+            <h2>6. 프리셋</h2>
+            <div class="preset-save">
+              <label class="visually-hidden" for="presetName">프리셋 이름</label>
+              <input type="text" id="presetName" maxlength="24" placeholder="예: 100mm 기념 액자" autocomplete="off">
+              <button type="button" id="savePreset" class="btn btn-quiet">저장</button>
+            </div>
+            <ul id="presetList" class="preset-list"></ul>
+            <p id="presetEmpty" class="field-note">저장된 프리셋이 없습니다. 지금 설정에 이름을 붙여 보세요.</p>
+            <p class="field-note">프리셋에는 사진이 아니라 판 크기와 톤 설정만 저장됩니다.</p>
+          </div>
+
+          <div class="section section-last">
+            <button type="button" id="resetSettings" class="btn btn-quiet btn-block">설정 초기화</button>
+            <p id="statusMessage" class="status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>사진은 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다. 프리셋은 이 브라우저에만 저장됩니다.</p>
+      <p>부조판 공방 · 오프라인 우선 도구</p>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

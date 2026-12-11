@@ -1107,5 +1107,59 @@
   "repo": null,
   "prune_after": "2027-01-26",
   "demo": null
+ },
+ {
+  "date": "2026-12-11",
+  "dir": "2026-12-11_180012-photo-relief-forge",
+  "slug": "photo-relief-forge",
+  "title": "부조판 공방",
+  "one_liner": "3D 프린터 사용자가 사진 한 장을 불러와 깊이와 테두리를 조절하고 바로 인쇄 가능한 부조판(STL)으로 내려받는다.",
+  "target_user": "사진을 기념 부조판이나 액자 장식으로 3D 프린팅하려는 취미 메이커와 소규모 기념품 판매자",
+  "monetization": "기본 미리보기와 저해상도 STL은 무료로 두고, 고해상도(예: 200x200 이상) STL 내보내기와 프리셋 팩을 소액 일회 결제로 연다. 3D 프린팅 취미 시장에는 이미 유료 리소그래피·부조 생성 도구가 존재하고, 판매자는 결과물 품질을 위해 몇 달러를 지불하므로 근거가 있다.",
+  "source": "https://pistograph.com",
+  "inspired_by": "Show HN: pistograph - Design and 3D print a pyramid relief",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-11_180012",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-11 18:16 MVP 2026-12-11_180012 (trend): photo-relief-forge"
+  ],
+  "files": 10,
+  "code_lines": 2186,
+  "tests": "25",
+  "test_summary": "25 tests passed with node --test app/; headless Chromium smoke reported 0 load errors, 0 click errors, 0 external requests; STL export and presets also verified in browser.",
+  "done": [
+   "로컬 사진 불러오기와 흑백 높이 지도 변환, 밝기·대비·반전 조절",
+   "기울어진 3D 부조판 실시간 미리보기(드래그, 방향키, 휠, 시점 초기화)",
+   "부조 깊이·받침 두께·판 가로/세로(mm) 설정",
+   "평평한 테두리와 경사 테두리 선택, 테두리 너비 조절",
+   "물샘 없는 바이너리 STL 내보내기(96/144/200 해상도, 정확한 mm 치수)",
+   "이름 있는 프리셋 localStorage 저장·불러오기·덮어쓰기·삭제",
+   "모바일 우선 반응형 레이아웃, 한국어 UI, 입력 검증, 예시 사진, 오프라인 동작"
+  ],
+  "not_done": [
+   "미리보기는 높이를 약 2.4배 과장해서 보여 줍니다. STL은 실제 mm 치수입니다.",
+   "사진 자르기 위치·회전·레벨/감마 보정은 없고 판 비율에 맞춘 가운데 크롭만 지원합니다.",
+   "프리셋에는 설정만 저장되며 사진은 포함되지 않습니다.",
+   "3MF/OBJ 내보내기와 실제 3D 프린터 출력 검증은 하지 않았습니다.",
+   "부조는 밝기 기반이라 인물 배경 분리나 노이즈 제거 같은 자동 보정이 없습니다."
+  ],
+  "next": [
+   "고해상도 STL과 프리셋 팩을 일회 결제로 여는 무료/유료 경계를 설계한다.",
+   "사진 자동 보정(레벨·노이즈 제거·배경 분리)과 자르기/회전 UI를 추가한다.",
+   "슬라이서 프리셋, 인쇄 시간·필라멘트 견적, 3MF 내보내기로 판매자 워크플로를 완성한다."
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-26",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-11_180012-photo-relief-forge/"
  }
 ]
