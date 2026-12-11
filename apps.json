@@ -1161,5 +1161,60 @@
   "repo": null,
   "prune_after": "2027-01-26",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-11_180012-photo-relief-forge/"
+ },
+ {
+  "date": "2026-12-12",
+  "dir": "2026-12-12-reading-year-recap",
+  "slug": "reading-year-recap",
+  "title": "읽기 결산",
+  "one_liner": "굿리즈·스토리그래프 CSV를 올리면 올해 읽은 책을 애니메이션 카드와 공유용 포스터로 정리해 주는 도구.",
+  "target_user": "연말에 독서 기록을 공유하고 싶은 북스타그램·북토크 독자, 굿리즈나 스토리그래프에 독서 기록을 쌓아온 사람",
+  "monetization": "고해상도 개인화 독서 포스터와 테마 템플릿 팩을 1회 결제로 판매한다. 개인화 연말 포스터·인쇄물에 이미 돈을 쓰는 수요가 있고, 생성이 브라우저에서 끝나 서버 비용이 들지 않는다.",
+  "source": "https://github-unwrapped.netlify.app",
+  "inspired_by": "Show HN: GitHub Unwrapped – any GitHub profile as an animated story, no login",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-12",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-12 06:21 MVP 2026-12-12 (trend): reading-year-recap"
+  ],
+  "files": 13,
+  "code_lines": 2035,
+  "tests": "17",
+  "test_summary": "17 tests passed; headless Chromium 375px smoke: 0 loadErrors, 0 clickErrors, 0 external requests",
+  "done": [
+   "굿리즈·스토리그래프 CSV를 드래그앤드롭 또는 파일 선택으로 브라우저 안에서만 파싱",
+   "권수, 쪽수, 최다 작가, 서재 태그, 별점 분포, 월별 페이스, 최장 책·최고 별점 책 계산",
+   "7장 애니메이션 결산 스토리와 이전/다음 버튼, 점 인디케이터, 키보드 화살표 내비게이션",
+   "Canvas로 1080×1440 고해상도 개인화 포스터 PNG 생성 및 다운로드",
+   "파싱 결과를 localStorage에 저장하고 재방문 시 복원, 오프라인·비전송 개인정보 안내",
+   "연도 선택, 샘플 데이터, 요약 텍스트 복사, 입력 오류 메시지, 반응형 모바일 우선 UI"
+  ],
+  "not_done": [
+   "포스터 테마가 한 가지이고 인쇄용 PDF나 다른 비율(엽서·정사각형)은 없음",
+   "SNS 직접 공유는 없고 PNG 다운로드와 텍스트 복사만 제공",
+   "서비스 워커가 없어 오프라인 재방문은 브라우저 캐시에 의존",
+   "CSV 외 수기 입력·기록 편집·기기 간 동기화·클라우드 백업 없음",
+   "스토리그래프 CSV의 일부 변형 열 이름이나 날짜 형식은 인식하지 못할 수 있음",
+   "수천 권 규모의 대용량 CSV 성능 최적화는 미흡",
+   "포스터의 한글 글꼴은 사용자 운영체제 글꼴에 의존"
+  ],
+  "next": [
+   "포스터 테마 팩 3~5종과 인쇄용 PDF·엽서 비율을 묶어 1회 결제 상품으로 판매하기",
+   "워터마크 없는 고해상도 저장과 커스텀 색상·문구 편집기를 유료 옵션으로 붙이기",
+   "여러 해 독서를 나란히 비교하는 회고 기능과 연말 한정 공유 카드로 재방문 유도하기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-27",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-12-reading-year-recap/"
  }
 ]
