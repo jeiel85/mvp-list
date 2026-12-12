@@ -1272,5 +1272,60 @@
   "repo": null,
   "prune_after": "2027-01-27",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-12_120512-dark-sky-window/"
+ },
+ {
+  "date": "2026-12-12",
+  "dir": "2026-12-12_180212-contrast-palette-forge",
+  "slug": "contrast-palette-forge",
+  "title": "대비 팔레트 공방",
+  "one_liner": "웹 디자이너가 브랜드 색 하나에서 WCAG 대비를 통과하는 라이트·다크 UI 색상 토큰을 만들고 CSS로 내보낼 수 있다.",
+  "target_user": "혼자 웹앱을 만드는 인디 개발자와 프리랜서 웹 디자이너",
+  "monetization": "핵심 생성기는 무료로 열어두고, Figma·Tailwind용 전체 색상 램프와 다크모드 프리셋이 담긴 '디자인 토큰 팩'을 1회 결제(약 $9)로 판매한다. 유사 팔레트 도구들이 템플릿과 프로 기능으로 유료 전환하는 것이 근거다.",
+  "source": "https://colorschemer.com/app",
+  "inspired_by": "Show HN: I built a desktop app for creating and exporting color systems",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-12_180212",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-12 18:13 MVP 2026-12-12_180212 (trend): contrast-palette-forge"
+  ],
+  "files": 6,
+  "code_lines": 2171,
+  "tests": "17",
+  "test_summary": "17 tests passed (node --test app/); browser smoke: 27/27 buttons clicked, loadErrors=[], clickErrors=[], external=[]",
+  "done": [
+   "브랜드 색 입력·추천 색·무작위 색에서 라이트/다크 12개 UI 토큰 자동 생성",
+   "8개 주요 글자/배경 조합의 WCAG 대비율과 AA·AAA 배지 표시",
+   "토큰별 밝기 슬라이더와 실시간 대비율·배지 갱신, 토큰 되돌리기",
+   "Canvas 기반 색약(적록·녹록·청황·전색맹) 미리보기",
+   "localStorage 팔레트 저장·불러오기·삭제(최대 20개)",
+   "CSS 사용자 정의 속성 및 JSON 디자인 토큰 원클릭 복사",
+   "Canvas 요약 PNG 이미지 다운로드와 토큰별 원클릭 복사",
+   "375px 모바일 우선 반응형 레이아웃, 키보드 포커스·오류 메시지·한국어 UI"
+  ],
+  "not_done": [
+   "사용자가 임의의 전경/배경 색 조합을 직접 골라 대비를 재는 기능은 없음(고정 8개 조합만 제공)",
+   "Figma 변수·Tailwind 설정·SCSS 등 추가 내보내기 형식 없음",
+   "토큰 추가/이름 변경/순서 변경과 실행 취소 기능 없음",
+   "저장 팔레트의 파일 가져오기·내보내기 및 계정 동기화 없음",
+   "색약 시뮬레이션은 근사 행렬 기반 참고용이며 요약 PNG는 고정 레이아웃 한 종류"
+  ],
+  "next": [
+   "Figma 변수와 Tailwind 테마 설정 파일까지 한 번에 내보내는 '디자인 토큰 팩'을 유료 번들로 만들기",
+   "팀 공유용 읽기 전용 팔레트 링크나 파일 가져오기/내보내기를 붙여 재방문과 협업 수요 확보하기",
+   "임의 색 조합 대비 검사, 브랜드 색에서 조화로운 보조 팔레트 추천, 접근성 감사 리포트를 추가해 무료 사용자를 유료 전환으로 연결하기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-27",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-12_180212-contrast-palette-forge/"
  }
 ]

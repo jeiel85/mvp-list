@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="브랜드 색 하나로 WCAG 대비를 통과하는 라이트·다크 UI 색상 토큰을 만들고 CSS로 내보내는 도구."
+    />
+    <title>대비 팔레트 공방 — 접근성 색상 토큰 만들기</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <p class="eyebrow">WCAG 대비 · 라이트/다크 · 디자인 토큰</p>
+        <h1>대비 팔레트 공방</h1>
+        <p class="lede">
+          브랜드 색 하나면 충분합니다. 접근성을 통과하는 UI 색상 토큰을
+          만들고, 직접 다듬고, CSS로 가져가세요.
+        </p>
+        <p class="local-note">모든 작업은 이 브라우저에만 저장됩니다.</p>
+      </div>
+    </header>
+
+    <main id="main" class="wrap layout">
+      <section class="card" aria-labelledby="brand-heading">
+        <h2 id="brand-heading"><span class="step">1</span> 브랜드 색 고르기</h2>
+        <form id="brand-form" novalidate>
+          <label for="brand-input">브랜드 색상 코드</label>
+          <div class="inline-row">
+            <input
+              id="brand-input"
+              name="brand"
+              type="text"
+              value="#4f46e5"
+              inputmode="text"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="9"
+              aria-describedby="brand-help brand-error"
+            />
+            <input
+              id="brand-picker"
+              type="color"
+              value="#4f46e5"
+              aria-label="색상 선택기로 브랜드 색 고르기"
+            />
+            <button type="submit" class="btn primary">색상 적용</button>
+          </div>
+          <p id="brand-help" class="help">
+            #rrggbb 형식입니다. 3자리 축약(#abc)도 받습니다.
+          </p>
+          <p id="brand-error" class="error" role="alert" hidden></p>
+        </form>
+
+        <div class="presets">
+          <span class="mini-label">빠른 선택</span>
+          <div id="preset-list" class="preset-list"></div>
+          <button type="button" class="btn ghost small" data-action="random-brand">
+            무작위 색
+          </button>
+        </div>
+      </section>
+
+      <section class="card preview-card" aria-labelledby="preview-heading">
+        <div class="card-head">
+          <h2 id="preview-heading"><span class="step">2</span> 미리보기</h2>
+          <div class="segmented" role="group" aria-label="테마 선택">
+            <button type="button" class="seg is-on" data-theme-btn="light" aria-pressed="true">
+              라이트
+            </button>
+            <button type="button" class="seg" data-theme-btn="dark" aria-pressed="false">
+              다크
+            </button>
+          </div>
+        </div>
+        <div id="preview" class="preview" aria-live="polite">
+          <span id="preview-kicker" class="preview-kicker">라이트 모드</span>
+          <h3>새 프로젝트 화면</h3>
+          <p class="preview-copy">
+            색이 화면의 역할을 나눕니다. 배경, 표면, 글자, 테두리가 서로
+            충분히 구분되는지 확인하세요.
+          </p>
+          <div class="preview-actions">
+            <span class="preview-button">시작하기</span>
+            <span class="preview-button is-secondary">둘러보기</span>
+          </div>
+          <div class="preview-tags">
+            <span class="tag is-success">완료</span>
+            <span class="tag is-warning">주의</span>
+            <span class="tag is-danger">오류</span>
+          </div>
+          <div class="preview-field">
+            <span class="preview-label">이메일</span>
+            <span class="field-box">hello@example.com</span>
+          </div>
+        </div>
+        <p id="preview-note" class="help"></p>
+      </section>
+
+      <section class="card" aria-labelledby="contrast-heading">
+        <h2 id="contrast-heading"><span class="step">3</span> 대비 점검</h2>
+        <p class="help">
+          현재 테마의 주요 조합입니다. AA는 일반 글자 4.5:1, AAA는 7:1이
+          기준입니다.
+        </p>
+        <div id="contrast-list" class="contrast-list"></div>
+      </section>
+
+      <section class="card" aria-labelledby="tokens-heading">
+        <h2 id="tokens-heading"><span class="step">4</span> 색상 토큰</h2>
+        <p class="help">
+          토큰을 눌러 복사하거나, 아래에서 밝기를 조절해 대비를 확인하세요.
+        </p>
+        <div id="token-list" class="token-list"></div>
+      </section>
+
+      <section class="card" aria-labelledby="nudge-heading">
+        <h2 id="nudge-heading"><span class="step">5</span> 토큰 다듬기</h2>
+        <label for="nudge-token">다듬을 토큰</label>
+        <select id="nudge-token"></select>
+        <label for="nudge-range" class="range-label">
+          밝기 <output id="nudge-value" for="nudge-range">0</output>
+        </label>
+        <input id="nudge-range" type="range" min="-50" max="50" step="1" value="0" />
+        <div id="nudge-contrast" class="nudge-contrast"></div>
+        <button type="button" class="btn ghost small" data-action="reset-nudge">
+          이 토큰 되돌리기
+        </button>
+        <p id="nudge-status" class="status" role="status"></p>
+      </section>
+
+      <section class="card cvd-card" aria-labelledby="cvd-heading">
+        <h2 id="cvd-heading"><span class="step">6</span> 색약 미리보기</h2>
+        <p class="help">
+          같은 팔레트가 색각 이상에서 어떻게 보이는지 확인합니다. 참고용
+          시뮬레이션입니다.
+        </p>
+        <canvas
+          id="cvd-canvas"
+          width="640"
+          height="360"
+          role="img"
+          aria-label="현재 팔레트를 정상 시야, 적록색약, 청황색약, 전색맹으로 보여주는 미리보기"
+        ></canvas>
+      </section>
+
+      <section class="card save-card" aria-labelledby="save-heading">
+        <h2 id="save-heading"><span class="step">7</span> 저장과 내보내기</h2>
+        <form id="save-form" novalidate>
+          <label for="palette-name">팔레트 이름</label>
+          <div class="inline-row">
+            <input
+              id="palette-name"
+              type="text"
+              maxlength="40"
+              placeholder="예: 새벽 인디고"
+              autocomplete="off"
+              aria-describedby="save-error"
+            />
+            <button type="submit" class="btn primary">브라우저에 저장</button>
+          </div>
+          <p id="save-error" class="error" role="alert" hidden></p>
+          <p id="save-status" class="status" role="status"></p>
+        </form>
+
+        <div class="export-row">
+          <button type="button" class="btn" data-action="copy-css">CSS 복사</button>
+          <button type="button" class="btn" data-action="copy-json">JSON 복사</button>
+          <button type="button" class="btn" data-action="save-png">요약 PNG 저장</button>
+        </div>
+        <p id="export-status" class="status" role="status"></p>
+
+        <h3 class="saved-title">저장한 팔레트</h3>
+        <div id="saved-list" class="saved-list"></div>
+      </section>
+
+      <footer class="site-footer">
+        <p>
+          대비 팔레트 공방 · 데이터는 localStorage에만 남습니다 · 오프라인에서도
+          동작합니다.
+        </p>
+      </footer>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
