@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>별빛 시간창 · 오늘 밤 어두운 시간 찾기</title>
+  <meta name="description" content="위치와 날짜를 고르면 일몰, 천문 박명, 달빛을 계산해 실제로 별이 잘 보이는 시간대를 알려 주는 오프라인 도구입니다.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b18'/%3E%3Cpath d='M22 9a8 8 0 1 0 1 11 7 7 0 0 1-1-11z' fill='%23f4c86a'/%3E%3Ccircle cx='9' cy='21' r='1.4' fill='%237fe3d0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="hero">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="26" cy="15" r="7" fill="var(--sky-deep)" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M12 25l1.2 2.8L16 29l-2.8 1.2L12 33l-1.2-2.8L8 29l2.8-1.2z" fill="currentColor"/>
+        <circle cx="29" cy="28" r="1.2" fill="currentColor"/>
+        <circle cx="9" cy="13" r="0.9" fill="currentColor"/>
+      </svg>
+      <span>별빛 시간창</span>
+    </div>
+    <p class="tagline">위치와 날짜를 고르면 오늘 밤 실제로 어두워지는 시간대를 계산합니다.</p>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="card" aria-labelledby="place-heading">
+      <div class="card-head">
+        <h2 id="place-heading">1. 관측지</h2>
+        <p class="current-line">현재: <strong id="current-loc">불러오는 중…</strong></p>
+      </div>
+
+      <div id="quick-locations" class="chips" aria-label="빠른 관측지 선택"></div>
+
+      <form id="location-form" novalidate>
+        <div class="field">
+          <label for="loc-name">관측지 이름</label>
+          <input id="loc-name" name="name" type="text" maxlength="30" autocomplete="off"
+                 placeholder="예: 소백산" aria-describedby="name-error">
+          <p class="error" id="name-error" role="alert"></p>
+        </div>
+        <div class="coord-row">
+          <div class="field">
+            <label for="loc-lat">위도</label>
+            <input id="loc-lat" name="lat" type="number" inputmode="decimal" step="0.0001"
+                   min="-90" max="90" placeholder="37.5665" aria-describedby="lat-error">
+            <p class="error" id="lat-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="loc-lon">경도</label>
+            <input id="loc-lon" name="lon" type="number" inputmode="decimal" step="0.0001"
+                   min="-180" max="180" placeholder="126.9780" aria-describedby="lon-error">
+            <p class="error" id="lon-error" role="alert"></p>
+          </div>
+        </div>
+        <p class="hint">위·경도는 소수점 도 단위입니다. 예: 37.5665, 126.9780</p>
+        <div class="btn-row">
+          <button type="submit" class="primary">관측지 저장</button>
+          <button type="button" id="geo-btn" class="ghost">내 위치 사용</button>
+        </div>
+        <p id="form-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="saved-block">
+        <h3>저장된 관측지</h3>
+        <ul id="saved-list" class="saved-list"></ul>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="date-heading">
+      <h2 id="date-heading">2. 날짜</h2>
+      <div class="date-row">
+        <button type="button" id="prev-day" class="icon-btn" aria-label="이전 날짜">←</button>
+        <label class="sr-only" for="date-input">관측 날짜</label>
+        <input id="date-input" type="date">
+        <button type="button" id="next-day" class="icon-btn" aria-label="다음 날짜">→</button>
+      </div>
+      <button type="button" id="today-btn" class="ghost small">오늘 밤으로</button>
+      <p id="date-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card result-card" id="result" aria-labelledby="result-heading" aria-live="polite">
+      <div class="result-top">
+        <div>
+          <p class="eyebrow" id="result-date">오늘 밤</p>
+          <h2 id="result-heading">밤하늘 요약</h2>
+          <p class="result-place" id="result-place"></p>
+        </div>
+        <div class="score-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120" role="img" aria-labelledby="score-title">
+            <title id="score-title">밤하늘 품질 점수</title>
+            <circle class="ring-bg" cx="60" cy="60" r="50"/>
+            <circle class="ring-value" id="ring-value" cx="60" cy="60" r="50"/>
+          </svg>
+          <div class="score-text">
+            <span class="score-num" id="score-num">–</span>
+            <span class="score-grade" id="score-grade"></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="score-hint" id="score-hint"></p>
+
+      <figure class="timeline-figure">
+        <svg id="timeline" class="timeline" viewBox="0 0 600 100" role="img"
+             aria-labelledby="timeline-title timeline-desc"></svg>
+        <figcaption>
+          <span class="legend legend-deep">최적 어둠</span>
+          <span class="legend legend-moon">달빛 있음</span>
+          <span class="legend legend-twilight">박명</span>
+        </figcaption>
+      </figure>
+
+      <div class="stat-grid" id="stat-grid"></div>
+
+      <div class="best-box">
+        <span class="best-label">추천 관측창</span>
+        <strong id="best-window">계산 중…</strong>
+        <span class="best-sub" id="best-sub"></span>
+      </div>
+
+      <p class="moon-line" id="moon-line"></p>
+      <p class="warn-line" id="warn-line" hidden></p>
+    </section>
+
+    <section class="card" aria-labelledby="outlook-heading">
+      <div class="card-head">
+        <h2 id="outlook-heading">3. 7박 전망</h2>
+        <p class="hint">점수가 높은 밤을 눌러 바로 계획을 바꿀 수 있습니다.</p>
+      </div>
+      <ul id="outlook-list" class="outlook-list"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="plan-heading">
+      <div class="card-head">
+        <h2 id="plan-heading">4. 관측 계획</h2>
+        <button type="button" id="copy-btn" class="ghost small">계획 복사</button>
+      </div>
+      <pre id="plan-text" class="plan-text" tabindex="0"></pre>
+      <p id="copy-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card notes" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">계산 방식과 한계</h2>
+      <ul>
+        <li>태양과 달의 위치는 기기에서 직접 계산합니다. 네트워크나 API를 쓰지 않습니다.</li>
+        <li>천문 박명은 태양 고도 −18°, 달이 뜨고 지는 시각은 대략적인 지평선 기준입니다.</li>
+        <li>구름, 광공해, 산과 건물에 의한 가림은 반영하지 않습니다.</li>
+        <li>시각은 이 기기의 시간대를 기준으로 표시됩니다. 먼 지역을 입력하면 현지 시각과 다를 수 있습니다.</li>
+        <li>저장한 관측지는 이 브라우저의 localStorage에만 남습니다.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>별빛 시간창 · 오프라인으로 동작하는 밤하늘 계획 도구</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
