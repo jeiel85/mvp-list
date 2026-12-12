@@ -1,0 +1,6 @@
+{
+  "name": "salimpan-dashboard",
+  "private": true,
+  "type": "module",
+  "description": "주방 벽걸이 살림판 - 오프라인 가족 대시보드"
+}

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4efe6">
+  <meta name="description" content="구형 태블릿을 주방 벽에 걸어 쓰는 오프라인 가족 대시보드">
+  <title>벽걸이 살림판</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <noscript><p class="noscript">이 살림판은 자바스크립트가 켜져 있어야 동작해요. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <div class="dim-overlay" id="dimOverlay" aria-hidden="true"></div>
+
+  <div class="shift-layer" id="shiftLayer">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img" focusable="false">
+            <rect x="5" y="5" width="38" height="38" rx="10" fill="none" stroke="currentColor" stroke-width="3"></rect>
+            <circle cx="24" cy="25" r="8" fill="none" stroke="currentColor" stroke-width="3"></circle>
+            <path d="M24 5v6M24 37v6M5 24h6M37 24h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <p class="brand-kicker">주방 벽걸이</p>
+          <h1 id="householdName">우리 집</h1>
+        </div>
+      </div>
+
+      <div class="clock" aria-label="현재 시각">
+        <p class="clock-time">
+          <span class="clock-period" id="clockPeriod">오전</span>
+          <span id="clockHour">--</span><span class="clock-colon" aria-hidden="true">:</span><span id="clockMinute">--</span>
+        </p>
+        <p class="clock-date" id="clockDate">오늘 날짜를 불러오는 중</p>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="ghost-button" data-action="toggle-dim" aria-pressed="true" id="dimButton">
+          <span class="dot-indicator" aria-hidden="true"></span> 야간 조명
+        </button>
+        <button type="button" class="solid-button" data-action="toggle-setup" aria-expanded="false" id="setupButton">설정</button>
+      </div>
+    </header>
+
+    <main class="board" id="main">
+      <section class="panel photo-panel" aria-labelledby="photoHeading">
+        <div class="panel-head">
+          <h2 id="photoHeading">가족 사진</h2>
+          <span class="mini-badge" id="photoCount">0장</span>
+        </div>
+        <div class="photo-stage" id="photoStage"></div>
+        <div class="photo-controls">
+          <div class="photo-dots" id="photoDots" aria-hidden="true"></div>
+          <div class="photo-buttons">
+            <button type="button" class="icon-button" data-action="photo-prev" aria-label="이전 사진">←</button>
+            <button type="button" class="icon-button" data-action="photo-next" aria-label="다음 사진">→</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel meals-panel" aria-labelledby="mealsHeading">
+        <div class="panel-head">
+          <h2 id="mealsHeading">오늘 식단</h2>
+          <span class="mini-badge" id="mealDateBadge">오늘</span>
+        </div>
+        <div class="meal-list" id="mealList"></div>
+      </section>
+
+      <section class="panel chores-panel" aria-labelledby="choresHeading">
+        <div class="panel-head">
+          <h2 id="choresHeading">집안일</h2>
+          <span class="mini-badge" id="choreProgress">0/0</span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><span id="choreBar"></span></div>
+        <ul class="chore-list" id="choreList"></ul>
+        <div class="panel-form setup-only">
+          <div class="field-row">
+            <label class="sr-only" for="choreText">할 일</label>
+            <input id="choreText" maxlength="120" placeholder="예: 설거지" autocomplete="off" aria-describedby="choreError">
+            <label class="sr-only" for="choreAssignee">담당</label>
+            <input id="choreAssignee" class="narrow-input" maxlength="12" placeholder="담당" autocomplete="off">
+          </div>
+          <button type="button" class="solid-button" data-action="add-chore">집안일 추가</button>
+          <p class="form-error" id="choreError" role="alert"></p>
+        </div>
+        <button type="button" class="text-button setup-only" data-action="clear-done">완료한 일 지우기</button>
+      </section>
+
+      <section class="panel countdown-panel" aria-labelledby="countdownHeading">
+        <div class="panel-head">
+          <h2 id="countdownHeading">디데이</h2>
+          <span class="mini-badge" id="countdownCount">없음</span>
+        </div>
+        <ul class="countdown-list" id="countdownList"></ul>
+        <div class="panel-form setup-only">
+          <div class="field-row">
+            <label class="sr-only" for="countdownTitle">디데이 이름</label>
+            <input id="countdownTitle" maxlength="120" placeholder="예: 할머니 생신" autocomplete="off" aria-describedby="countdownError">
+            <label class="sr-only" for="countdownDate">날짜</label>
+            <input id="countdownDate" type="date">
+          </div>
+          <button type="button" class="solid-button" data-action="add-countdown">디데이 추가</button>
+          <p class="form-error" id="countdownError" role="alert"></p>
+        </div>
+      </section>
+
+      <section class="panel note-panel" aria-labelledby="noteHeading">
+        <div class="panel-head">
+          <h2 id="noteHeading">가족 메모</h2>
+          <span class="mini-badge" id="noteCount">비어 있음</span>
+        </div>
+        <p class="note-text" id="noteText"></p>
+        <div class="setup-only note-editor">
+          <label class="sr-only" for="noteInput">가족 메모</label>
+          <textarea id="noteInput" maxlength="600" rows="4" placeholder="예: 우유 사기, 저녁 7시에 외식" aria-describedby="noteHint"></textarea>
+          <p class="field-hint" id="noteHint"><span id="noteLength">0</span>/600 · 입력하면 자동 저장돼요</p>
+        </div>
+      </section>
+
+      <section class="panel setup-panel" id="setupPanel" hidden aria-labelledby="setupHeading">
+        <div class="panel-head">
+          <h2 id="setupHeading">살림판 설정</h2>
+          <span class="mini-badge">이 기기에만 저장돼요</span>
+        </div>
+        <div class="setup-grid">
+          <div class="setup-block">
+            <h3>가족 이름</h3>
+            <div class="inline-form">
+              <label class="sr-only" for="householdInput">가족 이름</label>
+              <input id="householdInput" maxlength="30" autocomplete="off" placeholder="예: 하늘 가족" aria-describedby="householdError">
+              <button type="button" class="solid-button" data-action="save-household">저장</button>
+            </div>
+            <p class="form-error" id="householdError" role="alert"></p>
+          </div>
+
+          <div class="setup-block">
+            <h3>화면</h3>
+            <label class="check-row"><input type="checkbox" id="nightDimToggle"> 밤에는 화면을 어둡게</label>
+            <label class="check-row"><input type="checkbox" id="pixelShiftToggle"> 번인 방지 픽셀 이동</label>
+            <label class="check-row"><span>사진 넘김</span>
+              <select id="slideshowSeconds">
+                <option value="8">8초</option>
+                <option value="12">12초</option>
+                <option value="20">20초</option>
+                <option value="30">30초</option>
+              </select>
+            </label>
+            <p class="field-hint">해가 지면 18시부터 22시까지 서서히 어두워지고, 아침 6시부터 7시에는 다시 밝아져요.</p>
+          </div>
+
+          <div class="setup-block">
+            <h3>사진</h3>
+            <input type="file" id="photoInput" accept="image/*" multiple hidden>
+            <div class="button-row">
+              <button type="button" class="ghost-button" data-action="add-photo">사진 추가</button>
+              <button type="button" class="text-button" data-action="clear-photos">사진 전체 삭제</button>
+            </div>
+            <div class="photo-manage" id="photoManage"></div>
+            <p class="field-hint">기기 사진을 고르면 자동으로 줄여서 최대 10장까지 저장해요.</p>
+          </div>
+
+          <div class="setup-block">
+            <h3>백업과 복원</h3>
+            <input type="file" id="importInput" accept="application/json,.json" hidden>
+            <div class="button-row">
+              <button type="button" class="ghost-button" data-action="export-data">JSON 내보내기</button>
+              <button type="button" class="ghost-button" data-action="import-trigger">JSON 가져오기</button>
+            </div>
+            <p class="field-hint">내보낸 파일을 다른 기기에서 가져오면 같은 살림판으로 시작할 수 있어요.</p>
+            <button type="button" class="danger-button" data-action="reset-data" id="resetButton">모든 데이터 지우기</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
