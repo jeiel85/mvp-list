@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10161a">
+  <meta name="description" content="좋아하는 오디오 파일의 한 구간만 골라 느리게, 반복해서 연습하는 브라우저 플레이어.">
+  <title>루프 연습판 · 구간 반복 연습 플레이어</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <path d="M13 12.5h11.5a7 7 0 0 1 0 14H17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="M18.5 9 13 12.5 18.5 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M27 27.5H15.5a7 7 0 0 1 0-14H23" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="M21.5 31 27 27.5 21.5 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h1>루프 연습판</h1>
+        <p>좋아하는 구간만, 원하는 속도로.</p>
+      </div>
+    </div>
+    <span class="local-badge">이 기기 안에만 저장</span>
+  </header>
+
+  <main id="main">
+    <section class="shelf" aria-labelledby="shelf-title">
+      <div class="section-head">
+        <h2 id="shelf-title">연습 선반</h2>
+        <span id="shelf-count" class="muted"></span>
+      </div>
+
+      <div class="import-row">
+        <button id="import-btn" class="btn btn-primary" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 16V4m0 0L7 9m5-5 5 5M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          오디오 파일 추가
+        </button>
+        <button id="demo-btn" class="btn" type="button">데모 곡 추가</button>
+        <input id="file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,.webm" hidden>
+      </div>
+      <p class="hint">MP3 · WAV · M4A · OGG · FLAC, 60MB 이하. 파일은 서버로 전송되지 않습니다.</p>
+      <p id="shelf-status" class="status" role="status" aria-live="polite"></p>
+
+      <ul id="track-list" class="track-list" aria-label="저장한 곡"></ul>
+      <div id="shelf-empty" class="empty">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect x="7" y="12" width="34" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M7 20h34M17 27v5m14-5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <strong>아직 연습할 곡이 없어요</strong>
+        <p>갖고 있는 오디오 파일을 추가하면 이 브라우저 안에만 저장됩니다. 파일이 없다면 데모 곡으로 먼저 둘러보세요.</p>
+      </div>
+    </section>
+
+    <section id="player" class="player" aria-labelledby="player-title" hidden>
+      <div class="section-head">
+        <h2 id="player-title">연습실</h2>
+        <span id="now-playing" class="now-playing"></span>
+      </div>
+
+      <div class="wave-panel">
+        <div class="wave-frame">
+          <canvas id="waveform" tabindex="0" role="img"
+            aria-label="오디오 파형. 클릭하면 재생 위치가 이동하고, A와 B 손잡이를 끌어 반복 구간을 정합니다."></canvas>
+          <p id="wave-empty" class="wave-empty" hidden>파형을 읽지 못했어요. 구간 반복은 아래 재생 위치와 A·B 버튼으로 계속 쓸 수 있습니다.</p>
+        </div>
+        <div class="time-row">
+          <span id="time-current" class="time-now">0:00.0</span>
+          <span id="loop-readout" class="muted">A 0:00.0 · B 0:00.0</span>
+          <span id="time-total" class="time-total">0:00.0</span>
+        </div>
+        <label class="sr-only" for="seek">재생 위치</label>
+        <input id="seek" class="seek" type="range" min="0" max="1" step="0.01" value="0">
+      </div>
+
+      <div class="transport">
+        <button id="play-btn" class="btn btn-play" type="button" aria-pressed="false">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M8 5.5v13l10-6.5z" fill="currentColor"/>
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
+            <path d="M8 5.5h3.2v13H8zM12.8 5.5H16v13h-3.2z" fill="currentColor"/>
+          </svg>
+          <span id="play-label">재생</span>
+        </button>
+        <button id="back-btn" class="btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M11 7 5 12l6 5V7zm8 0-6 5 6 5V7z" fill="currentColor"/>
+          </svg>
+          3초 되감기
+        </button>
+        <button id="loop-btn" class="btn toggle" type="button" aria-pressed="true">구간 반복</button>
+        <button id="set-a" class="btn" type="button">현재 위치를 A로</button>
+        <button id="set-b" class="btn" type="button">현재 위치를 B로</button>
+      </div>
+      <p class="hint">파형의 A(초록)·B(주황) 손잡이를 끌어 구간을 조정하세요. 반복 구간은 최소 0.25초입니다.</p>
+      <p id="player-status" class="status" role="status" aria-live="polite"></p>
+
+      <div class="panel-grid">
+        <section class="panel" aria-labelledby="speed-title">
+          <div class="panel-head">
+            <h3 id="speed-title">속도</h3>
+            <output id="speed-output" for="speed">100%</output>
+          </div>
+          <input id="speed" type="range" min="50" max="125" step="5" value="100" aria-label="재생 속도">
+          <div class="row-spread">
+            <span class="muted">50%</span>
+            <button id="speed-reset" class="btn btn-small" type="button">100%로</button>
+            <span class="muted">125%</span>
+          </div>
+          <p class="hint">음높이는 유지됩니다.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="count-title">
+          <div class="panel-head">
+            <h3 id="count-title">카운트인</h3>
+            <label class="switch">
+              <input id="count-toggle" type="checkbox" aria-label="카운트인 사용" checked>
+              <span>사용</span>
+            </label>
+          </div>
+          <div class="bpm-row">
+            <label for="bpm">BPM</label>
+            <input id="bpm" type="number" min="40" max="240" step="1" inputmode="numeric" value="96">
+            <span class="muted">4박</span>
+          </div>
+          <p id="bpm-error" class="field-error" role="alert"></p>
+          <p class="hint">재생 전에 네 번의 클릭 소리를 냅니다.</p>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="preset-title">
+        <div class="panel-head">
+          <h3 id="preset-title">구간 프리셋</h3>
+          <span id="preset-count" class="muted"></span>
+        </div>
+        <form id="preset-form" class="preset-form">
+          <label class="sr-only" for="preset-name">프리셋 이름</label>
+          <input id="preset-name" type="text" maxlength="30" placeholder="예: 후렴 1절" autocomplete="off">
+          <button class="btn btn-primary" type="submit">구간 저장</button>
+        </form>
+        <p id="preset-error" class="field-error" role="alert"></p>
+        <ul id="preset-list" class="preset-list"></ul>
+        <p id="preset-empty" class="empty-inline">아직 저장한 구간이 없어요. A와 B를 맞춘 뒤 이름을 붙여 저장해 보세요.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="notes-title">
+        <div class="panel-head">
+          <h3 id="notes-title">연습 노트</h3>
+          <span id="note-status" class="muted" role="status"></span>
+        </div>
+        <label class="sr-only" for="notes">연습 노트</label>
+        <textarea id="notes" rows="4" maxlength="8000" placeholder="어려운 부분, 호흡, 셈 여림 등을 적어 두세요."></textarea>
+      </section>
+
+      <div class="danger-row">
+        <button id="delete-track" class="btn btn-danger" type="button">이 곡을 선반에서 삭제</button>
+      </div>
+    </section>
+
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title" class="sr-only">안내</h2>
+      <details>
+        <summary>사용법과 저장 방식</summary>
+        <ol>
+          <li>오디오 파일을 추가하고 선반에서 곡을 엽니다.</li>
+          <li>파형을 눌러 위치를 옮기고, <strong>A로</strong>·<strong>B로</strong> 버튼이나 손잡이로 반복 구간을 정합니다.</li>
+          <li>속도를 50~125% 사이에서 바꾸고 구간 반복을 켠 채 연습합니다.</li>
+          <li>마음에 드는 구간은 이름을 붙여 프리셋으로 저장하고, 연습 노트를 남깁니다.</li>
+        </ol>
+        <p>곡과 노트는 이 브라우저의 IndexedDB와 localStorage에만 저장됩니다. 시크릿 모드나 브라우저 데이터 삭제 시 사라질 수 있으며, 내보내기·계정 동기화는 아직 없습니다.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>루프 연습판 · 설치 없이 브라우저에서 · 네트워크 전송 없음</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

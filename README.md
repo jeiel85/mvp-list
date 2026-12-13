@@ -1,15 +1,16 @@
 # MVP 목록
 
-hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-13 12:15 KST
+hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-13 18:22 KST
 
-- 앱 27개 (완성 24 · 실패 3) · 보관 4개
-- 실행 27회 · 코드 50,881줄 · 테스트 304개
+- 앱 28개 (완성 25 · 실패 3) · 보관 4개
+- 실행 28회 · 코드 53,265줄 · 테스트 325개
 - 보관하지 않은 앱은 마지막 작업 뒤 약 45일이 지나면 서버에서 정리되지만, 목록과 데모는 여기 계속 남습니다.
 - 키울 앱은 MVP 개발 봇에게 "보관해"라고 하면 따로 저장소(`jeiel85/mvp-<앱>`)가 생깁니다.
 - 완성된 앱은 데모가 GitHub Pages에서 바로 열립니다: https://jeiel85.github.io/mvp-list/
 
 | 날짜 | 앱 | 상태 | 작업 횟수 | 코드(줄) | 테스트 | 최근 작업: 된 것 / 남은 것 | 링크 |
 |---|---|---|---|---|---|---|---|
+| 2026-12-13 | [루프 연습판](#2026-12-13_180424-practice-loop-player) | 진행 중 (~2027-01-28 정리) | 1 | 2,384 | 21 | 7 / 4 | [데모](https://jeiel85.github.io/mvp-list/2026-12-13_180424-practice-loop-player/) |
 | 2026-12-13 | [이음새 텍스처 공방](#2026-12-13_120424-seamless-texture-lab) | 진행 중 (~2027-01-28 정리) | 1 | 1,493 | - | 7 / 4 | [데모](https://jeiel85.github.io/mvp-list/2026-12-13_120424-seamless-texture-lab/) |
 | 2026-12-13 | [벽걸이 살림판](#2026-12-13-kitchen-wall-dashboard) | 진행 중 (~2027-01-28 정리) | 1 | 2,590 | 25 | 12 / 9 | [데모](https://jeiel85.github.io/mvp-list/2026-12-13-kitchen-wall-dashboard/) |
 | 2026-12-12 | [대비 팔레트 공방](#2026-12-12_180212-contrast-palette-forge) | 진행 중 (~2027-01-27 정리) | 1 | 2,171 | 17 | 8 / 5 | [데모](https://jeiel85.github.io/mvp-list/2026-12-12_180212-contrast-palette-forge/) |
@@ -37,6 +38,44 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 | 2026-12-02 | [슬롭린트](#2026-12-02-slop-lint) | 실패 | 0 | 191 | - | 0 / 0 | - |
 | 2026-12-01 | [살림장부](#2026-12-01_231340-pocket-ledger) | 보관 | 1 | 1,794 | 18 | 9 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01_231340-pocket-ledger/) · [저장소](https://github.com/jeiel85/mvp-pocket-ledger) |
 | 2026-12-01 | [보표런](#2026-12-01-sight-reading-sprint) | 보관 | 2 | 2,112 | 14 | 3 / 0 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01-sight-reading-sprint/) · [저장소](https://github.com/jeiel85/mvp-sight-reading-sprint) |
+
+<a id="2026-12-13_180424-practice-loop-player"></a>
+## 루프 연습판 (`practice-loop-player`)
+
+> 연주·댄스·발음을 연습하는 사람이 좋아하는 녹음 파일을 불러와 원하는 구간만 반복하고 속도를 바꿔 연습할 수 있다.
+
+- **상태**: 진행 중
+- **누구를 위해**: 밴드·합주 파트를 따는 아마추어 연주자, 안무 커버를 익히는 댄서, 받아쓰기·쉐도잉을 하는 언어 학습자
+- **수익 가설**: 무료는 3곡까지, 평생 이용권(예: 9,900원)으로 곡·루프 프리셋 무제한과 연습 노트 내보내기를 해금. 근거: Amazing Slow Downer·Transcribe! 같은 구간 반복·속도 조절 앱이 오랫동안 유료로 판매되어 온 검증된 지불 의향이 있고, 설치형 앱 대신 브라우저에서 즉시 쓰는 가벼움이 차별점이 된다.
+- **출처**: Show HN: OiaPeda, a tiny jukebox on your home WiFi (https://github.com/victorcarrico/oiapeda)
+- **규모**: 파일 9개 · 코드 2,384줄 · 21 tests passed (node --test app/); browser smoke: 10/10 buttons clicked, loadErrors=[], clickErrors=[]
+
+**작업 이력**
+
+1. `2026-12-13_180424` 트렌드에서 새로 만듦 — 완료
+
+**최근 작업에서 된 것**
+
+- 로컬 오디오 파일을 IndexedDB에 저장하는 연습 선반과 즉석 데모 곡 생성
+- Canvas 파형과 드래그 가능한 A/B 루프 마커, 구간 반복 재생
+- 음높이 유지 50~125% 속도 조절과 원터치 3초 되감기
+- 곡별 구간 프리셋 최대 30개와 자동 저장 연습 노트
+- BPM 40~240 설정이 가능한 Web Audio 4박 카운트인
+- 375px 모바일 우선 반응형 UI, 한국어 문구, 키보드 접근성, 입력 검증과 빈 상태
+- localStorage와 IndexedDB만 사용하는 로컬 전용 저장, 네트워크 요청 없음
+
+**남은 것**
+
+- 루프 반복이 HTMLAudioElement seek 방식이라 기기에 따라 아주 짧은 틈이 들릴 수 있음(샘플 단위 seamless 루프 아님)
+- 카운트인이 4박 고정이고, 노트·프리셋 내보내기/가져오기는 없음
+- 파형 확대, 구간 수치 직접 입력, 곡 이름 변경, 드래그 앤 드롭 추가는 미구현
+- PWA 오프라인 설치와 백그라운드 재생 최적화는 없음
+
+**다음에 할 일**
+
+- 무료 3곡 제한과 평생 이용권(예: 9,900원)을 붙일 수 있도록 결제·라이선스 확인 흐름 설계
+- 연습 노트와 구간 프리셋을 PDF·텍스트로 내보내고 다시 가져오는 기능으로 유료 전환 포인트 만들기
+- Web Audio 기반 샘플 단위 루프와 3/4·6/8 박자 카운트인을 추가해 연주자·댄서 사용성을 높이기
 
 <a id="2026-12-13_120424-seamless-texture-lab"></a>
 ## 이음새 텍스처 공방 (`seamless-texture-lab`)
