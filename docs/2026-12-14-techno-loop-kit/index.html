@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>테크노 루프 키트 — 브라우저 8마디 테크노 시퀀서</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">브라우저 전용 · 설치 없음</p>
+        <h1>테크노 루프 키트</h1>
+        <p class="tagline">
+          8마디 테크노 루프를 조립하고, 그대로 WAV 파일로 저장하세요.
+        </p>
+      </div>
+      <p class="badge" aria-label="오프라인 사용 가능">오프라인 OK</p>
+    </header>
+
+    <main id="main">
+      <section class="panel" aria-labelledby="transport-title">
+        <h2 id="transport-title">재생과 설정</h2>
+        <div class="transport-row">
+          <button id="play-btn" class="btn btn-primary" type="button">재생</button>
+          <button id="stop-btn" class="btn" type="button">정지</button>
+          <div class="bpm-field">
+            <label for="bpm-input">BPM</label>
+            <input
+              id="bpm-input"
+              type="number"
+              inputmode="numeric"
+              min="60"
+              max="200"
+              step="1"
+              value="128"
+              aria-describedby="bpm-help"
+            />
+          </div>
+          <button id="randomize-btn" class="btn" type="button">랜덤 패턴</button>
+          <button id="export-btn" class="btn btn-accent" type="button">WAV 내보내기</button>
+        </div>
+        <p id="bpm-help" class="field-help">
+          BPM은 60–200 사이의 정수입니다. 재생 중에도 바꿀 수 있어요.
+        </p>
+        <p id="play-status" class="play-status">정지됨 · 1마디 편집 중</p>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="preset-title">
+        <h2 id="preset-title">프리셋 키트</h2>
+        <p class="panel-help">마음에 드는 출발점을 고른 뒤 스텝을 고쳐 보세요.</p>
+        <div id="preset-list" class="preset-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="pattern-title">
+        <h2 id="pattern-title">8마디 패턴</h2>
+        <p class="panel-help">
+          아래에서 마디를 고르고 16개 스텝을 켜고 끄세요. 마디마다 패턴을 따로
+          편집할 수 있습니다.
+        </p>
+
+        <div class="bar-area">
+          <div
+            id="bar-list"
+            class="bar-list"
+            role="group"
+            aria-label="편집할 마디 선택"
+          ></div>
+          <div class="bar-actions">
+            <button id="copy-bar" class="btn btn-small" type="button">마디 복사</button>
+            <button id="paste-bar" class="btn btn-small" type="button">붙여넣기</button>
+            <button id="clear-bar" class="btn btn-small" type="button">마디 비우기</button>
+          </div>
+        </div>
+
+        <div id="mixer" class="mixer" aria-label="레인 볼륨과 음소거"></div>
+
+        <div class="grid-scroll" tabindex="0" aria-label="스텝 시퀀서, 가로로 스크롤할 수 있습니다">
+          <div id="grid" class="grid"></div>
+        </div>
+
+        <div class="bass-row">
+          <label for="bass-note">선택한 마디의 베이스 음</label>
+          <select id="bass-note"></select>
+          <span id="bass-note-help" class="field-help">베이스가 켜진 스텝에 적용됩니다.</span>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="save-title">
+        <h2 id="save-title">내 키트 저장</h2>
+        <p class="panel-help">
+          이 브라우저에만 저장됩니다. 서버로 전송되는 데이터는 없습니다.
+        </p>
+        <form id="save-form" class="save-form" novalidate>
+          <label for="slot-name">키트 이름</label>
+          <input
+            id="slot-name"
+            name="slot-name"
+            type="text"
+            maxlength="24"
+            placeholder="예: 새벽 드라이브"
+            autocomplete="off"
+          />
+          <button id="save-btn" class="btn btn-primary" type="submit">저장</button>
+        </form>
+        <p id="slot-empty" class="empty-state">아직 저장한 키트가 없습니다. 이름을 적고 저장해 보세요.</p>
+        <ul id="slot-list" class="slot-list" aria-label="저장한 키트 목록"></ul>
+      </section>
+
+      <section class="panel help" aria-labelledby="help-title">
+        <h2 id="help-title">키보드 단축키</h2>
+        <ul class="shortcut-list">
+          <li><kbd>Space</kbd> 재생 / 정지</li>
+          <li><kbd>R</kbd> 랜덤 패턴</li>
+          <li><kbd>E</kbd> WAV 내보내기</li>
+          <li><kbd>1</kbd>–<kbd>8</kbd> 마디 선택</li>
+          <li><kbd>←</kbd> <kbd>→</kbd> 이전 / 다음 마디</li>
+        </ul>
+        <p class="field-help">
+          입력창에 커서가 있을 때는 단축키가 동작하지 않습니다.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>모든 소리는 브라우저에서 실시간 합성됩니다. 샘플 파일을 쓰지 않습니다.</p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
