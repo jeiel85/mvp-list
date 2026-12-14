@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="description" content="사진을 목표 KB와 최대 가로에 맞춰 브라우저 안에서 줄이고 내려받는 도구입니다. 업로드나 로그인이 없습니다.">
+  <title>이미지 용량 맞춤소 — 목표 KB에 맞춰 사진 줄이기</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="맞춤소 로고">
+          <rect x="5" y="9" width="38" height="30" rx="7" fill="#0f766e"></rect>
+          <circle cx="16" cy="19" r="3.5" fill="#fef3c7"></circle>
+          <path d="M10 34l9-10 6 6 5-4 8 8z" fill="#fef3c7"></path>
+          <path d="M30 6v10M25 11h10" stroke="#e4572e" stroke-width="4" stroke-linecap="round"></path>
+        </svg>
+        <div>
+          <h1>이미지 용량 맞춤소</h1>
+          <p class="tagline">사진을 목표 KB에 딱 맞춰 줄이고, 바로 내려받으세요.</p>
+        </div>
+      </div>
+      <p class="privacy"><span aria-hidden="true">●</span> 사진은 서버로 가지 않아요. 이 브라우저 안에서만 처리됩니다.</p>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="settings-title">
+        <div class="panel-head">
+          <h2 id="settings-title">기본 설정</h2>
+          <p>새로 추가하는 사진에 적용돼요.</p>
+        </div>
+        <div class="fields">
+          <label class="field" for="targetKb">
+            <span>목표 용량 (KB)</span>
+            <input id="targetKb" name="targetKb" type="number" inputmode="decimal" min="1" max="20000" step="1" value="120" autocomplete="off" required>
+          </label>
+          <label class="field" for="maxWidth">
+            <span>최대 가로 (px)</span>
+            <input id="maxWidth" name="maxWidth" type="number" inputmode="numeric" min="40" max="8000" step="10" value="1200" placeholder="원본 유지" autocomplete="off">
+          </label>
+          <label class="field" for="format">
+            <span>출력 형식</span>
+            <select id="format" name="format">
+              <option value="image/jpeg">JPEG</option>
+              <option value="image/webp">WebP</option>
+              <option value="image/png">PNG (용량 맞추기 어려움)</option>
+            </select>
+          </label>
+        </div>
+        <p id="settingsMsg" class="msg" role="status" aria-live="polite"></p>
+        <p class="hint">최대 가로를 비우면 원본 크기를 지켜요. PNG는 화질 대신 가로·세로를 줄여 목표에 가깝게 맞춥니다.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="preset-title">
+        <div class="panel-head">
+          <h2 id="preset-title">프리셋</h2>
+          <p>자주 쓰는 조합을 저장해 두고 한 번에 적용하세요.</p>
+        </div>
+        <ul id="presetList" class="preset-list" aria-label="저장된 프리셋"></ul>
+        <p id="presetEmpty" class="empty-note" hidden>저장된 프리셋이 없어요. 아래에서 지금 설정을 저장해 보세요.</p>
+        <div class="preset-form">
+          <label class="field" for="presetName">
+            <span>새 프리셋 이름</span>
+            <input id="presetName" name="presetName" type="text" maxlength="40" placeholder="예: 랜딩 160KB" autocomplete="off">
+          </label>
+          <button id="savePreset" class="btn btn-soft" type="button">현재 설정 저장</button>
+        </div>
+        <p id="presetMsg" class="msg" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="workspace" id="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-head">
+          <div>
+            <h2 id="workspace-title">사진 작업대</h2>
+            <p id="imageCount" class="count">아직 추가한 사진이 없어요.</p>
+          </div>
+          <button id="sampleBtn" class="btn btn-ghost" type="button">샘플 사진으로 해보기</button>
+        </div>
+
+        <input id="fileInput" class="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif" multiple>
+        <label id="dropZone" class="drop-zone" for="fileInput">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="drop-icon">
+            <path d="M12 16V5m0 0L7.5 9.5M12 5l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span class="drop-main">사진을 끌어다 놓거나 <strong>여기를 눌러 추가</strong>하세요</span>
+          <span class="drop-sub">JPEG · PNG · WebP · GIF · BMP / 업로드 없음</span>
+        </label>
+        <p id="emptyNote" class="empty-note">아직 사진이 없어요. 여러 장을 한 번에 넣어도 각자 목표 용량을 맞춰 드려요.</p>
+
+        <ul id="imageList" class="image-list" aria-label="추가한 사진"></ul>
+
+        <div class="batch-bar">
+          <button id="compressAll" class="btn btn-soft" type="button">모두 다시 압축</button>
+          <button id="downloadAll" class="btn btn-strong" type="button">모두 내려받기</button>
+          <button id="clearAll" class="btn btn-danger" type="button">목록 비우기</button>
+        </div>
+        <p id="statusMsg" class="status-line" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>모든 계산과 변환은 이 탭 안에서 끝납니다. 만든 결과는 브라우저 메모리에만 있고, 새로고침하면 사라져요.</p>
+      <p class="foot-small">프리셋과 기본 설정만 이 브라우저에 저장됩니다.</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" aria-hidden="true" hidden></div>
+  <noscript><p class="noscript">이 도구를 쓰려면 JavaScript를 켜 주세요.</p></noscript>
+</body>
+</html>

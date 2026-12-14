@@ -1557,5 +1557,60 @@
   "repo": null,
   "prune_after": "2027-01-29",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-14-techno-loop-kit/"
+ },
+ {
+  "date": "2026-12-14",
+  "dir": "2026-12-14_120112-image-budget-press",
+  "slug": "image-budget-press",
+  "title": "이미지 용량 맞춤소",
+  "one_liner": "블로거와 쇼핑몰 운영자가 사진을 목표 KB에 맞춰 브라우저 안에서 바로 줄이고 내려받을 수 있다.",
+  "target_user": "블로그·쇼핑몰·랜딩페이지에 매일 사진을 올리는 1인 운영자와 프리랜서 웹 디자이너",
+  "monetization": "5장 초과 배치 처리, 커스텀 프리셋, 페이지 총용량 목표 모드를 묶은 4~6달러 일회성 언락. TinyPNG류 배치 압축에 이미 유료 수요가 있고, 프리랜서가 작업 도구에 소액 결제하는 패턴이 근거다.",
+  "source": "https://cribbinsb.github.io/nanocodec/",
+  "inspired_by": "Show HN: I left AI agents running for 15 days to build a video codec",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-14_120112",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-14 12:21 MVP 2026-12-14_120112 (trend): image-budget-press"
+  ],
+  "files": 9,
+  "code_lines": 1823,
+  "tests": "-",
+  "test_summary": "15 unit tests passed with node:test; required Chromium smoke pressed all 11 visible buttons with empty loadErrors and clickErrors. An extra headless check covered the sample button, file import, per-card validation, individual and batch download, preset save, and PNG/WebP export with zero page or console errors.",
+  "done": [
+   "Drag-and-drop and file-picker batch import with local thumbnails; nothing is uploaded",
+   "Per-image target KB and optional max width, with binary-search quality selection and dimension fallback",
+   "Live before/after preview showing dimensions, file size and savings percentage",
+   "Canvas toBlob export to JPEG, WebP and PNG with cleaned, collision-safe filenames and single/batch download",
+   "Reusable presets (blog 120KB/1200px etc.) plus last-used settings stored in localStorage",
+   "Korean empty states, inline validation messages, keyboard focus handling, aria-live status, lang/title, 375px-first responsive layout",
+   "Offline static-file operation with no network requests, fonts, images, analytics or login"
+  ],
+  "not_done": [
+   "EXIF orientation is left to browser defaults, so rotation can vary by device",
+   "Animated GIF keeps only the first frame; HEIC/AVIF depend on the browser's decoder",
+   "No ZIP archive and no persistent job list; refreshing removes imported photos (by design)",
+   "PNG is lossless, so small targets often force aggressive downscaling; exact target bytes are not guaranteed",
+   "No reorder, crop, rotate or watermark tools, and no page-total budget mode",
+   "The monetization idea (paid batch over 5 images, locked custom presets) is not implemented"
+  ],
+  "next": [
+   "5장 초과 배치·ZIP 묶음·커스텀 프리셋을 묶은 일회성 언락 결제를 붙이고 무료/유료 경계를 명확히 설계하기",
+   "EXIF 회전과 HEIC·AVIF·애니메이션 입력을 정규화하고, 목표 미달 시 포맷 전환과 현실적인 목표 용량을 자동 제안하기",
+   "페이지 총용량 목표 모드와 쇼핑몰별 업로드 규격 프리셋을 추가해 반복 작업 시간을 줄이기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-29",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-14_120112-image-budget-press/"
  }
 ]

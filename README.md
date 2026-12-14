@@ -1,15 +1,16 @@
 # MVP 목록
 
-hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-14 06:14 KST
+hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-14 12:21 KST
 
-- 앱 29개 (완성 26 · 실패 3) · 보관 4개
-- 실행 29회 · 코드 55,711줄 · 테스트 340개
+- 앱 30개 (완성 27 · 실패 3) · 보관 4개
+- 실행 30회 · 코드 57,534줄 · 테스트 340개
 - 보관하지 않은 앱은 마지막 작업 뒤 약 45일이 지나면 서버에서 정리되지만, 목록과 데모는 여기 계속 남습니다.
 - 키울 앱은 MVP 개발 봇에게 "보관해"라고 하면 따로 저장소(`jeiel85/mvp-<앱>`)가 생깁니다.
 - 완성된 앱은 데모가 GitHub Pages에서 바로 열립니다: https://jeiel85.github.io/mvp-list/
 
 | 날짜 | 앱 | 상태 | 작업 횟수 | 코드(줄) | 테스트 | 최근 작업: 된 것 / 남은 것 | 링크 |
 |---|---|---|---|---|---|---|---|
+| 2026-12-14 | [이미지 용량 맞춤소](#2026-12-14_120112-image-budget-press) | 진행 중 (~2027-01-29 정리) | 1 | 1,823 | - | 7 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-14_120112-image-budget-press/) |
 | 2026-12-14 | [테크노 루프 키트](#2026-12-14-techno-loop-kit) | 진행 중 (~2027-01-29 정리) | 1 | 2,446 | 15 | 11 / 8 | [데모](https://jeiel85.github.io/mvp-list/2026-12-14-techno-loop-kit/) |
 | 2026-12-13 | [루프 연습판](#2026-12-13_180424-practice-loop-player) | 진행 중 (~2027-01-28 정리) | 1 | 2,384 | 21 | 7 / 4 | [데모](https://jeiel85.github.io/mvp-list/2026-12-13_180424-practice-loop-player/) |
 | 2026-12-13 | [이음새 텍스처 공방](#2026-12-13_120424-seamless-texture-lab) | 진행 중 (~2027-01-28 정리) | 1 | 1,493 | - | 7 / 4 | [데모](https://jeiel85.github.io/mvp-list/2026-12-13_120424-seamless-texture-lab/) |
@@ -39,6 +40,46 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 | 2026-12-02 | [슬롭린트](#2026-12-02-slop-lint) | 실패 | 0 | 191 | - | 0 / 0 | - |
 | 2026-12-01 | [살림장부](#2026-12-01_231340-pocket-ledger) | 보관 | 1 | 1,794 | 18 | 9 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01_231340-pocket-ledger/) · [저장소](https://github.com/jeiel85/mvp-pocket-ledger) |
 | 2026-12-01 | [보표런](#2026-12-01-sight-reading-sprint) | 보관 | 2 | 2,112 | 14 | 3 / 0 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01-sight-reading-sprint/) · [저장소](https://github.com/jeiel85/mvp-sight-reading-sprint) |
+
+<a id="2026-12-14_120112-image-budget-press"></a>
+## 이미지 용량 맞춤소 (`image-budget-press`)
+
+> 블로거와 쇼핑몰 운영자가 사진을 목표 KB에 맞춰 브라우저 안에서 바로 줄이고 내려받을 수 있다.
+
+- **상태**: 진행 중
+- **누구를 위해**: 블로그·쇼핑몰·랜딩페이지에 매일 사진을 올리는 1인 운영자와 프리랜서 웹 디자이너
+- **수익 가설**: 5장 초과 배치 처리, 커스텀 프리셋, 페이지 총용량 목표 모드를 묶은 4~6달러 일회성 언락. TinyPNG류 배치 압축에 이미 유료 수요가 있고, 프리랜서가 작업 도구에 소액 결제하는 패턴이 근거다.
+- **출처**: Show HN: I left AI agents running for 15 days to build a video codec (https://cribbinsb.github.io/nanocodec/)
+- **규모**: 파일 9개 · 코드 1,823줄 · 15 unit tests passed with node:test; required Chromium smoke pressed all 11 visible buttons with empty loadErrors and clickErrors. An extra headless check covered the sample button, file import, per-card validation, individual and batch download, preset save, and PNG/WebP export with zero page or console errors.
+
+**작업 이력**
+
+1. `2026-12-14_120112` 트렌드에서 새로 만듦 — 완료
+
+**최근 작업에서 된 것**
+
+- Drag-and-drop and file-picker batch import with local thumbnails; nothing is uploaded
+- Per-image target KB and optional max width, with binary-search quality selection and dimension fallback
+- Live before/after preview showing dimensions, file size and savings percentage
+- Canvas toBlob export to JPEG, WebP and PNG with cleaned, collision-safe filenames and single/batch download
+- Reusable presets (blog 120KB/1200px etc.) plus last-used settings stored in localStorage
+- Korean empty states, inline validation messages, keyboard focus handling, aria-live status, lang/title, 375px-first responsive layout
+- Offline static-file operation with no network requests, fonts, images, analytics or login
+
+**남은 것**
+
+- EXIF orientation is left to browser defaults, so rotation can vary by device
+- Animated GIF keeps only the first frame; HEIC/AVIF depend on the browser's decoder
+- No ZIP archive and no persistent job list; refreshing removes imported photos (by design)
+- PNG is lossless, so small targets often force aggressive downscaling; exact target bytes are not guaranteed
+- No reorder, crop, rotate or watermark tools, and no page-total budget mode
+- The monetization idea (paid batch over 5 images, locked custom presets) is not implemented
+
+**다음에 할 일**
+
+- 5장 초과 배치·ZIP 묶음·커스텀 프리셋을 묶은 일회성 언락 결제를 붙이고 무료/유료 경계를 명확히 설계하기
+- EXIF 회전과 HEIC·AVIF·애니메이션 입력을 정규화하고, 목표 미달 시 포맷 전환과 현실적인 목표 용량을 자동 제안하기
+- 페이지 총용량 목표 모드와 쇼핑몰별 업로드 규격 프리셋을 추가해 반복 작업 시간을 줄이기
 
 <a id="2026-12-14-techno-loop-kit"></a>
 ## 테크노 루프 키트 (`techno-loop-kit`)
