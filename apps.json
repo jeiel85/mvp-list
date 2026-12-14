@@ -1612,5 +1612,61 @@
   "repo": null,
   "prune_after": "2027-01-29",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-14_120112-image-budget-press/"
+ },
+ {
+  "date": "2026-12-14",
+  "dir": "2026-12-14_180312-tap-tour-studio",
+  "slug": "tap-tour-studio",
+  "title": "탭 투어 스튜디오",
+  "one_liner": "앱 스크린샷 위에 단계별 탭 지점을 찍어, 로그인 없이 바로 재생되는 온보딩 투어를 만들고 단일 HTML로 내보냅니다.",
+  "target_user": "랜딩페이지에 앱 사용 흐름을 보여줘야 하는 1인 앱 개발자와 인디 마케터",
+  "monetization": "브랜드 테마와 고해상도 내보내기를 1회 결제(예: 4,900원)로 해금합니다. 인디 개발자는 랜딩페이지 전환율을 위해 유료 템플릿·목업 툴에 이미 지불하므로, 무료 1개 프로젝트 후 유료 해금이 자연스럽습니다.",
+  "source": "https://github.com/physiclaw/PhysiClaw",
+  "inspired_by": "Show HN: A robot that physically operate an iPhone",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-14_180312",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-14 18:16 MVP 2026-12-14_180312 (trend): tap-tour-studio"
+  ],
+  "files": 11,
+  "code_lines": 2234,
+  "tests": "-",
+  "test_summary": "20 unit tests passed; NIGHTLY_SMOKE clicked 5/5 buttons with empty loadErrors and clickErrors; about 51 additional in-browser flow assertions passed (import, editing, reorder, duplicate, persistence, preview player, export)",
+  "done": [
+   "드래그앤드롭·파일 선택·클립보드 붙여넣기로 스크린샷 가져오기와 1400px 자동 축소",
+   "스크린샷 클릭으로 번호 탭 지점 추가, 제목·설명·머문 시간 편집과 입력 검증",
+   "단계 순서 변경·복제·삭제 (버튼 및 Alt+↑/↓, D, Delete 단축키)",
+   "새 탭 전체 화면 미리보기(팝업 차단 시 오버레이 대체), 하이라이트 펄스와 전환 애니메이션",
+   "이미지·CSS·JS를 모두 포함한 단일 HTML 투어 내보내기 (오프라인 동작)",
+   "여러 프로젝트 생성·전환·이름 변경·이중 확인 삭제, localStorage 자동 저장과 복원",
+   "3단계 예시 투어 생성과 빈 상태 안내, 모바일 우선 반응형 레이아웃",
+   "단계 이동/복제/삭제에 대한 키보드 접근성과 포커스 표시"
+  ],
+  "not_done": [
+   "탭 지점을 만든 뒤 드래그로 위치를 미세 조정할 수 없음(삭제 후 다시 찍어야 함)",
+   "실행 취소/다시 실행, 저장 시점 기록이 없음",
+   "브랜드 색상·테마 선택, 단계별 전환 효과, 고해상도 유료 내보내기가 없음",
+   "스크린샷 자르기나 화살표·도형 주석 기능이 없음",
+   "localStorage 용량(대략 5MB) 때문에 고해상도 이미지를 많이 넣으면 저장이 실패할 수 있음",
+   "한국어만 지원하며, 모바일 사파리 등에서 파일 다운로드 동작이 브라우저마다 다를 수 있음"
+  ],
+  "next": [
+   "브랜드 테마와 고해상도 내보내기를 1회 결제(예: 4,900원)로 해금하는 결제 흐름을 붙이기",
+   "템플릿 갤러리와 공유 가능한 호스팅 링크를 제공해 재방문과 구독 전환을 만들기",
+   "랜딩페이지 삽입용 경량 위젯과 단계별 이탈 분석을 제공해 전환율 개선 가치를 증명하기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-29",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-14_180312-tap-tour-studio/"
  }
 ]
