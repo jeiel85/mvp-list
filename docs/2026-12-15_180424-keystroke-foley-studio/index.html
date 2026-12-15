@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="대본을 붙여넣으면 브라우저에서 타건 소리를 합성하고 WAV로 내려받는 1인 크리에이터용 폴리 도구."
+    />
+    <title>타건 폴리 공방 — 브라우저 타건음 합성</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23232326'/%3E%3Cpath d='M5 21h4v-7H5zm6 4h4V7h-4zm6-2h4V11h-4zm6 2h4v-5h-4z' fill='%23f0b429'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로 가기</a>
+    <header class="site-header">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="currentColor" opacity="0.14" />
+          <path d="M5 21h4v-7H5zm6 4h4V7h-4zm6-2h4V11h-4zm6 2h4v-5h-4z" fill="currentColor" />
+        </svg>
+        <div>
+          <p class="eyebrow">키스트로크 폴리 스튜디오</p>
+          <h1>타건 폴리 공방</h1>
+        </div>
+      </div>
+      <p class="tagline">
+        대본을 붙여넣으면 깨끗한 타건 소리를 합성해 WAV로 내려받습니다.
+        샘플 파일 없이 브라우저에서 바로 만들고, 영상에 깔아 보세요.
+      </p>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="작업 공간">
+      <button
+        class="tab is-active"
+        id="tab-live"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-live"
+        data-tab="live"
+      >
+        타건 패드
+      </button>
+      <button
+        class="tab"
+        id="tab-switch"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-switch"
+        data-tab="switch"
+        tabindex="-1"
+      >
+        스위치
+      </button>
+      <button
+        class="tab"
+        id="tab-render"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-render"
+        data-tab="render"
+        tabindex="-1"
+      >
+        대본 렌더
+      </button>
+      <button
+        class="tab"
+        id="tab-presets"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-presets"
+        data-tab="presets"
+        tabindex="-1"
+      >
+        프리셋
+      </button>
+    </nav>
+
+    <main id="main" class="main">
+      <section
+        class="panel"
+        id="panel-live"
+        data-panel="live"
+        role="tabpanel"
+        aria-labelledby="tab-live"
+      >
+        <div class="panel-head">
+          <h2>실시간 타건 패드</h2>
+          <p>
+            아래 입력창에 직접 타자를 치거나 키 버튼을 눌러 보세요. 누를 때마다
+            <strong id="live-profile-name">리니어 도크</strong> 소리가 즉시 합성됩니다.
+          </p>
+        </div>
+        <label class="field-label" for="live-input">타건 연습 입력창</label>
+        <textarea
+          id="live-input"
+          class="text-area live-area"
+          rows="4"
+          maxlength="500"
+          placeholder="여기에 타자를 치면 소리가 납니다. 소리는 이 기기에서만 합성됩니다."
+        ></textarea>
+        <div class="key-pad" aria-label="타건 키 버튼">
+          <button class="key" type="button" data-key="a" aria-label="A 키 소리 재생">A</button>
+          <button class="key" type="button" data-key="s" aria-label="S 키 소리 재생">S</button>
+          <button class="key" type="button" data-key="d" aria-label="D 키 소리 재생">D</button>
+          <button class="key" type="button" data-key="f" aria-label="F 키 소리 재생">F</button>
+          <button class="key" type="button" data-key="j" aria-label="J 키 소리 재생">J</button>
+          <button class="key" type="button" data-key="k" aria-label="K 키 소리 재생">K</button>
+          <button class="key" type="button" data-key="l" aria-label="L 키 소리 재생">L</button>
+          <button class="key" type="button" data-key=";" aria-label="세미콜론 키 소리 재생">;</button>
+          <button class="key key-space" type="button" data-key=" " aria-label="스페이스 키 소리 재생">Space</button>
+        </div>
+        <p class="hint" id="live-status" role="status">
+          소리가 들리지 않으면 기기 음량과 브라우저의 자동 재생 설정을 확인하세요.
+          첫 타건 뒤에 오디오가 켜집니다.
+        </p>
+      </section>
+
+      <section
+        class="panel"
+        id="panel-switch"
+        data-panel="switch"
+        role="tabpanel"
+        aria-labelledby="tab-switch"
+        hidden
+      >
+        <div class="panel-head">
+          <h2>스위치 프로필</h2>
+          <p>네 가지 기본 스위치에서 시작해 톤·노이즈·볼륨을 내 귀에 맞게 다듬으세요.</p>
+        </div>
+        <div class="profile-grid" id="profile-grid">
+          <button class="profile-card" type="button" data-profile="linear" aria-pressed="true">
+            <span class="profile-name">리니어 도크</span>
+            <span class="profile-tagline">깊고 부드러운 저음</span>
+          </button>
+          <button class="profile-card" type="button" data-profile="tactile" aria-pressed="false">
+            <span class="profile-name">택타일 범프</span>
+            <span class="profile-tagline">또각, 손맛이 들리는 소리</span>
+          </button>
+          <button class="profile-card" type="button" data-profile="clicky" aria-pressed="false">
+            <span class="profile-name">클리키</span>
+            <span class="profile-tagline">경쾌하고 또렷한 찰칵</span>
+          </button>
+          <button class="profile-card" type="button" data-profile="typewriter" aria-pressed="false">
+            <span class="profile-name">타자기</span>
+            <span class="profile-tagline">묵직한 금속 타건</span>
+          </button>
+        </div>
+
+        <div class="editor card">
+          <div class="editor-head">
+            <h3>세부 조정</h3>
+            <span class="badge" id="editor-profile-name">리니어 도크</span>
+          </div>
+          <div class="slider-row">
+            <label for="slider-tone">톤 <span class="slider-help">낮으면 묵직, 높으면 밝게</span></label>
+            <input id="slider-tone" type="range" min="0" max="100" step="1" value="38" />
+            <output id="out-tone" for="slider-tone">38%</output>
+          </div>
+          <div class="slider-row">
+            <label for="slider-noise">노이즈 <span class="slider-help">숨소리와 마찰음</span></label>
+            <input id="slider-noise" type="range" min="0" max="100" step="1" value="55" />
+            <output id="out-noise" for="slider-noise">55%</output>
+          </div>
+          <div class="slider-row">
+            <label for="slider-gain">볼륨 <span class="slider-help">전체 소리 크기</span></label>
+            <input id="slider-gain" type="range" min="0" max="100" step="1" value="72" />
+            <output id="out-gain" for="slider-gain">72%</output>
+          </div>
+          <div class="slider-row">
+            <label for="slider-pitch">피치 변동 <span class="slider-help">타건마다 높낮이 변화</span></label>
+            <input id="slider-pitch" type="range" min="0" max="100" step="1" value="45" />
+            <output id="out-pitch" for="slider-pitch">45%</output>
+          </div>
+          <canvas
+            class="wave wave-profile"
+            id="profile-wave"
+            height="72"
+            role="img"
+            aria-label="선택한 스위치 설정의 파형 미리보기"
+          ></canvas>
+          <div class="button-row">
+            <button class="btn btn-primary" type="button" id="preview-btn">미리 타건</button>
+            <button class="btn" type="button" id="reset-btn">기본값으로</button>
+          </div>
+          <p class="hint" id="profile-status" role="status">
+            설정은 이 기기에만 저장되며, 프리셋 탭에서 이름을 붙여 보관할 수 있습니다.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="panel"
+        id="panel-render"
+        data-panel="render"
+        role="tabpanel"
+        aria-labelledby="tab-render"
+        hidden
+      >
+        <div class="panel-head">
+          <h2>대본으로 타건 트랙 만들기</h2>
+          <p>영상에 깔 대본을 붙여넣고 타속을 정하면, 박자에 맞춘 타건 트랙을 만들어 줍니다.</p>
+        </div>
+        <label class="field-label" for="script-input">대본</label>
+        <textarea
+          id="script-input"
+          class="text-area"
+          rows="7"
+          maxlength="2000"
+          placeholder="예: 안녕하세요. 오늘은 타건 소리를 만들어 보겠습니다."
+        >안녕하세요. 오늘은 브라우저에서 타건 소리를 만드는 방법을 알아보겠습니다.
+
+먼저 스위치 프로필을 고르고, 대본을 붙여넣으세요. 타속을 정하면 박자에 맞춰 소리가 배치됩니다.</textarea>
+        <div class="slider-row speed-row">
+          <label for="speed">타속 <span class="slider-help">분당 타자 수</span></label>
+          <input id="speed" type="range" min="120" max="600" step="10" value="360" />
+          <output id="out-speed" for="speed">360타/분</output>
+        </div>
+        <label class="check-row" for="room-tone">
+          <input id="room-tone" type="checkbox" />
+          <span>룸톤 추가 <span class="slider-help">은은한 배경 공기음</span></span>
+        </label>
+        <div class="button-row">
+          <button class="btn btn-primary" type="button" id="render-btn">타건 트랙 렌더</button>
+          <button class="btn" type="button" id="download-btn" disabled>WAV 내려받기</button>
+          <button class="btn" type="button" id="listen-btn" disabled>미리 듣기</button>
+        </div>
+        <p class="hint" id="render-status" role="status" aria-live="polite">
+          렌더는 이 브라우저 안에서만 이루어지며 파일이 외부로 전송되지 않습니다.
+        </p>
+        <p class="stats" id="render-stats">대본을 입력하면 예상 길이가 표시됩니다.</p>
+        <canvas
+          class="wave wave-render"
+          id="wave-canvas"
+          height="96"
+          role="img"
+          aria-label="렌더된 타건 트랙의 파형"
+        ></canvas>
+      </section>
+
+      <section
+        class="panel"
+        id="panel-presets"
+        data-panel="presets"
+        role="tabpanel"
+        aria-labelledby="tab-presets"
+        hidden
+      >
+        <div class="panel-head">
+          <h2>내 프리셋</h2>
+          <p>현재 스위치 설정을 이름 붙여 저장하고, 다음 영상에서 다시 불러오세요.</p>
+        </div>
+        <div class="card save-card">
+          <label class="field-label" for="preset-name">프리셋 이름</label>
+          <div class="save-row">
+            <input
+              id="preset-name"
+              class="text-input"
+              type="text"
+              maxlength="40"
+              value="나의 스위치"
+              placeholder="예: 강의 영상용 도크"
+            />
+            <button class="btn btn-primary" type="button" id="save-preset-btn">현재 설정 저장</button>
+          </div>
+          <p class="hint" id="preset-status" role="status" aria-live="polite">
+            최대 30개까지 이 브라우저에 저장됩니다.
+          </p>
+        </div>
+        <div class="preset-list" id="preset-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>모든 소리는 Web Audio로 즉석 합성됩니다. 샘플·로그인·추적 없음.</p>
+      <p>데이터는 이 기기의 localStorage에만 남습니다.</p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

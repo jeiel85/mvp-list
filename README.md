@@ -1,15 +1,16 @@
 # MVP 목록
 
-hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-15 12:16 KST
+hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-15 18:12 KST
 
-- 앱 33개 (완성 30 · 실패 3) · 보관 4개
-- 실행 33회 · 코드 64,350줄 · 테스트 366개
+- 앱 34개 (완성 31 · 실패 3) · 보관 4개
+- 실행 34회 · 코드 66,510줄 · 테스트 384개
 - 보관하지 않은 앱은 마지막 작업 뒤 약 45일이 지나면 서버에서 정리되지만, 목록과 데모는 여기 계속 남습니다.
 - 키울 앱은 MVP 개발 봇에게 "보관해"라고 하면 따로 저장소(`jeiel85/mvp-<앱>`)가 생깁니다.
 - 완성된 앱은 데모가 GitHub Pages에서 바로 열립니다: https://jeiel85.github.io/mvp-list/
 
 | 날짜 | 앱 | 상태 | 작업 횟수 | 코드(줄) | 테스트 | 최근 작업: 된 것 / 남은 것 | 링크 |
 |---|---|---|---|---|---|---|---|
+| 2026-12-15 | [타건 폴리 공방](#2026-12-15_180424-keystroke-foley-studio) | 진행 중 (~2027-01-30 정리) | 1 | 2,160 | 18 | 8 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-15_180424-keystroke-foley-studio/) |
 | 2026-12-15 | [서브넷 지도판](#2026-12-15_120312-subnet-map-planner) | 진행 중 (~2027-01-30 정리) | 1 | 2,695 | 26 | 7 / 5 | [데모](https://jeiel85.github.io/mvp-list/2026-12-15_120312-subnet-map-planner/) |
 | 2026-12-15 | [출력 견적소](#2026-12-15-stl-print-quote) | 진행 중 (~2027-01-30 정리) | 1 | 1,887 | - | 10 / 8 | [데모](https://jeiel85.github.io/mvp-list/2026-12-15-stl-print-quote/) |
 | 2026-12-14 | [탭 투어 스튜디오](#2026-12-14_180312-tap-tour-studio) | 진행 중 (~2027-01-29 정리) | 1 | 2,234 | - | 8 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-14_180312-tap-tour-studio/) |
@@ -43,6 +44,48 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 | 2026-12-02 | [슬롭린트](#2026-12-02-slop-lint) | 실패 | 0 | 191 | - | 0 / 0 | - |
 | 2026-12-01 | [살림장부](#2026-12-01_231340-pocket-ledger) | 보관 | 1 | 1,794 | 18 | 9 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01_231340-pocket-ledger/) · [저장소](https://github.com/jeiel85/mvp-pocket-ledger) |
 | 2026-12-01 | [보표런](#2026-12-01-sight-reading-sprint) | 보관 | 2 | 2,112 | 14 | 3 / 0 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01-sight-reading-sprint/) · [저장소](https://github.com/jeiel85/mvp-sight-reading-sprint) |
+
+<a id="2026-12-15_180424-keystroke-foley-studio"></a>
+## 타건 폴리 공방 (`keystroke-foley-studio`)
+
+> 대본을 붙여넣으면 타건 소리를 합성해 WAV로 내려받아 영상에 깔 수 있다.
+
+- **상태**: 진행 중
+- **누구를 위해**: 화면 녹화·강의 영상·스트리밍을 만드는 1인 크리에이터와 편집자
+- **수익 가설**: 추가 스위치 프로필과 완성된 타건 WAV 베드가 담긴 'Foley Pack'을 5~7달러에 일회성 판매한다. 크리에이터가 스트림 오버레이·효과음 팩에 소액을 결제하는 관행이 근거이며, 정적 다운로드로 전달할 수 있다.
+- **출처**: Show HN: Clackety – Mechanical keyboard sounds for the web (https://clackety.hunvreus.workers.dev/)
+- **규모**: 파일 7개 · 코드 2,160줄 · 18 tests passed; headless Chromium smoke loadErrors/clickErrors empty; all hidden-panel buttons, render, WAV download, room tone, and preset flows manually browser-tested
+
+**작업 이력**
+
+1. `2026-12-15_180424` 트렌드에서 새로 만듦 — 완료
+
+**최근 작업에서 된 것**
+
+- 실시간 타건 패드: Web Audio로 키마다 피치·벨로시티 변화를 준 타건음 즉석 합성
+- 네 가지 편집 가능한 스위치 프로필(리니어 도크, 택타일 범프, 클리키, 타자기)과 톤·노이즈·볼륨·피치 변동 슬라이더
+- 대본-폴리 모드: 대본 파싱, 타속 설정, 줄바꿈·문장부호 쉼을 반영한 타건 이벤트 생성
+- OfflineAudioContext 기반 오프라인 렌더링과 선택적 룸톤 레이어
+- 브라우저에서 직접 작성하는 44.1kHz 모노 16비트 WAV 인코딩 및 다운로드
+- localStorage 프리셋 저장·이름 지정·불러오기·삭제와 파형 미리보기
+- 모바일 우선 반응형 UI, 키보드 접근 가능한 탭/컨트롤, 한국어 검증 메시지와 빈 상태
+- 순수 로직 모듈과 node:test 단위 테스트 18개
+
+**남은 것**
+
+- 합성음은 노이즈·오실레이터 조합이라 실제 스위치 샘플 수준의 사실감은 아님
+- WAV는 모노 44.1kHz 16비트 고정이며 노멀라이즈·리미터 조절 UI가 없음
+- 대본 2000자, 렌더 길이 2분으로 제한되어 긴 강의 영상에는 부족할 수 있음
+- 룸톤은 한 종류뿐이고 강도 조절 UI가 없음
+- 프리셋은 이 기기에만 저장되며 내보내기·공유·클라우드 동기화가 없음
+- 파형은 미리보기 전용이라 직접 편집할 수 없음
+- 구형 Safari 등 일부 브라우저의 OfflineAudioContext 동작 차이는 검증하지 못함
+
+**다음에 할 일**
+
+- 스위치 프로필과 룸톤을 확장한 유료 'Foley Pack' WAV 베드를 만들어 일회성 판매 상품으로 붙이기
+- 노멀라이즈·리미터·스테레오/48kHz 옵션과 긴 대본 스트리밍 렌더를 추가해 영상 편집 실무 품질 끌어올리기
+- 프리셋 공유 링크/파일 내보내기와 영상 편집 앱용 타임코드 마커를 제공해 재방문과 바이럴 유도하기
 
 <a id="2026-12-15_120312-subnet-map-planner"></a>
 ## 서브넷 지도판 (`subnet-map-planner`)
