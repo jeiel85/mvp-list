@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>상자 전개도 공방 · 치수만 넣고 접이식 상자 만들기</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+        <rect x="3" y="3" width="38" height="38" rx="10" fill="#b4532a"/>
+        <path d="M12 16l10-6 10 6v12l-10 6-10-6z" fill="none" stroke="#fff8ee" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M12 16l10 6 10-6M22 22v12" fill="none" stroke="#fff8ee" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M32 16v6l-4-2z" fill="#ffd9b8"/>
+      </svg>
+      <div>
+        <p class="eyebrow">오프라인 종이 상자 설계 도구</p>
+        <h1>상자 전개도 공방</h1>
+      </div>
+    </div>
+    <p class="lede">치수만 넣으면 접이식 상자 전개도가 자동으로 그려져요. 접히는 모습을 확인하고 A4로 인쇄해 직접 접어 보세요.</p>
+    <ul class="badges" aria-label="주요 기능">
+      <li>치수 맞춤 전개도</li>
+      <li>접기 미리보기</li>
+      <li>A4 타일 인쇄</li>
+      <li>SVG 저장</li>
+    </ul>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls" aria-labelledby="design-title">
+      <div class="panel-head">
+        <span class="step">1</span>
+        <h2 id="design-title">상자 설계</h2>
+      </div>
+
+      <fieldset class="style-picker">
+        <legend>상자 종류</legend>
+        <label class="style-card">
+          <input type="radio" name="style" value="mailer" checked>
+          <span class="style-body">
+            <span class="style-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 44"><rect x="7" y="14" width="50" height="22" rx="3" fill="#e9c796" stroke="#6e5338" stroke-width="1.8"/><path d="M7 14l10-8h50l-10 8M57 14l10 8v22H17v-8" fill="#f3dcb8" stroke="#6e5338" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 36l40-22" stroke="#2d6f95" stroke-width="1.4" stroke-dasharray="4 3"/></svg>
+            </span>
+            <span><strong>택탑 우편 상자</strong><small>한 장으로 접어 뚜껑을 끼우는 택배용 상자</small></span>
+          </span>
+        </label>
+        <label class="style-card">
+          <input type="radio" name="style" value="lidded">
+          <span class="style-body">
+            <span class="style-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 44"><rect x="11" y="20" width="42" height="18" rx="3" fill="#e9c796" stroke="#6e5338" stroke-width="1.8"/><rect x="8" y="12" width="48" height="10" rx="3" fill="#f3dcb8" stroke="#6e5338" stroke-width="1.8"/><path d="M32 12V5" stroke="#b4532a" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="5" r="2.4" fill="#b4532a"/></svg>
+            </span>
+            <span><strong>뚜껑 있는 선물 상자</strong><small>본체와 뚜껑을 따로 접는 2피스 선물 상자</small></span>
+          </span>
+        </label>
+      </fieldset>
+
+      <form id="design-form" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="length">가로 <span class="axis">L</span></label>
+            <div class="input-wrap">
+              <input id="length" name="length" type="number" inputmode="decimal" step="0.5" min="30" max="300" value="100" aria-describedby="err-length">
+              <span class="unit">mm</span>
+            </div>
+            <p class="field-error" id="err-length" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="width">세로 <span class="axis">W</span></label>
+            <div class="input-wrap">
+              <input id="width" name="width" type="number" inputmode="decimal" step="0.5" min="20" max="250" value="80" aria-describedby="err-width">
+              <span class="unit">mm</span>
+            </div>
+            <p class="field-error" id="err-width" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="height">높이 <span class="axis">H</span></label>
+            <div class="input-wrap">
+              <input id="height" name="height" type="number" inputmode="decimal" step="0.5" min="15" max="180" value="35" aria-describedby="err-height">
+              <span class="unit">mm</span>
+            </div>
+            <p class="field-error" id="err-height" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="thickness">재료 두께 <span class="axis">t</span></label>
+            <div class="input-wrap">
+              <input id="thickness" name="thickness" type="number" inputmode="decimal" step="0.1" min="0.2" max="6" value="2" aria-describedby="err-thickness">
+              <span class="unit">mm</span>
+            </div>
+            <p class="field-error" id="err-thickness" role="alert"></p>
+          </div>
+        </div>
+        <p class="hint">치수는 상자 <strong>안쪽 기준(안치수)</strong>이에요. 완성 외경은 두께만큼 커집니다. (가로 30~300 · 세로 20~250 · 높이 15~180 · 두께 0.2~6mm)</p>
+        <p class="form-status" id="form-status" role="status"></p>
+        <div class="control-actions">
+          <button type="button" class="btn ghost" id="reset-btn">기본값으로</button>
+        </div>
+      </form>
+
+      <div class="summary-card" id="summary-card" aria-live="polite"></div>
+    </section>
+
+    <section class="panel workspace" aria-labelledby="preview-title">
+      <div class="panel-head">
+        <span class="step">2</span>
+        <h2 id="preview-title">미리보기</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="미리보기 방식">
+        <button type="button" role="tab" id="tab-net" class="tab active" aria-selected="true" aria-controls="view-net">전개도</button>
+        <button type="button" role="tab" id="tab-fold" class="tab" aria-selected="false" aria-controls="view-fold" tabindex="-1">접기 미리보기</button>
+        <button type="button" role="tab" id="tab-print" class="tab" aria-selected="false" aria-controls="view-print" tabindex="-1">A4 인쇄</button>
+      </div>
+
+      <div class="tab-panel" id="view-net" role="tabpanel" aria-labelledby="tab-net">
+        <div class="stage net-stage" id="flat-stage"></div>
+        <div class="legend-row" aria-label="선 종류 안내">
+          <span><svg viewBox="0 0 38 10" aria-hidden="true"><line x1="2" y1="5" x2="36" y2="5" stroke="#3a2e28" stroke-width="2.4" stroke-linecap="round"/></svg>실선 = 자르기</span>
+          <span><svg viewBox="0 0 38 10" aria-hidden="true"><line x1="2" y1="5" x2="36" y2="5" stroke="#2d6f95" stroke-width="2.4" stroke-dasharray="7 5" stroke-linecap="round"/></svg>파선 = 접기</span>
+        </div>
+        <div class="action-row">
+          <button type="button" class="btn primary" id="export-svg-btn">SVG 내려받기</button>
+          <button type="button" class="btn ghost" id="to-fold-btn">접는 모습 보기</button>
+        </div>
+        <p class="hint" id="net-meta"></p>
+      </div>
+
+      <div class="tab-panel" id="view-fold" role="tabpanel" aria-labelledby="tab-fold" hidden>
+        <div class="stage fold-stage" id="fold-stage"></div>
+        <div class="fold-controls">
+          <button type="button" class="btn primary" id="fold-toggle-btn">접어 보기</button>
+          <button type="button" class="btn ghost" id="fold-reset-btn">펼치기</button>
+        </div>
+        <label class="slider-label" for="fold-slider">접는 정도 <output id="fold-output" for="fold-slider">0%</output></label>
+        <input type="range" id="fold-slider" min="0" max="100" step="1" value="0">
+        <p class="hint">슬라이더를 움직이거나 ‘접어 보기’를 누르면 납작한 전개도가 입체 상자로 접혀요.</p>
+      </div>
+
+      <div class="tab-panel" id="view-print" role="tabpanel" aria-labelledby="tab-print" hidden>
+        <div class="print-summary" id="print-summary" aria-live="polite"></div>
+        <div class="action-row">
+          <button type="button" class="btn primary" id="print-btn">A4로 인쇄하기</button>
+        </div>
+        <div class="legend-row" aria-label="인쇄 선 종류 안내">
+          <span><svg viewBox="0 0 38 10" aria-hidden="true"><line x1="2" y1="5" x2="36" y2="5" stroke="#3a2e28" stroke-width="2.4" stroke-linecap="round"/></svg>실선 = 자르기</span>
+          <span><svg viewBox="0 0 38 10" aria-hidden="true"><line x1="2" y1="5" x2="36" y2="5" stroke="#2d6f95" stroke-width="2.4" stroke-dasharray="7 5" stroke-linecap="round"/></svg>파선 = 접기</span>
+        </div>
+        <div class="print-pages" id="print-preview"></div>
+      </div>
+    </section>
+
+    <section class="panel presets" aria-labelledby="presets-title">
+      <div class="panel-head">
+        <span class="step">3</span>
+        <h2 id="presets-title">저장한 프리셋</h2>
+      </div>
+      <form id="preset-form" class="preset-form" novalidate>
+        <div class="field">
+          <label for="preset-name">프리셋 이름</label>
+          <input id="preset-name" type="text" maxlength="30" placeholder="예: 머그컵 2개 포장" autocomplete="off" aria-describedby="preset-error">
+        </div>
+        <button type="submit" class="btn primary" id="save-preset-btn">지금 설정 저장</button>
+      </form>
+      <p class="field-error" id="preset-error" role="alert"></p>
+      <p class="hint">프리셋은 이 브라우저에만 저장돼요. 같은 이름으로 저장하면 덮어써요.</p>
+      <ul class="preset-list" id="preset-list"></ul>
+    </section>
+
+    <section class="panel tips" aria-labelledby="tips-title">
+      <div class="panel-head">
+        <span class="step">?</span>
+        <h2 id="tips-title">인쇄하고 접는 팁</h2>
+      </div>
+      <details>
+        <summary>처음 만든다면 이 순서대로 해 보세요</summary>
+        <ol>
+          <li>상자 종류와 안치수를 정하면 전개도와 A4 타일 수가 바로 바뀌어요.</li>
+          <li>‘접기 미리보기’에서 접는 모습을 확인해 방향을 익혀요.</li>
+          <li>‘A4 인쇄’ 탭에서 인쇄하거나 SVG를 내려받아 원하는 크기로 출력해요.</li>
+          <li>인쇄할 때는 <strong>배율 100%, 실제 크기</strong>로 설정하고 여백은 ‘없음’으로 두세요.</li>
+          <li>파선을 먼저 접어 자국을 낸 뒤 실선을 자르고, 접착 탭에 얇게 풀칠해 붙여요.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>종이가 두꺼우면 치수가 왜 달라지나요?</summary>
+        <p>입력한 치수는 상자 안쪽 기준이에요. 두께를 2mm로 넣으면 완성 외경은 각 방향으로 약 4mm 커지고, 선물 상자는 뚜껑이 본체 바깥을 덮을 수 있도록 두께와 0.5mm 여유를 더해 자동으로 커집니다.</p>
+      </details>
+      <details>
+        <summary>A4 여러 장으로 나뉠 때는 어떻게 이어 붙이나요?</summary>
+        <p>각 페이지 모서리의 십자 표시가 이어 붙이는 기준점이에요. 잘라낸 종이를 겹치지 않게 맞대고, 뒤에서 테이프를 붙이면 접는 선이 자연스럽게 이어집니다. 페이지 번호와 ‘행·열’ 표시를 보고 순서대로 놓으세요.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>모든 계산과 프리셋 저장은 이 브라우저 안에서만 이뤄져요. 인터넷 연결 없이도 사용할 수 있습니다.</p>
+  </footer>
+
+  <div id="print-root" class="print-root" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
