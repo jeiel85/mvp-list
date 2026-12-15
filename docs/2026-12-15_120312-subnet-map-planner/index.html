@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>서브넷 지도판 · 홈랩 IP 대역 계획</title>
+  <meta name="description" content="홈랩 IPv4 대역을 격자 지도에서 겹치지 않게 배치하고 주소 표로 내보내는 오프라인 도구입니다.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308101d'/%3E%3Cg fill='%235eead4'%3E%3Crect x='7' y='7' width='7' height='7' rx='1.5'/%3E%3Crect x='18' y='7' width='7' height='7' rx='1.5' opacity='.55'/%3E%3Crect x='7' y='18' width='7' height='7' rx='1.5' opacity='.55'/%3E%3Crect x='18' y='18' width='7' height='7' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"></rect>
+          <g fill="currentColor">
+            <rect x="9" y="9" width="8" height="8" rx="2"></rect>
+            <rect x="23" y="9" width="8" height="8" rx="2" opacity=".5"></rect>
+            <rect x="9" y="23" width="8" height="8" rx="2" opacity=".5"></rect>
+            <rect x="23" y="23" width="8" height="8" rx="2"></rect>
+          </g>
+        </svg>
+        <div>
+          <p class="eyebrow">IPv4 subnet planner</p>
+          <h1>서브넷 지도판</h1>
+        </div>
+      </div>
+      <p class="tagline">홈랩 대역을 격자 위에 배치하고, 겹침을 확인한 뒤 주소 표로 내보내세요. 설치도 로그인도 필요 없습니다.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap layout">
+    <section class="panel settings" aria-labelledby="settingsTitle">
+      <div class="panel-head">
+        <h2 id="settingsTitle">계획 설정</h2>
+        <span class="save-state" id="saveState" aria-live="polite">변경하면 자동 저장됩니다</span>
+      </div>
+      <div class="settings-grid">
+        <div class="field">
+          <label for="planTitle">계획 이름</label>
+          <input id="planTitle" type="text" maxlength="40" autocomplete="off" placeholder="예: 홈랩 기본 계획">
+        </div>
+        <form id="parentForm" class="field" novalidate>
+          <label for="parentInput">상위 대역 (CIDR)</label>
+          <div class="inline">
+            <input id="parentInput" type="text" inputmode="text" spellcheck="false" autocomplete="off"
+                   placeholder="192.168.0.0/16" aria-describedby="parentHint parentError">
+            <button type="submit" class="btn btn-ghost">대역 적용</button>
+          </div>
+          <p class="hint" id="parentHint">이 대역 안에서 서브넷을 배치합니다. 호스트 비트는 자동으로 정리됩니다.</p>
+          <p class="field-error" id="parentError" role="alert" hidden></p>
+        </form>
+      </div>
+      <div class="settings-actions">
+        <div class="actions">
+          <button type="button" class="btn" id="saveBtn">브라우저에 저장</button>
+          <button type="button" class="btn" id="exportJsonBtn">JSON 내보내기</button>
+          <button type="button" class="btn" id="exportTextBtn">주소 표 내보내기</button>
+          <button type="button" class="btn btn-danger-ghost" id="resetBtn">계획 초기화</button>
+        </div>
+        <p class="hint">JSON은 백업용, 주소 표는 문서용입니다. 마지막 저장: <span id="savedAt">아직 저장되지 않음</span></p>
+      </div>
+    </section>
+
+    <section class="panel map-panel" aria-labelledby="mapTitle">
+      <div class="panel-head map-head">
+        <div>
+          <h2 id="mapTitle">주소 지도</h2>
+          <p class="sub" id="mapMeta"></p>
+        </div>
+        <div class="zoom" role="group" aria-label="지도 확대와 축소">
+          <button type="button" class="icon-btn" id="zoomOut" aria-label="지도 축소">−</button>
+          <span class="zoom-label" id="zoomLabel" aria-live="polite"></span>
+          <button type="button" class="icon-btn" id="zoomIn" aria-label="지도 확대">+</button>
+        </div>
+      </div>
+
+      <div class="grid-scroll">
+        <div id="grid" class="grid" role="group" aria-label="상위 대역의 서브넷 격자"></div>
+      </div>
+      <p class="grid-caption" id="gridCaption">지도 칸을 누르면 주소를 확인할 수 있습니다.</p>
+
+      <div class="selected" id="selectedInfo" hidden>
+        <div>
+          <p class="selected-kicker">선택한 칸</p>
+          <p class="selected-cidr" id="selectedCidr"></p>
+          <p class="selected-meta" id="selectedMeta"></p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="fillFromCell">이 칸으로 시작 주소 채우기</button>
+      </div>
+
+      <div class="empty" id="mapEmpty" hidden>
+        <p class="empty-title">아직 서브넷이 없습니다</p>
+        <p class="empty-body">아래에서 첫 서브넷을 추가하거나, 홈랩 예시로 감을 잡아 보세요.</p>
+        <button type="button" class="btn btn-ghost" id="exampleBtn">예시 계획 불러오기</button>
+      </div>
+      <div id="legend" class="legend" hidden aria-label="서브넷 색상 범례"></div>
+    </section>
+
+    <div class="side">
+      <form id="allocationForm" class="panel" novalidate aria-labelledby="allocTitle">
+        <h2 id="allocTitle">서브넷 추가</h2>
+        <p class="sub">이름과 시작 주소, 프리픽스를 정하면 지도에 바로 칠해집니다.</p>
+
+        <div class="field">
+          <label for="allocName">이름</label>
+          <input id="allocName" type="text" maxlength="40" autocomplete="off" placeholder="예: 관리망"
+                 aria-describedby="allocNameError">
+          <p class="field-error" id="allocNameError" role="alert" hidden></p>
+        </div>
+
+        <div class="allocation-row">
+          <div class="field grow">
+            <label for="allocIp">시작 주소</label>
+            <input id="allocIp" type="text" inputmode="decimal" spellcheck="false" autocomplete="off"
+                   placeholder="192.168.10.0" aria-describedby="allocIpError">
+            <p class="field-error" id="allocIpError" role="alert" hidden></p>
+          </div>
+          <div class="field prefix-field">
+            <label for="allocPrefix">프리픽스</label>
+            <select id="allocPrefix" aria-describedby="allocCapacity allocPrefixError"></select>
+            <p class="field-error" id="allocPrefixError" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <p class="hint" id="allocCapacity"></p>
+        <p class="field-error" id="allocGeneral" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary">서브넷 추가</button>
+        <p class="sr-only" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <section class="panel warnings" id="warningPanel" aria-labelledby="warnTitle" hidden>
+        <h2 id="warnTitle">충돌 점검</h2>
+        <p class="sub">겹치거나 상위 대역을 벗어난 서브넷은 지도와 목록에 빨간 표시가 됩니다.</p>
+        <ul id="warningList" class="warning-list"></ul>
+      </section>
+    </div>
+
+    <section class="panel list-panel" aria-labelledby="listTitle">
+      <div class="panel-head">
+        <h2 id="listTitle">배치한 서브넷</h2>
+        <span class="counter" id="allocCount">0개</span>
+      </div>
+      <div id="allocationList" class="allocation-list"></div>
+      <p class="empty-inline" id="listEmpty">아직 추가한 서브넷이 없습니다. 지도 위에 첫 대역을 그려 보세요.</p>
+    </section>
+
+  </main>
+
+  <footer class="wrap page-footer">
+    <p>서브넷 지도판 · 모든 계산과 저장은 이 브라우저 안에서만 이루어집니다.</p>
+    <p>학습·홈랩 계획용 도구입니다. 실제 장비에 적용하기 전에 한 번 더 확인하세요.</p>
+  </footer>
+
+  <dialog id="exportDialog" aria-labelledby="exportDialogTitle">
+    <div class="dialog-head">
+      <h2 id="exportDialogTitle">내보내기</h2>
+      <button type="button" class="icon-btn" id="dialogClose" aria-label="내보내기 창 닫기">×</button>
+    </div>
+    <p class="sub" id="exportDialogHint"></p>
+    <textarea id="exportOutput" rows="14" readonly spellcheck="false" aria-label="내보낼 내용"></textarea>
+    <div class="actions">
+      <button type="button" class="btn" id="copyBtn">복사</button>
+      <button type="button" class="btn btn-primary" id="downloadBtn">파일로 저장</button>
+    </div>
+    <p class="hint" id="copyState" role="status" aria-live="polite"></p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
