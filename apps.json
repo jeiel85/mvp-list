@@ -1895,5 +1895,62 @@
   "repo": null,
   "prune_after": "2027-01-31",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-16-box-net-forge/"
+ },
+ {
+  "date": "2026-12-16",
+  "dir": "2026-12-16_120224-stroke-reveal-studio",
+  "slug": "stroke-reveal-studio",
+  "title": "로고 선화 스튜디오",
+  "one_liner": "SVG 로고를 올리면 획이 스스로 그려지는 애니메이션을 미리 보고, 라이브러리 없는 단일 SVG 파일로 내려받는다.",
+  "target_user": "로고·브랜드 모션을 직접 만드는 프리랜서 디자이너와 인디 창업자",
+  "monetization": "획 스타일·이징 프리셋 팩과 워터마크 없는 일괄 SVG 내보내기를 1회 구매로 해금한다. 로고 리빌 애니메이션은 외주·템플릿 시장이 형성되어 있어, 결과물을 바로 납품해야 하는 디자이너가 소액 결제할 근거가 분명하다.",
+  "source": "https://svglinux.pages.dev",
+  "inspired_by": "Show HN: SVG that boots Linux",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-16_120224",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-16 12:17 MVP 2026-12-16_120224 (trend): stroke-reveal-studio"
+  ],
+  "files": 12,
+  "code_lines": 1567,
+  "tests": "25",
+  "test_summary": "25 tests passed (node --test app/), browser smoke with 5/5 buttons clicked and no load/click errors",
+  "done": [
+   "SVG 파일 업로드 및 코드 붙여넣기로 로고 불러오기",
+   "stroke가 있는 path·circle·rect·line·polyline·polygon·ellipse 자동 감지와 그룹 상속 처리",
+   "획 길이 추정치와 선/채움 개수 표시",
+   "획 그리기 애니메이션 실시간 미리보기(시간·간격·이징·반복 조절)",
+   "채움색 페이드인 선택 기능",
+   "localStorage 프리셋 저장·적용·삭제 및 마지막 설정 복원",
+   "라이브러리 없는 단일 SVG 파일 내보내기(pathLength 정규화 + 내장 CSS 키프레임)",
+   "업로드 SVG의 script·이벤트 핸들러·외부 참조 제거",
+   "모바일 우선 반응형 레이아웃, 키보드 포커스, 한국어 오류 메시지와 빈 상태"
+  ],
+  "not_done": [
+   "defs/symbol/use로 재사용한 도형은 일부만 지원하고 화면에 직접 그려진 도형 기준으로 애니메이션함",
+   "CSS 클래스 선택자로 색을 지정한 복잡한 SVG는 원본 스타일이 일부 달라질 수 있음",
+   "획 순서 수동 변경, 레이어별 그룹 지정, 로고 여백 자동 자르기는 없음",
+   "길이 표시는 곡선·호 샘플링 기반 추정치이며 정확한 getTotalLength 값은 아님",
+   "다중 로고 관리, 실행 취소, 클라우드 동기화, 일괄 내보내기, 유료 프리셋 팩은 없음",
+   "내보내기 배경색·크기 선택 옵션은 없음"
+  ],
+  "next": [
+   "획 스타일·이징 프리셋 팩과 워터마크 없는 일괄 SVG 내보내기를 소액 1회 구매로 해금하기",
+   "defs/symbol/use와 CSS 클래스 기반 로고까지 지원해 실제 디자이너의 SVG 파일 호환성을 높이기",
+   "브랜드별 색상·속도·여백을 저장하는 브랜드 키트와 내보내기 전 배경/크기 미리보기 추가하기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-31",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-16_120224-stroke-reveal-studio/"
  }
 ]

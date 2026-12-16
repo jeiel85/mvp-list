@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>로고 선화 스튜디오 | SVG 스트로크 애니메이션</title>
+  <meta name="description" content="SVG 로고를 불러와 획이 스스로 그려지는 애니메이션을 미리 보고, 라이브러리 없는 단일 SVG 파일로 내려받는 도구입니다.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">SVG 선화 애니메이션</p>
+      <h1>로고 선화 스튜디오</h1>
+      <p class="lede">로고의 획이 스스로 그려지는 모습을 미리 보고, 라이브러리 없이 움직이는 단일 SVG 파일로 내려받으세요. 파일은 이 브라우저 안에서만 처리됩니다.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap layout">
+    <section class="panel preview-panel" aria-labelledby="previewTitle">
+      <div class="panel-head">
+        <h2 id="previewTitle">미리보기</h2>
+        <span id="status" class="status" role="status" aria-live="polite">로고 없음</span>
+      </div>
+      <div class="stage">
+        <div id="preview" class="preview"></div>
+        <div id="empty" class="empty">
+          <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+            <rect x="8" y="8" width="48" height="48" rx="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 6"/>
+            <path d="M20 38c5-14 19-14 24 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <p><strong>아직 로고가 없습니다.</strong></p>
+          <p>아래에서 SVG 파일을 올리거나 예시 로고를 불러와 보세요.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="replay" type="button" class="btn btn-primary">다시 재생</button>
+        <button id="export" type="button" class="btn">SVG 내려받기</button>
+      </div>
+      <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="sourceTitle">
+      <div class="panel-head">
+        <h2 id="sourceTitle">1. 로고 가져오기</h2>
+      </div>
+      <div class="field">
+        <label for="file">SVG 파일</label>
+        <input id="file" type="file" accept=".svg,image/svg+xml">
+        <p class="hint">2MB 이하의 SVG 파일을 고르세요. 파일은 밖으로 전송되지 않습니다.</p>
+      </div>
+      <div class="field">
+        <label for="paste">또는 SVG 코드 붙여넣기</label>
+        <textarea id="paste" rows="5" spellcheck="false" placeholder="&lt;svg ...&gt; ... &lt;/svg&gt;"></textarea>
+        <button id="loadPaste" type="button" class="btn">붙여넣은 코드 불러오기</button>
+      </div>
+      <button id="sample" type="button" class="btn btn-ghost">예시 로고 불러오기</button>
+      <p id="sourceError" class="error" role="alert" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="settingsTitle">
+      <div class="panel-head">
+        <h2 id="settingsTitle">2. 움직임 조절</h2>
+      </div>
+      <div class="field">
+        <div class="label-row">
+          <label for="duration">한 획 그리는 시간</label>
+          <output id="durationOut" for="duration">1.2초</output>
+        </div>
+        <input id="duration" type="range" min="200" max="6000" step="100" value="1200">
+      </div>
+      <div class="field">
+        <div class="label-row">
+          <label for="stagger">획 사이 간격</label>
+          <output id="staggerOut" for="stagger">180ms</output>
+        </div>
+        <input id="stagger" type="range" min="0" max="1500" step="20" value="180">
+      </div>
+      <div class="field">
+        <label for="easing">이징</label>
+        <select id="easing">
+          <option value="linear">일정하게</option>
+          <option value="easeOut" selected>부드럽게 끝</option>
+          <option value="easeInOut">천천히 시작·끝</option>
+          <option value="snappy">빠르게 튀며</option>
+        </select>
+      </div>
+      <div class="check-row">
+        <input id="loop" type="checkbox">
+        <label for="loop">계속 반복</label>
+      </div>
+      <div class="check-row">
+        <input id="fillFade" type="checkbox" checked>
+        <label for="fillFade">채움색도 서서히 나타나기</label>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="presetsTitle">
+      <div class="panel-head">
+        <h2 id="presetsTitle">3. 프리셋</h2>
+      </div>
+      <p class="hint">지금 설정을 이름 붙여 저장하면 다음에 한 번에 불러올 수 있습니다.</p>
+      <div class="field">
+        <label for="presetName">프리셋 이름</label>
+        <div class="inline">
+          <input id="presetName" type="text" maxlength="40" placeholder="예: 빠른 브랜드 리빌">
+          <button id="savePreset" type="button" class="btn btn-primary">저장</button>
+        </div>
+        <p id="presetError" class="error" role="alert" hidden></p>
+      </div>
+      <ul id="presetList" class="preset-list" aria-label="저장된 프리셋"></ul>
+      <p id="presetEmpty" class="empty-inline">저장된 프리셋이 없습니다. 마음에 드는 설정을 이름 붙여 저장해 보세요.</p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>모든 데이터는 이 브라우저의 저장 공간에만 남습니다. 로그인·추적·외부 요청 없이 동작합니다.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
