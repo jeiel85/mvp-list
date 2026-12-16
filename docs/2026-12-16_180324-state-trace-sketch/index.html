@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="상태 전이를 한 줄씩 적으면 다이어그램이 되고, 이벤트를 눌러 흐름을 실행하고 검증하는 오프라인 도구입니다.">
+  <title>상태 흐름 스케치 | 상태기계 스케치와 시뮬레이션</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#source">편집기로 건너뛰기</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="#eef2ff" stroke="#4338ca" stroke-width="2"></rect>
+        <circle cx="13" cy="14" r="4" fill="#fff" stroke="#4338ca" stroke-width="2"></circle>
+        <circle cx="28" cy="27" r="4" fill="#4338ca"></circle>
+        <path d="M16 16.5 Q22 18 25.5 24" fill="none" stroke="#4338ca" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+      <div>
+        <p class="eyebrow">상태기계 스케치북</p>
+        <h1>상태 흐름 스케치</h1>
+      </div>
+    </div>
+    <p class="lede">전이를 한 줄씩 적으면 다이어그램이 됩니다. 이벤트를 눌러 흐름을 실행하고, 막다른 길을 미리 찾아보세요. 설치도 로그인도 필요 없습니다.</p>
+  </header>
+
+  <main class="workspace">
+    <section class="panel editor-panel" aria-labelledby="editor-title">
+      <div class="panel-head">
+        <h2 id="editor-title">상태 정의</h2>
+        <span id="save-status" class="save-status" role="status">자동 저장</span>
+      </div>
+
+      <div class="preset-row">
+        <label for="preset">예제 선택</label>
+        <select id="preset">
+          <option value="">직접 작성</option>
+        </select>
+      </div>
+
+      <details class="syntax-help">
+        <summary>문법 보기</summary>
+        <pre><code>state 대기
+start 대기
+대기 -> 실행 : 시작
+실행 -> 대기 : 취소</code></pre>
+        <p>한 줄에 하나씩 적습니다. <code>#</code> 뒤는 주석입니다.</p>
+      </details>
+
+      <div class="editor-wrap">
+        <div class="gutter" id="gutter" aria-hidden="true"></div>
+        <textarea
+          id="source"
+          aria-describedby="editor-hint"
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"
+          wrap="off"
+          placeholder="state 대기&#10;start 대기&#10;대기 -> 실행 : 시작"></textarea>
+      </div>
+      <p id="editor-hint" class="hint">상태 이름과 이벤트는 한글, 영문, 숫자, 밑줄을 쓸 수 있습니다.</p>
+
+      <div class="result-block">
+        <h3>문법 검사</h3>
+        <div id="errors" class="message-list" role="alert" aria-live="polite"></div>
+      </div>
+
+      <div class="result-block">
+        <h3>정적 분석</h3>
+        <ul id="warnings" class="warning-list"></ul>
+        <p id="warnings-empty" class="ok-text">발견된 문제가 없습니다.</p>
+      </div>
+    </section>
+
+    <section class="panel diagram-panel" aria-labelledby="diagram-title">
+      <div class="panel-head">
+        <h2 id="diagram-title">다이어그램</h2>
+        <button id="export" type="button" class="button ghost">SVG 내보내기</button>
+      </div>
+      <p class="hint diagram-hint">굵은 보라색 화살표가 지금 실행할 수 있는 전이입니다. 넓은 그림은 옆으로 밀어 보세요.</p>
+      <div id="diagram" class="diagram" aria-live="polite"></div>
+      <div id="diagram-empty" class="empty-state" hidden>
+        <p>아직 그릴 상태가 없습니다.</p>
+        <p class="hint">왼쪽 편집기에 <code>state 대기</code>처럼 상태를 추가해 보세요.</p>
+      </div>
+    </section>
+
+    <section class="panel sim-panel" aria-labelledby="sim-title">
+      <div class="panel-head">
+        <h2 id="sim-title">시뮬레이션</h2>
+        <p class="current-badge">현재 상태 <strong id="current-state">—</strong></p>
+      </div>
+
+      <div class="sim-body">
+        <div>
+          <h3 class="subhead">지금 가능한 이벤트</h3>
+          <div id="enabled-events" class="event-list" role="group" aria-label="실행 가능한 이벤트"></div>
+        </div>
+
+        <div class="sim-controls">
+          <div class="seed-row">
+            <label for="seed">무작위 시드</label>
+            <input id="seed" type="number" inputmode="numeric" min="1" max="999999" step="1" value="42">
+          </div>
+          <div class="button-row">
+            <button id="walk" type="button" class="button">무작위 걷기 12걸음</button>
+            <button id="undo" type="button" class="button ghost" disabled>되돌리기</button>
+            <button id="reset" type="button" class="button ghost">초기화</button>
+          </div>
+        </div>
+
+        <p id="sim-message" class="sim-message" role="status" aria-live="polite">시작 상태에서 이벤트를 골라 보세요.</p>
+
+        <div class="log-block">
+          <h3 class="subhead">전이 기록 <span id="log-count" class="count">0</span></h3>
+          <ol id="log" class="log"></ol>
+          <p id="log-empty" class="hint">아직 실행한 전이가 없습니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>모든 내용은 이 브라우저에만 저장됩니다. 서버 전송, 로그인, 추적 없음.</p>
+  </footer>
+
+  <noscript>
+    <p class="noscript">이 도구를 쓰려면 자바스크립트를 켜 주세요.</p>
+  </noscript>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
