@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>코드 릴 공방 — 코드 타이핑 영상 만들기</title>
+  <meta name="description" content="코드를 붙여넣어 타이핑 애니메이션 미리보기를 만들고 WebM 영상으로 내려받는 오프라인 도구입니다.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <rect x="2" y="6" width="36" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"></rect>
+        <path d="M9 14l5 6-5 6M17 26h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="32" cy="12" r="2.2" fill="currentColor"></circle>
+      </svg>
+      <div>
+        <h1>코드 릴 공방</h1>
+        <p>코드를 붙여넣고 타이핑 장면을 영상으로 뽑아 보세요.</p>
+      </div>
+    </div>
+    <p class="local-note">모든 작업은 이 브라우저 안에서만 처리됩니다.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel editor" aria-labelledby="editor-title">
+      <div class="panel-head">
+        <h2 id="editor-title">코드와 설정</h2>
+        <span id="char-count" class="badge">0자</span>
+      </div>
+
+      <div class="field">
+        <label for="code-input">코드</label>
+        <textarea id="code-input" rows="10" spellcheck="false" autocapitalize="off"
+          autocomplete="off" placeholder="여기에 코드를 붙여넣으세요. 예: function hello() { ... }"></textarea>
+        <p id="code-error" class="field-error" role="alert" hidden></p>
+      </div>
+
+      <div class="row two">
+        <div class="field">
+          <label for="language-select">언어</label>
+          <select id="language-select">
+            <option value="javascript">JavaScript</option>
+            <option value="python">Python</option>
+            <option value="plain">일반 텍스트</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="theme-select">테마</label>
+          <select id="theme-select">
+            <option value="midnight">한밤</option>
+            <option value="studio">스튜디오</option>
+            <option value="paper">종이</option>
+            <option value="dusk">노을</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset class="field aspect-field">
+        <legend>화면 비율</legend>
+        <div class="segmented" id="aspect-group">
+          <button type="button" data-aspect="wide" aria-pressed="true">가로 16:9</button>
+          <button type="button" data-aspect="square" aria-pressed="false">정사각 1:1</button>
+          <button type="button" data-aspect="vertical" aria-pressed="false">세로 9:16</button>
+        </div>
+      </fieldset>
+
+      <div class="row two">
+        <div class="field range-field">
+          <label for="font-size">글자 크기 <output id="font-size-value" for="font-size">18</output></label>
+          <input type="range" id="font-size" min="12" max="32" step="1" value="18">
+        </div>
+        <div class="field range-field">
+          <label for="speed">타이핑 속도 <output id="speed-value" for="speed">20</output>자/초</label>
+          <input type="range" id="speed" min="4" max="60" step="1" value="20">
+        </div>
+      </div>
+
+      <label class="check-field" for="line-numbers">
+        <input type="checkbox" id="line-numbers" checked>
+        <span>줄 번호 표시</span>
+      </label>
+
+      <p class="estimate">예상 재생 시간 <strong id="duration-estimate">0초</strong></p>
+
+      <div class="button-row">
+        <button type="button" id="sample-btn" class="ghost">예제 넣기</button>
+        <button type="button" id="play-btn" class="primary">재생</button>
+        <button type="button" id="pause-btn">일시정지</button>
+        <button type="button" id="reset-btn">처음으로</button>
+        <button type="button" id="export-btn" class="accent">WebM 저장</button>
+      </div>
+      <p class="hint">WebM 저장을 누르면 처음부터 다시 타이핑하며 녹화하고, 끝나면 파일이 내려받아집니다.</p>
+    </section>
+
+    <section class="panel preview" aria-labelledby="preview-title">
+      <div class="panel-head">
+        <h2 id="preview-title">미리보기</h2>
+        <span id="aspect-badge" class="badge">16:9</span>
+      </div>
+      <div class="canvas-shell">
+        <canvas id="preview-canvas" width="1280" height="720" role="img"
+          aria-label="코드 타이핑 미리보기 캔버스"></canvas>
+        <div id="empty-state" class="empty-state">
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <rect x="5" y="9" width="38" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="2"></rect>
+            <path d="M13 18l6 7-6 7M23 32h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <p><strong>아직 코드가 없습니다.</strong><br>코드를 붙여넣거나 예제를 넣어 보세요.</p>
+        </div>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">준비되었습니다.</p>
+      <div class="preview-meta">
+        <span id="meta-lines">0줄</span>
+        <span id="meta-duration">0초</span>
+        <span id="recording-note" class="recording" hidden>● 녹화 중</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>오프라인 · 설치 없음 · 코드는 저장소에만 남습니다. <span id="storage-note">자동 저장 켜짐</span></p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
