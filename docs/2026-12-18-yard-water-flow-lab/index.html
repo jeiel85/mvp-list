@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="마당 높낮이를 그리고 비를 뿌려 물이 고이는 곳과 빠지는 길을 확인하는 오프라인 배수 실험 도구">
+  <title>마당 물길 실험실</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" rx="13" fill="#1f5f60"/>
+          <path d="M8 31c6-5 10-1 15-6s10-2 17-7" fill="none" stroke="#b9e0d4" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M8 38c6-5 10-1 15-6s10-2 17-7" fill="none" stroke="#7fc0b6" stroke-width="2.4" stroke-linecap="round" opacity=".65"/>
+          <path d="M25 9c4.4 5.4 7 9.2 7 12.4a7 7 0 0 1-14 0C18 18.2 20.6 14.4 25 9Z" fill="#d7f0ff"/>
+          <path d="M22 22.5a3.4 3.4 0 0 0 2.8 3.6" fill="none" stroke="#2d7fb5" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <p class="eyebrow">마당 배수 실험 도구</p>
+          <h1>마당 물길 실험실</h1>
+        </div>
+      </div>
+      <p class="tagline">마당의 높낮이를 그리고 비를 뿌려, 물이 고이는 곳과 빠지는 길을 눈으로 확인하세요.</p>
+    </div>
+  </header>
+
+  <main id="main" class="layout">
+    <section class="card stage-card" aria-labelledby="stageTitle">
+      <div class="card-head">
+        <div>
+          <h2 id="stageTitle">마당 지도</h2>
+          <p class="hint" id="stageHint">한 칸은 0.5m × 0.5m, 마당 전체는 12m × 8m입니다. 지도를 문질러 칠하거나 구조물을 놓아보세요.</p>
+        </div>
+        <span class="view-badge" id="viewBadge">현재 계획</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="yardCanvas" tabindex="0" role="application" aria-describedby="stageHint" aria-label="마당 높낮이 격자. 포인터로 칠하거나, 화살표 키로 칸을 옮기고 Enter 또는 Space로 적용합니다."></canvas>
+      </div>
+      <div class="stage-footer">
+        <ul class="legend" aria-label="지도 범례">
+          <li><span class="swatch terrain" aria-hidden="true"></span>높낮이</li>
+          <li><span class="swatch water" aria-hidden="true"></span>고인 물</li>
+          <li><span class="swatch swale" aria-hidden="true"></span>고랑</li>
+          <li><span class="swatch berm" aria-hidden="true"></span>둔덕</li>
+          <li><span class="swatch rain-garden" aria-hidden="true"></span>빗물정원</li>
+          <li><span class="swatch hard" aria-hidden="true"></span>단단한 바닥</li>
+        </ul>
+        <p class="kbd-hint">키보드: 지도를 클릭한 뒤 화살표로 칸 이동 · Enter 또는 Space로 적용</p>
+      </div>
+      <p class="status" id="statusMessage" role="status" aria-live="polite">준비되었습니다. 도구를 골라 지도를 편집하거나 바로 비를 뿌려보세요.</p>
+    </section>
+
+    <section class="card tools-card" aria-labelledby="toolsTitle">
+      <div class="card-head">
+        <h2 id="toolsTitle">흙 손보기 · 구조물 놓기</h2>
+      </div>
+      <div class="tool-grid" role="group" aria-label="편집 도구">
+        <button type="button" class="tool-btn" data-tool="raise" aria-pressed="false">
+          <span class="tool-name">높이기</span><span class="tool-sub">흙을 쌓아 올림</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="lower" aria-pressed="false">
+          <span class="tool-name">낮추기</span><span class="tool-sub">파서 웅덩이 만들기</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="smooth" aria-pressed="false">
+          <span class="tool-name">고르기</span><span class="tool-sub">주변 높낮이에 맞춤</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="swale" aria-pressed="false">
+          <span class="tool-name">고랑</span><span class="tool-sub">물을 모아 스며들게</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="berm" aria-pressed="false">
+          <span class="tool-name">둔덕</span><span class="tool-sub">흐름을 막고 돌림</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="rainGarden" aria-pressed="false">
+          <span class="tool-name">빗물정원</span><span class="tool-sub">깊게 머금고 잘 스며듦</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="hard" aria-pressed="false">
+          <span class="tool-name">단단한 바닥</span><span class="tool-sub">포장면, 물이 안 스며듦</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="erase" aria-pressed="false">
+          <span class="tool-name">지우개</span><span class="tool-sub">놓은 구조물 지우기</span>
+        </button>
+      </div>
+      <div class="brush-row">
+        <span class="field-label" id="brushLabel">붓 크기</span>
+        <div class="segmented" role="group" aria-labelledby="brushLabel">
+          <button type="button" class="size-btn" data-size="small" aria-pressed="false">작게</button>
+          <button type="button" class="size-btn" data-size="medium" aria-pressed="true">보통</button>
+          <button type="button" class="size-btn" data-size="large" aria-pressed="false">넓게</button>
+        </div>
+      </div>
+      <p class="hint">도구를 고르고 지도를 문질러 칠하세요. 지형이나 구조물을 바꾸면 물 시뮬레이션은 처음부터 다시 시작합니다.</p>
+      <div class="inline-actions">
+        <button type="button" class="btn ghost small" id="undoBtn">되돌리기</button>
+        <button type="button" class="btn ghost small" id="resetTerrainBtn">기본 지형으로</button>
+      </div>
+    </section>
+
+    <section class="card rain-card" aria-labelledby="rainTitle">
+      <div class="card-head">
+        <h2 id="rainTitle">비 뿌리기</h2>
+        <span class="badge" id="rainReadout">보통 비 25mm</span>
+      </div>
+      <div class="segmented rain-presets" role="group" aria-label="강우 프리셋">
+        <button type="button" class="preset-btn" data-preset="light" aria-pressed="false">이슬비<span>8mm</span></button>
+        <button type="button" class="preset-btn" data-preset="medium" aria-pressed="true">보통 비<span>25mm</span></button>
+        <button type="button" class="preset-btn" data-preset="storm" aria-pressed="false">집중호우<span>60mm</span></button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track" id="rainProgress" role="progressbar" aria-label="비 시뮬레이션 진행" aria-valuemin="0" aria-valuemax="48" aria-valuenow="0">
+          <div class="progress-fill" id="rainProgressFill"></div>
+        </div>
+        <p class="progress-label" id="rainProgressLabel">아직 비를 뿌리지 않았습니다.</p>
+      </div>
+      <div class="rain-actions">
+        <button type="button" class="btn primary" id="playBtn">비 뿌리기</button>
+        <button type="button" class="btn" id="stepBtn">한 단계</button>
+        <button type="button" class="btn ghost" id="resetWaterBtn">물 지우기</button>
+      </div>
+      <p class="hint">비는 48단계 동안 진행됩니다. 앞 30단계에서 비가 내리고, 나머지 18단계 동안 물이 빠지거나 고입니다.</p>
+    </section>
+
+    <section class="card summary-card" aria-labelledby="summaryTitle">
+      <div class="card-head">
+        <h2 id="summaryTitle">물수지 요약</h2>
+        <span class="badge" id="summaryBadge">아직 비 안 뿌림</span>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <span class="metric-label">총 강우량</span>
+          <strong id="metricRain">0 L</strong>
+          <span class="metric-sub" id="metricRainSub">보통 비 25mm</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">마당에 머문 물</span>
+          <strong id="metricRetained">0 L</strong>
+          <span class="metric-sub" id="metricRetainedSub">보유율 0%</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">흙으로 스며든 물</span>
+          <strong id="metricInfil">0 L</strong>
+          <span class="metric-sub" id="metricSurfaceSub">지표에 고인 물 0 L</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">마당 밖 유출수</span>
+          <strong id="metricRunoff">0 L</strong>
+          <span class="metric-sub" id="metricRunoffSub">유출률 0%</span>
+        </div>
+      </div>
+      <div class="balance">
+        <div class="balance-bar" aria-hidden="true">
+          <div class="balance-retained" id="balanceRetained"></div>
+          <div class="balance-runoff" id="balanceRunoff"></div>
+        </div>
+        <div class="balance-labels">
+          <span>머문 물 <b id="balanceRetainedLabel">0%</b></span>
+          <span>유출 <b id="balanceRunoffLabel">0%</b></span>
+        </div>
+      </div>
+      <p class="hint" id="summaryHint">비를 뿌리면 스며든 양, 고인 양, 유출된 양을 계산합니다. 물이 3mm 이상 고인 칸은 '고임'으로 셉니다.</p>
+    </section>
+
+    <section class="card compare-card" aria-labelledby="compareTitle">
+      <div class="card-head">
+        <h2 id="compareTitle">개입 전 · 후 비교</h2>
+        <span class="badge" id="compareBadge">기준 없음</span>
+      </div>
+      <p class="hint">고랑·둔덕·빗물정원을 놓기 전 상태를 기준으로 저장한 뒤, 같은 비를 뿌린 결과와 비교합니다.</p>
+      <div class="inline-actions">
+        <button type="button" class="btn" id="saveBaselineBtn">현재를 개입 전 기준으로 저장</button>
+        <button type="button" class="btn ghost" id="toggleCompareBtn" aria-pressed="false">개입 전 보기</button>
+      </div>
+      <div class="compare-table" id="compareTable" hidden>
+        <div class="compare-row compare-head"><span>구분</span><span>개입 전</span><span>현재</span><span>차이</span></div>
+        <div class="compare-row"><span>유출수</span><span id="cmpBeforeRunoff">-</span><span id="cmpCurrentRunoff">-</span><span id="cmpDeltaRunoff">-</span></div>
+        <div class="compare-row"><span>머문 물</span><span id="cmpBeforeRetained">-</span><span id="cmpCurrentRetained">-</span><span id="cmpDeltaRetained">-</span></div>
+        <div class="compare-row"><span>보유율</span><span id="cmpBeforePct">-</span><span id="cmpCurrentPct">-</span><span id="cmpDeltaPct">-</span></div>
+      </div>
+      <p class="compare-note" id="compareNote">기준을 저장하면 같은 강우 프리셋으로 개입 전 결과를 계산해 보여 줍니다.</p>
+    </section>
+
+    <section class="card saved-card" aria-labelledby="savedTitle">
+      <div class="card-head">
+        <h2 id="savedTitle">마당 저장함</h2>
+        <span class="badge" id="savedCount">0개</span>
+      </div>
+      <div class="save-form">
+        <label class="field-label" for="layoutName">마당 이름</label>
+        <div class="save-row">
+          <input id="layoutName" type="text" maxlength="24" value="우리 집 마당" autocomplete="off" placeholder="예: 뒷마당 텃밭" aria-describedby="saveMessage">
+          <button type="button" class="btn primary" id="saveLayoutBtn">저장</button>
+        </div>
+        <p class="field-message" id="saveMessage" role="status" aria-live="polite"></p>
+      </div>
+      <ul class="saved-list" id="savedList" aria-label="저장된 마당 목록"></ul>
+      <p class="hint">저장한 마당은 이 브라우저에만 최대 10개까지 보관됩니다. 서버로 전송되지 않습니다.</p>
+    </section>
+
+    <section class="card export-card" aria-labelledby="exportTitle">
+      <div class="card-head">
+        <h2 id="exportTitle">계획서 PNG 내보내기</h2>
+      </div>
+      <p class="hint">지형·물길·물수지 요약을 한 장의 이미지로 저장합니다. 비교 화면을 보고 있어도 <b>현재 계획</b>을 내보냅니다.</p>
+      <button type="button" class="btn primary wide" id="exportBtn">PNG로 내보내기</button>
+      <p class="field-message" id="exportMessage" role="status" aria-live="polite"></p>
+      <details class="tips">
+        <summary>잘 쓰는 순서</summary>
+        <ol>
+          <li>높이기·낮추기로 마당의 경사를 대략 그립니다.</li>
+          <li>“현재를 개입 전 기준으로 저장”을 누릅니다.</li>
+          <li>고랑·둔덕·빗물정원을 놓고 비를 뿌립니다.</li>
+          <li>유출수와 보유율이 어떻게 달라졌는지 비교하고 PNG로 저장합니다.</li>
+        </ol>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">마당 물길 실험실 · 모든 계산과 저장은 이 브라우저 안에서만 이루어집니다.</footer>
+  <script src="logic.js"></script>
+  <script src="render.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
