@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="네트워크 없이 스피커와 마이크로 짧은 글, URL, 와이파이 비밀번호를 소리로 주고받는 오프라인 도구"
+    />
+    <title>소리 쪽지 — 소리로 보내는 오프라인 쪽지</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <header class="hero">
+      <p class="eyebrow">네트워크 없이 · 브라우저 안에서만</p>
+      <h1>소리 쪽지</h1>
+      <p class="lede">
+        이 기기의 스피커에서 저 기기의 마이크로<br class="wide" />
+        짧은 글·URL·와이파이 비밀번호를 소리로 보내요.
+      </p>
+    </header>
+
+    <main id="main" class="layout">
+      <section class="card" id="send-card" aria-labelledby="send-title">
+        <div class="card-head">
+          <h2 id="send-title"><span class="step">1</span> 보내기</h2>
+          <span class="pill" id="capacity-badge">0 / 200바이트</span>
+        </div>
+
+        <label class="field-label" for="message">보낼 내용</label>
+        <textarea
+          id="message"
+          rows="3"
+          placeholder="예: https://example.com/notes 또는 와이파이 비밀번호"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-describedby="capacity-text validation-msg"
+        ></textarea>
+
+        <div class="meter cap-meter" aria-hidden="true">
+          <div class="meter-fill" id="capacity-fill"></div>
+        </div>
+        <div class="row between small muted">
+          <span id="capacity-text">0바이트 · 약 0.7초</span>
+          <span>최대 200바이트 (한글 약 60자)</span>
+        </div>
+        <p class="msg error" id="validation-msg" role="alert" hidden></p>
+
+        <div class="chips" role="group" aria-label="예시 문장 채우기">
+          <button type="button" class="chip" data-example="https://example.com/notes">URL 예시</button>
+          <button type="button" class="chip" data-example="와이파이: 우리집_5G / 비밀번호: 1234-abcd">와이파이 예시</button>
+          <button type="button" class="chip" data-example="내일 9시에 3층 회의실에서 봐요">메모 예시</button>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="send-btn">소리로 보내기</button>
+          <button type="button" class="btn" id="selftest-btn">루프백 자체 테스트</button>
+        </div>
+
+        <div class="status-box" id="send-status-box">
+          <canvas id="wave-canvas" class="wave" width="640" height="96" aria-hidden="true"></canvas>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="보내기 진행률" id="send-progress">
+            <div class="progress-fill" id="send-progress-fill"></div>
+          </div>
+          <p class="status" id="send-status" role="status" aria-live="polite">
+            내용을 입력하고 ‘소리로 보내기’를 누르면 스피커로 신호가 나가요. 스피커 볼륨을 키워 주세요.
+          </p>
+        </div>
+      </section>
+
+      <section class="card" id="receive-card" aria-labelledby="receive-title">
+        <div class="card-head">
+          <h2 id="receive-title"><span class="step">2</span> 받기</h2>
+          <span class="pill soft" id="listen-pill">대기 중</span>
+        </div>
+
+        <p class="card-desc">
+          보내는 기기 가까이(30cm 이내)에서 마이크를 켜고, 상대 화면의 ‘소리로 보내기’를 누르게 하세요.
+        </p>
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="listen-btn">마이크로 듣기</button>
+          <button type="button" class="btn" id="stop-listen-btn">듣기 중지</button>
+        </div>
+
+        <div class="level-row">
+          <span class="small muted">입력 레벨</span>
+          <div class="level" id="level-meter" role="meter" aria-label="마이크 입력 레벨" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="level-fill" id="level-fill"></div>
+          </div>
+        </div>
+
+        <div class="status-box" id="receive-status-box">
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="받기 진행률" id="receive-progress">
+            <div class="progress-fill" id="receive-progress-fill"></div>
+          </div>
+          <p class="status" id="receive-status" role="status" aria-live="polite">
+            아직 듣고 있지 않아요. ‘마이크로 듣기’를 누르면 시작 동기 신호를 찾기 시작해요.
+          </p>
+        </div>
+
+        <div class="result-card" id="result-card" hidden>
+          <p class="result-label">받은 내용</p>
+          <p class="result-text" id="result-text"></p>
+          <p class="small muted" id="result-meta"></p>
+          <div class="actions tight">
+            <button type="button" class="btn primary" id="copy-result-btn">복사하기</button>
+            <button type="button" class="btn" id="clear-result-btn">지우기</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="history-card" aria-labelledby="history-title">
+        <div class="card-head">
+          <h2 id="history-title">최근 기록</h2>
+          <span class="pill soft" id="history-count">0개</span>
+        </div>
+        <p class="card-desc">보내고 받은 쪽지는 이 브라우저에만 최근 20개까지 저장돼요. 서버로는 아무것도 나가지 않아요.</p>
+        <ul class="history-list" id="history-list" aria-label="최근 보내고 받은 쪽지"></ul>
+        <p class="empty" id="history-empty">아직 기록이 없어요. 첫 쪽지를 보내거나 받아 보세요.</p>
+        <div class="actions tight">
+          <button type="button" class="btn subtle" id="clear-history-btn">기록 모두 지우기</button>
+        </div>
+      </section>
+
+      <section class="card tips" aria-labelledby="tips-title">
+        <h2 id="tips-title">잘 들리게 하는 방법</h2>
+        <ul>
+          <li>두 기기를 30cm 안쪽으로 가까이 두고, 조용한 곳에서 시도하세요.</li>
+          <li>보내는 기기의 스피커 볼륨을 충분히 키우고, 받는 기기의 케이스는 벗겨 주세요.</li>
+          <li>소리가 나는 동안에는 통화·음악·알림을 끄고 화면을 켜 둬요.</li>
+          <li>소리는 약 50ms짜리 짧은 음 16가지로 4비트씩 실어 보내고, 끝에 체크섬으로 오류를 걸러요.</li>
+          <li>암호화는 하지 않아요. 주변에서 소리를 들을 수 있으니 공공장소에서는 민감한 정보를 보내지 마세요.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>모든 인코딩·디코딩·기록은 이 브라우저 안에서만 처리돼요. 로그인 없음 · 추적 없음 · 네트워크 요청 없음.</p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -2122,5 +2122,63 @@
   "repo": null,
   "prune_after": "2027-02-01",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-17_120212-family-story-vault/"
+ },
+ {
+  "date": "2026-12-17",
+  "dir": "2026-12-17_180124-sound-drop-beam",
+  "slug": "sound-drop-beam",
+  "title": "소리 쪽지",
+  "one_liner": "네트워크 없이 한 기기의 스피커에서 다른 기기의 마이크로 짧은 글·URL·비밀번호를 소리로 보내는 도구",
+  "target_user": "와이파이가 없거나 기기 간 네트워크를 신뢰할 수 없는 상황에서 노트북과 휴대폰 사이에 URL, 와이파이 비밀번호, 짧은 메모를 옮겨야 하는 개인 사용자와 현장 엔지니어, 에어갭 환경 작업자",
+  "monetization": "짧은 메모 전송은 무료로 열고, 더 긴 텍스트·파일 전송과 광고 없는 사용을 한 번만 결제하는 프로 언락으로 판매한다. 에어갭·현장 작업처럼 반복적으로 긴 데이터를 옮기는 사용자는 일회성 결제나 팁에 기꺼이 비용을 낼 이유가 분명하다.",
+  "source": "https://sparkyniner.github.io/undertone/",
+  "inspired_by": "Show HN: Undertone – Offline encrypted messaging using near-ultrasonic sound",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-17_180124",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-17 18:17 MVP 2026-12-17_180124 (trend): sound-drop-beam"
+  ],
+  "files": 9,
+  "code_lines": 2458,
+  "tests": "33",
+  "test_summary": "33 tests passed (node --test app/), headless Chromium smoke: loadErrors=[], clickErrors=[]",
+  "done": [
+   "16-FSK(50ms 심볼, 1400–4100Hz 데이터 16음 + 900Hz 동기음) 인코더와 Web Audio 재생, 실시간 파형·바이트 수·진행률·남은 시간 표시",
+   "getUserMedia 마이크 입력을 직접 구현한 DFT(Goertzel) 스트리밍 디코더로 실시간 분석, 입력 레벨 미터, 시작 동기 신호 감지, 진행률 표시",
+   "CRC-16/CCITT-FALSE 체크섬과 길이 필드로 잘림·잡음·변조를 거절하고 한국어 실패 메시지 표시",
+   "스피커·마이크 없이 인코딩 결과를 내부 디코더로 바로 넣는 루프백 자체 테스트(빈 입력이면 예시 문장 사용)",
+   "UTF-8 200바이트 용량 미터, 실시간 입력 검증(빈 값/초과), 예시 문장 채우기 버튼",
+   "localStorage에 보낸/받은 쪽지 최근 20개 기록, 항목별 복사·삭제, 전체 삭제, 빈 상태 표시",
+   "받은 내용 결과 카드와 원탭 복사(클립보드 API 실패 시 execCommand 대체 및 안내)",
+   "375px 우선 모바일 레이아웃과 데스크톱 2열 그리드, lang=ko, 한국어 UI, 키보드 포커스·aria-live·스킵 링크",
+   "외부 라이브러리·CDN·폰트·이미지·네트워크 요청 없는 순수 HTML/CSS/ES 모듈",
+   "node:test 단위 테스트 33개(logic.test.mjs 19개, dsp.test.mjs 14개)와 헤드리스 Chromium 스모크 통과"
+  ],
+  "not_done": [
+   "실제 스피커→공기→마이크 경로의 여러 기기 현장 검증은 못 했고, 루프백·합성 신호(잡음/에코/앞 침묵)로만 검증했음. 울림이 큰 방에서는 디코딩이 실패할 수 있음",
+   "암호화 없음(체크섬만 있어 주변에서 소리를 들으면 디코딩 가능). UI와 README에 명시함",
+   "오류 정정(ECC)이 없어 잡음이 심하면 재전송해야 함. 전송 속도는 약 10바이트/초로 느린 편",
+   "마이크 캡처에 deprecated 예정인 ScriptProcessorNode를 사용하며, iOS Safari 등 실제 모바일 브라우저에서 미검증",
+   "파일 전송, 긴 글, 초음파(비가청) 모드, 다중 프레임 큐잉은 미지원. 결과 수신 시 듣기를 자동 중지",
+   "기록 상대 시간은 목록이 다시 그려질 때만 갱신되고, 기록은 브라우저별로만 저장됨"
+  ],
+  "next": [
+   "실제 기기 쌍(안드로이드·iOS·노트북)에서 현장 테스트를 돌려 톤 주파수·심볼 길이를 튜닝하고, 오류 정정 코드(Reed–Solomon 등)와 재전송/repeat 모드를 추가하기",
+   "긴 텍스트·파일 청크 전송과 초음파/가청 모드 선택, 전송 속도(심볼당 비트 수) 선택 UI를 붙여 현장 엔지니어용 유료 프로 언락의 근거 만들기",
+   "전송 전용 오프라인 PWA(설치·홈화면·오프라인 캐시)와 사용 가이드/데모 영상, 에어갭 현장용 체크리스트를 제공하고 실제 사용 로그 대신 익명 만족도 피드백으로 결제 전환 검증하기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-02-01",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-17_180124-sound-drop-beam/"
  }
 ]
