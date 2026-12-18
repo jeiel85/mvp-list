@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CSV를 브라우저 안에서만 필터·그룹·합계로 정리하고 표와 차트로 확인하는 로컬 도구">
+  <title>표 질문 데스크 — CSV를 표와 차트로</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <rect x="3" y="5" width="26" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M9 12h14M9 17h9M9 22h5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="23" cy="21" r="2.4" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">표 질문 데스크</span>
+    </div>
+    <span class="local-badge">
+      <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 2l6 2.5v5c0 4-2.6 6.9-6 8.5-3.4-1.6-6-4.5-6-8.5v-5L10 2z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 10l2 2 3.6-3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      브라우저 안에서만 처리
+    </span>
+  </header>
+
+  <main id="app">
+    <section id="homeView" class="view" aria-labelledby="homeTitle">
+      <div class="hero">
+        <p class="eyebrow">업로드 없는 CSV 분석</p>
+        <h1 id="homeTitle">표에 질문을 던지면,<br>바로 표와 차트로 답합니다.</h1>
+        <p class="hero-sub">CSV 파일을 끌어다 놓고 필터·그룹·합계를 고르세요. 파일은 서버로 전송되지 않고 이 브라우저 안에서만 열립니다.</p>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <svg class="drop-icon" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
+          <rect x="10" y="14" width="44" height="38" rx="9" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M32 42V24M25 31l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 20h20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".35"/>
+        </svg>
+        <p class="drop-title">CSV 파일을 여기로 끌어다 놓으세요</p>
+        <p class="drop-or">또는</p>
+        <button type="button" id="pickBtn" class="btn btn-primary">CSV 파일 선택</button>
+        <p class="drop-hint">.csv · .tsv · .txt · 최대 3MB · 첫 줄은 머리글, 열 종류는 자동으로 알아냅니다</p>
+      </div>
+
+      <section class="home-block" aria-labelledby="sampleTitle">
+        <h2 id="sampleTitle">예시로 먼저 써 보기</h2>
+        <div id="sampleList" class="sample-list"></div>
+      </section>
+
+      <section class="home-block" aria-labelledby="savedTitle">
+        <h2 id="savedTitle">저장한 데이터</h2>
+        <div id="savedList"></div>
+      </section>
+
+      <p class="privacy-note">모든 계산은 이 기기에서만 이루어집니다. 저장한 데이터는 이 브라우저의 저장 공간에 남고, 다른 곳으로 보내지 않습니다.</p>
+    </section>
+
+    <section id="workspaceView" class="view" aria-labelledby="wsTitle" hidden>
+      <div class="ws-top">
+        <button type="button" id="backBtn" class="btn btn-small">← 처음으로</button>
+        <div class="ws-title">
+          <label class="sr-only" for="dsName">데이터 이름</label>
+          <input id="dsName" class="ds-name" type="text" maxlength="80" autocomplete="off">
+          <p id="dsMeta" class="meta"></p>
+        </div>
+        <button type="button" id="saveBtn" class="btn btn-small btn-primary">저장</button>
+      </div>
+      <h1 id="wsTitle" class="sr-only">질문 만들기와 결과</h1>
+      <p id="notice" class="notice" role="alert" hidden></p>
+
+      <section class="panel" aria-labelledby="queryTitle">
+        <div class="panel-head">
+          <h2 id="queryTitle">질문 만들기</h2>
+          <button type="button" id="resetQueryBtn" class="btn btn-small">질문 초기화</button>
+        </div>
+
+        <div class="field">
+          <h3><span class="step">1</span> 그룹으로 묶기</h3>
+          <label class="sr-only" for="groupBy">그룹 열</label>
+          <select id="groupBy" class="input"></select>
+          <p class="hint">같은 값끼리 행을 모아 집계합니다. ‘없음’을 고르면 전체를 한 줄로 요약합니다.</p>
+        </div>
+
+        <div class="field">
+          <h3><span class="step">2</span> 행 거르기 <span id="filterCount" class="count-badge">0</span></h3>
+          <div id="filterList" class="query-rows"></div>
+          <p id="filterEmpty" class="hint">필터가 없으면 모든 행을 사용합니다.</p>
+          <button type="button" id="addFilterBtn" class="btn btn-small">+ 필터 추가</button>
+        </div>
+
+        <div class="field">
+          <h3><span class="step">3</span> 집계하기</h3>
+          <div id="aggList" class="query-rows"></div>
+          <p id="aggEmpty" class="hint" hidden>집계가 없으면 행 수를 셉니다. ‘+ 집계 추가’로 합계·평균 등을 더해 보세요.</p>
+          <button type="button" id="addAggBtn" class="btn btn-small">+ 집계 추가</button>
+        </div>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="resultTitle">
+        <div class="panel-head">
+          <h2 id="resultTitle">결과</h2>
+          <div class="result-actions">
+            <button type="button" id="exportCsvBtn" class="btn btn-small">결과 CSV</button>
+            <button type="button" id="printBtn" class="btn btn-small">인쇄용 요약</button>
+          </div>
+        </div>
+        <div id="resultBody"></div>
+      </section>
+
+      <div id="printArea" class="print-only"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>표 질문 데스크 · 파일은 서버로 전송되지 않습니다</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <input id="fileInput" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values" hidden>
+  <noscript><p class="noscript">이 도구를 쓰려면 자바스크립트를 켜 주세요.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
