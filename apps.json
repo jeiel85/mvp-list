@@ -2297,5 +2297,62 @@
   "repo": null,
   "prune_after": "2027-02-02",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-18_120312-diff-review-radar/"
+ },
+ {
+  "date": "2026-12-18",
+  "dir": "2026-12-18_180412-pixel-gait-studio",
+  "slug": "pixel-gait-studio",
+  "title": "픽셀 걸음 공방",
+  "one_liner": "인디 게임 개발자와 픽셀 아티스트가 캐릭터 비율과 색을 고르고 2관절 IK 걷기 주기를 만들어 좌우 2방향 스프라이트 시트로 바로 내려받는다.",
+  "target_user": "에셋 제작 시간이 부족한 1~2인 인디 게임 개발자와 픽셀 아트 입문 아티스트. 특히 게임잼이나 프로토타입 단계에서 NPC·플레이어의 걷기 애니메이션이 급할 때 쓴다.",
+  "monetization": "32×32 걷기 시트는 무료로 두고, 약 $9 일회성 결제로 64×64 시트, 추가 보행 패턴(달리기·잠행·짐 나르기), JSON 프레임 메타데이터, 상업적 이용 라이선스를 해금한다. 픽셀 아티스트와 인디 개발자는 이미 Aseprite와 스프라이트 팩에 소액을 지불하고 있어, 캐릭터 하나를 몇 분 만에 완성해 주는 도구의 일회성 결제나 보행 프리셋 팩 판매가 현실적이다.",
+  "source": "https://github.com/cayden970207/nb3-pixel-character-craft",
+  "inspired_by": "cayden970207/nb3-pixel-character-craft",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-18_180412",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-18 18:18 MVP 2026-12-18_180412 (trend): pixel-gait-studio"
+  ],
+  "files": 8,
+  "code_lines": 2353,
+  "tests": "-",
+  "test_summary": "24 unit tests passed (node --test app/); browser smoke: 9 buttons found, 8 enabled clicked, loadErrors=[], clickErrors=[], external=[]; additional Playwright flow check (save/load/delete preset, reload persistence, PNG download, copy JSON, 320/375/768/1200px overflow) passed with 0 page errors",
+  "done": [
+   "픽셀 퍼펫 빌더: 머리·몸통·팔다리 비율과 두께 슬라이더, 자동 셀 맞춤, 실시간 옆모습 미리보기",
+   "팔레트 4종과 색 6종 직접 선택(피부·머리·윗옷·바지·신발·포인트)",
+   "2관절 IK 걷기 주기 합성: 보폭·발 들기·몸통 상하·팔 흔들기·기울기 조절, 4/8프레임 선택",
+   "오른쪽/왼쪽 자동 미러 2행 스프라이트 시트와 모든 칸에서 일정한 발바닥 기준선(footAnchorY)",
+   "FPS 조절 루프 미리보기, 재생/일시정지, 프레임 이동, 방향 전환, 어니언 스킨, 픽셀 격자 토글",
+   "투명 PNG 스프라이트 시트 내려받기와 복사 가능한 JSON 프레임 메타데이터",
+   "localStorage 프리셋 저장·불러오기·덮어쓰기·삭제(최대 20개)와 마지막 설정 자동 복원",
+   "모바일 우선 반응형 한국어 UI, 입력 검증 메시지, 키보드 접근성, 움직임 줄이기 환경 존중"
+  ],
+  "not_done": [
+   "유료 해금·결제·라이선스 기능 없음(모든 크기와 기능 무료)",
+   "걷기 외 달리기·잠행·짐 나르기 등 추가 보행 패턴 없음",
+   "JSON 가져오기나 외부 툴(Aseprite/Godot) 임포트 없음",
+   "시트 레이아웃 고정(항상 프레임 수 × 2행), 프레임별 수동 편집·스프라이트 격자 세밀 묘사 없음",
+   "어니언 스킨은 직전 1프레임만 표시",
+   "FPS·어니언·격자·방향은 저장되지 않고 새로고침 시 초기화",
+   "되돌리기/다시 실행 없음"
+  ],
+  "next": [
+   "32px 무료 + 64px·추가 보행 패턴(달리기·잠행)·JSON 번들 유료 해금과 간단한 라이선스 문구를 붙여 일회성 결제(예: $9)를 구현한다.",
+   "Aseprite/Godot 호환 JSON·PNG 임포트와 사용자 프리셋 공유 링크를 더해 실제 제작 파이프라인에 끼워 넣는다.",
+   "보행 프리셋 팩(걷기·달리기·짐 나르기)을 제작해 판매하고, 사용량 분석 없이도 구매 전환을 볼 수 있는 간단한 결제 완료 화면을 둔다."
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-02-02",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-18_180412-pixel-gait-studio/"
  }
 ]

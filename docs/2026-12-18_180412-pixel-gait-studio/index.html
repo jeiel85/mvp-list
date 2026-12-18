@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="픽셀 캐릭터의 비율과 색을 고르고, 2관절 IK 걷기 주기를 좌우 2방향 스프라이트 시트로 내려받는 브라우저 도구.">
+  <meta name="theme-color" content="#17141f">
+  <title>픽셀 걸음 공방 · 걷기 스프라이트 시트 메이커</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#controls">설정으로 건너뛰기</a>
+
+  <header class="app-header">
+    <svg class="brand" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="2" y="2" width="20" height="20" rx="5" fill="#2a2338"/>
+      <rect x="6" y="9" width="3" height="3" fill="#ffb86b"/>
+      <rect x="9" y="6" width="3" height="3" fill="#ffb86b"/>
+      <rect x="12" y="9" width="3" height="3" fill="#ffb86b"/>
+      <rect x="15" y="12" width="3" height="3" fill="#7de0c3"/>
+      <rect x="8" y="14" width="3" height="3" fill="#7de0c3"/>
+    </svg>
+    <div>
+      <h1>픽셀 걸음 공방</h1>
+      <p class="tagline">비율과 색을 고르면 2관절 IK가 걷기 주기를 만들고, 좌우 2방향 스프라이트 시트로 바로 내려받아요.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="미리보기와 스프라이트 시트">
+      <article class="card preview-card">
+        <div class="card-head">
+          <h2>걷기 미리보기</h2>
+          <span class="badge" id="frameBadge">1 / 4 프레임</span>
+        </div>
+        <div class="preview-wrap">
+          <div class="checker">
+            <canvas id="previewCanvas" width="32" height="32" role="img" aria-label="걷기 애니메이션 미리보기"></canvas>
+            <div id="gridOverlay" class="grid-overlay" aria-hidden="true" hidden></div>
+          </div>
+          <p class="preview-caption" id="previewCaption">오른쪽 보기 · 8 FPS</p>
+        </div>
+        <div class="btn-row preview-buttons">
+          <button type="button" id="playBtn" class="btn btn-primary">일시정지</button>
+          <button type="button" id="prevBtn" class="btn btn-icon" aria-label="이전 프레임">◀</button>
+          <button type="button" id="nextBtn" class="btn btn-icon" aria-label="다음 프레임">▶</button>
+          <button type="button" id="flipBtn" class="btn" aria-label="미리보기 방향 바꾸기 (현재: 오른쪽)">방향: 오른쪽</button>
+        </div>
+        <div class="toggles">
+          <label class="check"><input type="checkbox" id="onionChk"> <span>어니언 스킨</span></label>
+          <label class="check"><input type="checkbox" id="gridChk"> <span>픽셀 격자</span></label>
+        </div>
+        <div class="field">
+          <div class="field-top">
+            <label for="fps">초당 프레임 (FPS)</label>
+            <output id="fpsOut" for="fps">8</output>
+          </div>
+          <input type="range" id="fps" min="2" max="16" step="1" value="8">
+        </div>
+      </article>
+
+      <article class="card sheet-card">
+        <div class="card-head">
+          <h2>스프라이트 시트</h2>
+          <span class="badge" id="sheetInfo">32×32 · 4프레임 · 2행</span>
+        </div>
+        <div class="sheet-wrap">
+          <canvas id="sheetCanvas" width="128" height="64" role="img" aria-label="스프라이트 시트. 윗줄은 오른쪽 보기, 아랫줄은 왼쪽 보기입니다."></canvas>
+        </div>
+        <p class="hint">윗줄은 오른쪽 보기, 아랫줄은 좌우를 뒤집은 왼쪽 보기예요. 모든 칸에서 발바닥이 같은 기준선에 닿습니다.</p>
+      </article>
+    </section>
+
+    <section class="panel" id="controls" aria-label="캐릭터와 걷기 설정">
+      <article class="card">
+        <h2>캐릭터 꾸미기</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="sizeSel">스프라이트 크기</label>
+            <select id="sizeSel">
+              <option value="32">32 × 32</option>
+              <option value="48">48 × 48</option>
+              <option value="64">64 × 64</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="paletteSel">팔레트</label>
+            <select id="paletteSel"></select>
+          </div>
+        </div>
+        <fieldset class="colors">
+          <legend>색 직접 고르기</legend>
+          <div class="color-grid">
+            <label class="color-field"><input type="color" id="color-skin" data-color="skin" value="#f2c39b"><span>피부</span></label>
+            <label class="color-field"><input type="color" id="color-hair" data-color="hair" value="#5a3926"><span>머리</span></label>
+            <label class="color-field"><input type="color" id="color-shirt" data-color="shirt" value="#4f8f5b"><span>윗옷</span></label>
+            <label class="color-field"><input type="color" id="color-pants" data-color="pants" value="#33415c"><span>바지</span></label>
+            <label class="color-field"><input type="color" id="color-shoes" data-color="shoes" value="#2a1d1a"><span>신발</span></label>
+            <label class="color-field"><input type="color" id="color-accent" data-color="accent" value="#e0b04a"><span>포인트</span></label>
+          </div>
+        </fieldset>
+        <div id="bodyControls" class="slider-list"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>걷기 동작</h2>
+          <span class="badge">2관절 IK</span>
+        </div>
+        <div class="field">
+          <label for="framesSel">프레임 수</label>
+          <select id="framesSel">
+            <option value="4">4프레임 (가볍게)</option>
+            <option value="8">8프레임 (부드럽게)</option>
+          </select>
+        </div>
+        <div id="walkControls" class="slider-list"></div>
+      </article>
+
+      <article class="card">
+        <h2>프리셋</h2>
+        <p id="savedHint" class="hint">아직 저장한 프리셋이 없습니다. 이름을 입력하고 ‘프리셋 저장’을 눌러 내 캐릭터를 남겨 보세요.</p>
+        <div class="field">
+          <label for="presetSelect">불러오기</label>
+          <select id="presetSelect"></select>
+        </div>
+        <div class="field">
+          <label for="presetName">새 프리셋 이름</label>
+          <div class="inline-row">
+            <input id="presetName" type="text" maxlength="24" placeholder="예: 빨간 망토 상인" autocomplete="off" aria-describedby="presetNameError">
+            <button type="button" id="saveBtn" class="btn btn-primary">프리셋 저장</button>
+          </div>
+          <p id="presetNameError" class="field-error" role="alert" hidden></p>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="deleteBtn" class="btn btn-ghost" disabled>선택한 프리셋 삭제</button>
+          <button type="button" id="resetBtn" class="btn btn-ghost">기본값으로 되돌리기</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </article>
+
+      <article class="card">
+        <h2>내보내기</h2>
+        <p class="hint">배경이 투명한 PNG 시트와 프레임 메타데이터(JSON)를 바로 쓸 수 있어요.</p>
+        <div class="btn-row">
+          <button type="button" id="pngBtn" class="btn btn-primary">PNG 시트 내려받기</button>
+          <button type="button" id="copyBtn" class="btn">JSON 복사</button>
+        </div>
+        <p id="exportStatus" class="status" role="status" aria-live="polite"></p>
+        <label for="jsonOut" class="sr-only">프레임 메타데이터 JSON</label>
+        <textarea id="jsonOut" class="json-out" rows="10" readonly spellcheck="false"></textarea>
+      </article>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>모든 계산은 브라우저 안에서만 이루어지고, 저장한 프리셋은 이 기기의 저장소에 남습니다.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
