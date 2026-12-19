@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="노트를 붙여넣어 개념 카드를 만들고, 설명 연습과 간격 반복으로 복습하는 개인 학습 도구">
+  <title>되새김 설명 코치</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link no-print" href="#main">본문으로 건너뛰기</a>
+
+  <header class="app-header no-print">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="4" width="18" height="24" rx="3"></rect>
+          <path d="M10 11h8M10 16h8M10 21h5"></path>
+          <path d="M23 12c2 1 4 3 4 6"></path>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <span class="brand-title">되새김 설명 코치</span>
+        <span class="brand-sub">노트로 만드는 인출·설명 복습</span>
+      </div>
+    </div>
+    <div class="header-badges" aria-label="학습 현황 요약">
+      <span id="streak-badge" class="badge">연속 0일</span>
+      <span id="due-badge" class="badge badge-accent">오늘 0장</span>
+    </div>
+  </header>
+
+  <nav class="tabs no-print" aria-label="주요 화면">
+    <button type="button" class="tab" data-action="nav" data-view="today" id="tab-today">오늘 복습</button>
+    <button type="button" class="tab" data-action="nav" data-view="decks" id="tab-decks">카드 관리</button>
+    <button type="button" class="tab" data-action="nav" data-view="stats" id="tab-stats">기록</button>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <section id="view-today" class="view" aria-label="오늘 복습" hidden></section>
+    <section id="view-decks" class="view" aria-label="카드 관리" hidden></section>
+    <section id="view-stats" class="view" aria-label="학습 기록" hidden></section>
+    <section id="view-print" class="view print-view" aria-label="인쇄용 복습 시트" hidden></section>
+  </main>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <footer class="app-footer no-print">
+    모든 데이터는 이 브라우저에만 저장됩니다. 계정도, 서버도, 추적도 없습니다.
+  </footer>
+
+  <noscript>
+    <p class="noscript">이 앱을 사용하려면 브라우저에서 JavaScript를 켜 주세요.</p>
+  </noscript>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
