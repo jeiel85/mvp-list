@@ -1,15 +1,16 @@
 # MVP 목록
 
-hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-19 12:24 KST
+hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-19 18:19 KST
 
-- 앱 45개 (완성 42 · 실패 3) · 보관 4개
-- 실행 45회 · 코드 90,289줄 · 테스트 565개
+- 앱 46개 (완성 43 · 실패 3) · 보관 4개
+- 실행 46회 · 코드 92,308줄 · 테스트 565개
 - 보관하지 않은 앱은 마지막 작업 뒤 약 45일이 지나면 서버에서 정리되지만, 목록과 데모는 여기 계속 남습니다.
 - 키울 앱은 MVP 개발 봇에게 "보관해"라고 하면 따로 저장소(`jeiel85/mvp-<앱>`)가 생깁니다.
 - 완성된 앱은 데모가 GitHub Pages에서 바로 열립니다: https://jeiel85.github.io/mvp-list/
 
 | 날짜 | 앱 | 상태 | 작업 횟수 | 코드(줄) | 테스트 | 최근 작업: 된 것 / 남은 것 | 링크 |
 |---|---|---|---|---|---|---|---|
+| 2026-12-19 | [용량 맞춤소](#2026-12-19_180212-fit-upload-limit) | 진행 중 (~2027-02-03 정리) | 1 | 2,019 | - | 10 / 8 | [데모](https://jeiel85.github.io/mvp-list/2026-12-19_180212-fit-upload-limit/) |
 | 2026-12-19 | [되새김 설명 코치](#2026-12-19_120312-recall-teachback-coach) | 진행 중 (~2027-02-03 정리) | 1 | 2,233 | 20 | 11 / 8 | [데모](https://jeiel85.github.io/mvp-list/2026-12-19_120312-recall-teachback-coach/) |
 | 2026-12-19 | [표 질문 데스크](#2026-12-19-csv-question-desk) | 진행 중 (~2027-02-03 정리) | 1 | 2,257 | 28 | 8 / 5 | [데모](https://jeiel85.github.io/mvp-list/2026-12-19-csv-question-desk/) |
 | 2026-12-18 | [픽셀 걸음 공방](#2026-12-18_180412-pixel-gait-studio) | 진행 중 (~2027-02-02 정리) | 1 | 2,353 | - | 8 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-18_180412-pixel-gait-studio/) |
@@ -55,6 +56,51 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 | 2026-12-02 | [슬롭린트](#2026-12-02-slop-lint) | 실패 | 0 | 191 | - | 0 / 0 | - |
 | 2026-12-01 | [살림장부](#2026-12-01_231340-pocket-ledger) | 보관 | 1 | 1,794 | 18 | 9 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01_231340-pocket-ledger/) · [저장소](https://github.com/jeiel85/mvp-pocket-ledger) |
 | 2026-12-01 | [보표런](#2026-12-01-sight-reading-sprint) | 보관 | 2 | 2,112 | 14 | 3 / 0 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01-sight-reading-sprint/) · [저장소](https://github.com/jeiel85/mvp-sight-reading-sprint) |
+
+<a id="2026-12-19_180212-fit-upload-limit"></a>
+## 용량 맞춤소 (`fit-upload-limit`)
+
+> 업로드 제한에 걸린 파일을 브라우저 안에서 목표 용량에 맞게 줄여 바로 내려받는다
+
+- **상태**: 진행 중
+- **누구를 위해**: 이메일 첨부, 입사 지원, 과제 제출처럼 업로드 용량 제한에 자주 걸리는 대학생과 직장인
+- **수익 가설**: 일괄 변환, 프리셋 저장, 큰 파일 처리를 1회 결제로 해금한다. 파일을 서버에 올리지 않는다는 신뢰가 있어 소액 결제 전환 근거가 된다.
+- **출처**: Show HN: Kitten Red – compression ratios close to zlib -9, LZ4-like decode speed (https://github.com/FedNazar/KittenRed)
+- **규모**: 파일 9개 · 코드 2,019줄 · 19 unit tests passed (node --test app/); browser smoke passed with buttons=11, clicked=9, loadErrors=[], clickErrors=[], external=[]; manual headless checks covered sample flow, auto-fit to 120KB/50KB, preview, per-file and bulk downloads, duplicate/unsupported/error/over-target states, sliders, persistence, remove/clear
+
+**작업 이력**
+
+1. `2026-12-19_180212` 트렌드에서 새로 만듦 — 완료
+
+**최근 작업에서 된 것**
+
+- 드래그앤드롭 및 파일 선택으로 여러 파일 추가, 원본 용량·형식 감지, 중복/30개 제한 안내
+- 목표 용량 프리셋(웹 2MB·입사 5MB·이메일 10MB·과제 20MB·제한 없음)과 직접 입력(50KB~500MB) 검증
+- 이미지(JPG·PNG·WebP·BMP) Canvas 재인코딩 및 목표 용량 초과 시 품질·크기 자동 하향 맞춤
+- 텍스트(TXT·JSON·CSV·SVG·XML·MD 등) CompressionStream gzip 압축 및 .gz 내려받기
+- 원본/결과 용량 비교, 절약률, 목표 달성·초과·원본 유지 상태 표시와 합계 요약
+- 품질·크기 슬라이더와 실제 결과물 기반 실시간 이미지 미리보기
+- 파일별 내려받기, 원본 받기, 모두 내려받기, 목록 비우기
+- GIF·동영상·오디오·PDF·오피스·HEIC 등 미지원 형식 안내와 원본 내려받기
+- 모든 처리를 브라우저 로컬에서 수행, 설정만 localStorage 저장, 오프라인 동작
+- 예시 파일로 체험 버튼, 모바일 우선 반응형 UI, 키보드 접근성, 한국어 안내
+
+**남은 것**
+
+- PDF·오피스·한글 문서는 직접 줄이지 못하고 원본만 내려받을 수 있음
+- GIF는 움직이는 원본을 유지한 채 줄일 수 없어 지원 대상에서 제외(정지 프레임 변환 없음)
+- 텍스트 .gz 결과를 앱 안에서 압축 해제하는 기능 없음
+- 결과 전체를 ZIP 하나로 묶어 받는 기능 없음
+- 사용자 정의 프리셋 저장과 변환 이력 저장은 없음
+- 아주 큰 이미지는 처리 시간이 길어질 수 있고 캔버스 최대 변 4096px로 자동 축소됨
+- '모두 내려받기'는 브라우저의 다중 다운로드 차단 정책에 따라 일부가 막힐 수 있음(허용 안내만 제공)
+- 결제·프리미엄 해금 기능은 구현하지 않음(아이디어 단계)
+
+**다음에 할 일**
+
+- 일괄 변환 결과를 ZIP 하나로 묶어 받는 기능과 사용자 정의 프리셋 저장을 유료 1회 결제(예: 3,000원)로 해금해 전환 지점 만들기
+- 대용량 이미지·PDF 압축(이미지 변환 또는 메타데이터 제거)과 텍스트 압축 해제까지 지원해 재방문 이유 만들기
+- 목표 용량별 실제 합격·제출 성공 사례를 보여 주는 가이드와 브라우저 확장 프로그램/오프라인 PWA 설치를 붙여 유입과 재사용 늘리기
 
 <a id="2026-12-19_120312-recall-teachback-coach"></a>
 ## 되새김 설명 코치 (`recall-teachback-coach`)
