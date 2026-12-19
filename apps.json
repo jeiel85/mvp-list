@@ -2530,5 +2530,60 @@
   "repo": null,
   "prune_after": "2027-02-03",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-19_180212-fit-upload-limit/"
+ },
+ {
+  "date": "2026-12-20",
+  "dir": "2026-12-20-agent-run-timeline",
+  "slug": "agent-run-timeline",
+  "title": "에이전트 타임라인",
+  "one_liner": "코딩 에이전트가 남긴 세션 로그를 끌어다 놓으면 어떤 도구를 언제 얼마나 썼는지 타임라인과 요약으로 한눈에 보여 줍니다.",
+  "target_user": "Claude Code·Codex 같은 코딩 에이전트를 매일 돌리는 1인 개발자와 소규모 팀 리드",
+  "monetization": "세션 요약을 팀·클라이언트용 브랜드 리포트로 내보내는 1회 결제 언락. 개발자들이 디버깅·회고 자료에 기꺼이 비용을 쓰고, 유사한 개발자 도구가 프로 기능·템플릿 팩으로 판매되는 사례가 근거입니다.",
+  "source": "https://github.com/ktataa/patchbay",
+  "inspired_by": "Show HN: A live map of what your agents are doing",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-20",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-20 06:15 MVP 2026-12-20 (trend): agent-run-timeline"
+  ],
+  "files": 7,
+  "code_lines": 1826,
+  "tests": "15",
+  "test_summary": "15 tests passed (node --test app/), headless Chromium 375px smoke: loadErrors [] clickErrors [] (5/5 visible buttons clicked, 0 external requests)",
+  "done": [
+   "드래그 앤 드롭 및 파일 선택으로 JSONL/JSON 세션 로그 가져오기 (최소 스키마 문서화, 5MB·5000이벤트 제한, 한국어 검증 오류 메시지)",
+   "SVG 간트 타임라인: 이벤트별 막대·소요 시간·시간 축, 도구/메시지/사고 색상 구분 및 범례",
+   "세션 요약 통계(총 소요 시간, 도구 사용 시간, 입력·출력 토큰, 이벤트 수)와 도구별 사용량 표(호출 수·시간·토큰·막대)",
+   "종류/도구 필터, 검색창, 필터 초기화, 결과 없음 빈 상태",
+   "localStorage 세션 저장·선택·삭제·새로고침 유지 (최대 20개)",
+   "Canvas 기반 1080×1350 요약 카드 PNG 원클릭 내보내기 (완전 오프라인)",
+   "내장 예시 세션 22개 이벤트로 가져오기 전에도 바로 사용 가능",
+   "375px 모바일 우선 반응형 레이아웃, 키보드 접근성, lang=ko 및 한국어 UI, app/README.md"
+  ],
+  "not_done": [
+   "Claude Code·Codex 등 실제 에이전트 원본 로그 형식을 자동 감지·변환하지 않고, 문서화된 최소 스키마(및 일부 별칭 필드)로 변환된 로그만 지원",
+   "실시간 스트리밍/파일 변경 감시 없음 (저장 시점 스냅샷 가져오기만)",
+   "타임라인과 이벤트 목록은 성능을 위해 시간순 앞 250개 이벤트만 렌더링",
+   "세션 이름 편집, 세션 병합·비교, HTML/PDF 내보내기, 팀 브랜딩 템플릿 및 유료 언락 없음",
+   "모바일에서 타임라인은 가로 스크롤 필요"
+  ],
+  "next": [
+   "Claude Code·Codex 등 주요 에이전트의 원본 세션 로그를 자동 인식하는 변환 프리셋을 추가해 '파일을 그냥 떨어뜨리면 끝'으로 만들기",
+   "팀·클라이언트용 브랜드 리포트 템플릿(로고·색상·요약 문구)과 PNG/HTML 내보내기 프리미엄 언락을 붙여 1회 결제 상품화",
+   "여러 세션을 기간별로 비교하는 회고 대시보드와 공유 가능한 정적 리포트 파일(.html)로 팀 도입·재구매 접점 만들기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-02-04",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-20-agent-run-timeline/"
  }
 ]
