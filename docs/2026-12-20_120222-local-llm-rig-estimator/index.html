@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>로컬 모델 적재소 — 로컬 LLM VRAM·토큰 속도 계산기</title>
+  <meta name="description" content="모델 크기, 양자화, 컨텍스트, GPU를 입력해 로컬 LLM에 필요한 VRAM과 예상 토큰 속도를 미리 계산하고 비교합니다. 모든 계산은 브라우저 안에서만 이루어집니다.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">로컬 LLM 용량 · 속도 계산기</p>
+      <h1>로컬 모델 적재소</h1>
+      <p class="lede">중고 GPU 한 장에 어떤 모델이 어느 양자화까지 들어가는지, 토큰을 얼마나 빠르게 뽑을지 미리 가늠해 보세요. 입력값은 이 브라우저 밖으로 나가지 않습니다.</p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <form id="config-form" novalidate autocomplete="off">
+      <fieldset class="group">
+        <legend>1. 모델</legend>
+        <div class="field">
+          <label for="model-preset">프리셋 모델</label>
+          <select id="model-preset" name="modelPreset"></select>
+          <p class="hint" id="model-note"></p>
+        </div>
+
+        <div id="custom-model-fields" class="subgrid" hidden>
+          <p class="subhead">직접 입력한 모델 사양</p>
+          <div class="field span-2">
+            <label for="cm-name">모델 이름</label>
+            <input id="cm-name" type="text" maxlength="60" placeholder="예: 내가 파인튜닝한 14B">
+          </div>
+          <div class="field">
+            <label for="cm-total">전체 파라미터 (B)</label>
+            <input id="cm-total" type="number" inputmode="decimal" step="0.1" min="0.1" aria-describedby="cm-total-hint">
+            <p class="hint" id="cm-total-hint">MoE면 전체 전문가 합계</p>
+          </div>
+          <div class="field">
+            <label for="cm-active">활성 파라미터 (B)</label>
+            <input id="cm-active" type="number" inputmode="decimal" step="0.1" min="0.1" aria-describedby="cm-active-hint">
+            <p class="hint" id="cm-active-hint">Dense면 전체와 같은 값</p>
+          </div>
+          <div class="field">
+            <label for="cm-layers">레이어 수</label>
+            <input id="cm-layers" type="number" inputmode="numeric" step="1" min="1">
+          </div>
+          <div class="field">
+            <label for="cm-kvheads">KV 헤드 수</label>
+            <input id="cm-kvheads" type="number" inputmode="numeric" step="1" min="1">
+          </div>
+          <div class="field">
+            <label for="cm-headdim">헤드 차원</label>
+            <input id="cm-headdim" type="number" inputmode="numeric" step="1" min="8">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="quant">가중치 양자화</label>
+            <select id="quant" name="quant"></select>
+          </div>
+          <div class="field">
+            <label for="kv-quant">KV 캐시 양자화</label>
+            <select id="kv-quant" name="kvQuant"></select>
+          </div>
+          <div class="field">
+            <label for="context">컨텍스트 길이 (토큰)</label>
+            <input id="context" type="number" inputmode="numeric" step="1024" min="128" max="1048576" aria-describedby="context-hint">
+            <p class="hint" id="context-hint">128 ~ 1,048,576</p>
+          </div>
+          <div class="field">
+            <label for="batch">배치 크기 (동시 요청)</label>
+            <input id="batch" type="number" inputmode="numeric" step="1" min="1" max="64" aria-describedby="batch-hint">
+            <p class="hint" id="batch-hint">1이면 한 번에 한 대화</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>2. GPU · 시스템 RAM</legend>
+        <div class="field">
+          <label for="gpu-preset">GPU 프리셋</label>
+          <select id="gpu-preset" name="gpuPreset"></select>
+          <p class="hint" id="gpu-note"></p>
+        </div>
+
+        <div id="custom-gpu-fields" class="subgrid" hidden>
+          <p class="subhead">직접 입력한 GPU 사양</p>
+          <div class="field span-2">
+            <label for="cg-name">GPU 이름</label>
+            <input id="cg-name" type="text" maxlength="60" placeholder="예: RTX 3080 20GB 개조">
+          </div>
+          <div class="field">
+            <label for="cg-vram">VRAM (GB)</label>
+            <input id="cg-vram" type="number" inputmode="decimal" step="1" min="1">
+          </div>
+          <div class="field">
+            <label for="cg-bw">메모리 대역폭 (GB/s)</label>
+            <input id="cg-bw" type="number" inputmode="decimal" step="10" min="10" aria-describedby="cg-bw-hint">
+            <p class="hint" id="cg-bw-hint">제조사 스펙의 메모리 대역폭</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="ram">시스템 RAM (GB)</label>
+            <input id="ram" type="number" inputmode="decimal" step="1" min="1" max="4096" aria-describedby="ram-hint">
+            <p class="hint" id="ram-hint">VRAM이 모자랄 때 오프로드 판단에 사용</p>
+          </div>
+          <div class="field">
+            <label for="efficiency">효율 계수 <output id="eff-out" for="efficiency"></output></label>
+            <input id="efficiency" type="range" step="0.05" min="0.15" max="0.95" aria-describedby="eff-hint">
+            <p class="hint" id="eff-hint">대역폭 중 실제 토큰 생성에 쓰이는 비율. 보통 0.5~0.6</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <div id="form-errors" class="errors" role="alert" hidden></div>
+
+      <div class="actions">
+        <button type="submit" class="btn primary" id="btn-calc">계산하기</button>
+        <button type="button" class="btn" id="btn-reset">기본값으로 되돌리기</button>
+      </div>
+    </form>
+
+    <section id="result-section" class="panel" aria-labelledby="result-title">
+      <div class="section-head">
+        <h2 id="result-title">추정 결과</h2>
+        <span id="verdict-badge" class="badge" hidden></span>
+      </div>
+
+      <p id="result-empty" class="empty">입력값을 확인한 뒤 <strong>계산하기</strong>를 누르면 필요 VRAM과 예상 속도가 여기에 표시됩니다.</p>
+
+      <div id="result-body" hidden>
+        <div class="speed-card">
+          <p class="speed-label">예상 토큰 생성 속도</p>
+          <p class="speed-value" id="speed-value">—</p>
+          <p class="speed-sub" id="speed-sub"></p>
+        </div>
+
+        <div class="usage" aria-hidden="true">
+          <div class="usage-bar" id="usage-bar"></div>
+          <p class="usage-legend" id="usage-legend"></p>
+        </div>
+
+        <p class="verdict-detail" id="verdict-detail"></p>
+        <dl class="stats" id="stats"></dl>
+
+        <p class="disclaimer" id="disclaimer"></p>
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="btn-add-compare">비교에 추가</button>
+          <button type="button" class="btn" id="btn-copy">결과 복사</button>
+          <button type="button" class="btn" id="btn-json">JSON 내려받기</button>
+          <button type="button" class="btn" id="btn-share">공유 링크 만들기</button>
+          <button type="button" class="btn" id="btn-print">인쇄 / PDF</button>
+        </div>
+
+        <div id="share-box" class="share-box" hidden>
+          <label for="share-url">공유 링크 — 이 주소를 열면 같은 입력과 비교 목록이 복원됩니다</label>
+          <input id="share-url" type="text" readonly>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare-section" class="panel" aria-labelledby="compare-title">
+      <div class="section-head">
+        <h2 id="compare-title">나란히 비교</h2>
+        <span id="compare-count" class="count"></span>
+      </div>
+      <p class="hint">최대 3개 구성까지 담을 수 있습니다. 현재 입력을 비교에 추가한 뒤 입력을 바꿔 다른 구성을 담아 보세요. 표가 잘리면 옆으로 밀어서 보세요.</p>
+
+      <p id="compare-empty" class="empty">아직 비교할 구성이 없습니다. 결과에서 <strong>비교에 추가</strong>를 누르세요.</p>
+
+      <div id="compare-table-wrap" class="table-wrap" hidden>
+        <table id="compare-table" class="compare-table">
+          <caption class="sr-only">저장한 구성끼리 필요 메모리와 예상 속도 비교</caption>
+          <thead id="compare-head"></thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="btn-clear-compare">비교 모두 지우기</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>모든 계산은 이 브라우저 안에서만 실행되며, 입력값은 서버로 전송되지 않습니다.</p>
+    </div>
+  </footer>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
