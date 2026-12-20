@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="기준 물건 하나로 사진 속 가구와 공간의 실제 치수를 재고 이미지에 표시하는 오프라인 도구">
+  <title>사진 실측자 — 사진 속 실제 길이 재기</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <rect x="4" y="9" width="24" height="14" rx="0.5" transform="rotate(-12 16 16)"></rect>
+          <path d="M10 9.5v4M15 8.5v3M20 7.5v4M25 6.5v3"></path>
+        </svg>
+      </span>
+      <div>
+        <h1>사진 실측자</h1>
+        <p class="tagline">기준 물건 하나로 사진 속 가구와 공간의 실제 치수를 재세요.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-wrap" aria-label="사진 작업 영역">
+      <div class="mode-bar" role="group" aria-label="작업 모드">
+        <button type="button" class="mode-btn" data-mode="pan">이동</button>
+        <button type="button" class="mode-btn" data-mode="calibrate">기준 자</button>
+        <button type="button" class="mode-btn" data-mode="perspective">원근 4점</button>
+        <button type="button" class="mode-btn" data-mode="measure">길이 재기</button>
+      </div>
+      <p id="modeHint" class="hint"></p>
+      <div class="stage" id="stage">
+        <canvas id="canvas" tabindex="0" aria-label="사진과 측정 주석을 보여 주는 캔버스. 이동 모드에서 화면을 끌어 옮기고 키보드 +, -, 0, 화살표로 확대·이동할 수 있어요."></canvas>
+        <div id="emptyState" class="empty-state">
+          <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="8" y="14" width="48" height="36" rx="4"></rect>
+            <circle cx="23" cy="27" r="4"></circle>
+            <path d="M12 44l12-11 9 8 8-6 11 9"></path>
+          </svg>
+          <p class="empty-title">아직 사진이 없어요</p>
+          <p class="empty-sub">아래 <strong>사진 선택</strong>으로 기기 사진을 불러오거나<br><strong>예시 사진</strong>으로 먼저 눌러 보세요.</p>
+        </div>
+      </div>
+      <div class="zoom-row" role="group" aria-label="확대와 화면 맞춤">
+        <button type="button" id="zoomOut" class="btn small" aria-label="축소">−</button>
+        <button type="button" id="zoomIn" class="btn small" aria-label="확대">+</button>
+        <button type="button" id="zoomFit" class="btn small">화면 맞춤</button>
+        <span id="zoomLabel" class="zoom-label" aria-live="off">100%</span>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <div class="panels">
+      <section class="card" aria-labelledby="h-photo">
+        <h2 id="h-photo"><span class="step">1</span> 사진 불러오기</h2>
+        <div class="row">
+          <input type="file" id="fileInput" accept="image/*" class="sr-only">
+          <label for="fileInput" class="btn primary">사진 선택</label>
+          <button type="button" id="sampleBtn" class="btn">예시 사진</button>
+        </div>
+        <p id="photoInfo" class="meta">JPG·PNG·WebP 같은 이미지 파일을 고르세요. 사진은 이 브라우저 안에서만 열려요.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-calibrate">
+        <h2 id="h-calibrate"><span class="step">2</span> 기준 맞추기</h2>
+        <p class="help">실제 길이를 아는 물건의 양 끝을 찍으면 사진의 축척이 정해져요.</p>
+        <div class="field">
+          <label for="refPreset">기준 물건</label>
+          <select id="refPreset">
+            <option value="a4">A4 용지 (297 × 210 mm)</option>
+            <option value="card">신용카드 (85.6 × 54 mm)</option>
+            <option value="coin500">500원 동전 (지름 26.5 mm)</option>
+            <option value="coin100">100원 동전 (지름 23 mm)</option>
+            <option value="custom">직접 입력</option>
+          </select>
+        </div>
+        <div class="field" id="refEdgeField">
+          <span class="label" id="edgeLabel">어느 변을 잴까요?</span>
+          <div class="seg" role="group" aria-labelledby="edgeLabel">
+            <button type="button" id="edgeLong" class="seg-btn">긴 변</button>
+            <button type="button" id="edgeShort" class="seg-btn">짧은 변</button>
+          </div>
+        </div>
+        <div class="field" id="refCustomField" hidden>
+          <label for="refCustom">기준 길이 (<span class="unit-label">cm</span>)</label>
+          <input id="refCustom" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 30">
+        </div>
+        <button type="button" id="calibrateBtn" class="btn primary wide">기준 자로 찍기</button>
+        <p id="calibrateInfo" class="meta"></p>
+
+        <div class="sub-block">
+          <h3>원근 보정 <span class="h3-sub">기울어진 면 재기</span></h3>
+          <p class="help">책상·액자처럼 기울어진 네모 면의 네 모서리를 찍으면, 그 면 위의 길이를 바르게 계산해요. 기준면의 <strong>위쪽 왼쪽 → 위쪽 오른쪽 → 아래쪽 오른쪽 → 아래쪽 왼쪽</strong> 순서로 찍으세요.</p>
+          <div class="field">
+            <label for="planePreset">기준면</label>
+            <select id="planePreset">
+              <option value="a4">A4 용지 (가로 210 × 세로 297 mm)</option>
+              <option value="card">신용카드 (가로 85.6 × 세로 54 mm)</option>
+              <option value="custom">직접 입력</option>
+            </select>
+          </div>
+          <div class="field" id="planeCustomField" hidden>
+            <div class="two">
+              <div>
+                <label for="planeW">가로 (<span class="unit-label">cm</span>)</label>
+                <input id="planeW" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 40">
+              </div>
+              <div>
+                <label for="planeH">세로 (<span class="unit-label">cm</span>)</label>
+                <input id="planeH" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 20">
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <button type="button" id="swapPlaneBtn" class="btn small">가로·세로 바꾸기</button>
+            <button type="button" id="perspectiveBtn" class="btn primary">네 모서리 찍기</button>
+          </div>
+          <p id="perspectiveInfo" class="meta" hidden></p>
+          <button type="button" id="clearPerspectiveBtn" class="btn ghost small" hidden>원근 보정 해제</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-measure">
+        <h2 id="h-measure"><span class="step">3</span> 길이 재기</h2>
+        <p class="help"><strong>길이 재기</strong> 모드에서 사진 위 두 지점을 차례로 누르면 치수선과 값이 그려져요. 기준을 맞추면 자동으로 이 모드로 바뀝니다.</p>
+        <button type="button" id="measureBtn" class="btn primary wide">길이 재기 시작</button>
+        <p id="measureEmpty" class="empty-note">아직 잰 길이가 없어요. 기준을 맞춘 뒤 재고 싶은 곳의 두 끝을 찍어 보세요.</p>
+        <ul id="measureList" class="measure-list" aria-label="측정 목록"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="h-export">
+        <h2 id="h-export"><span class="step">4</span> 단위와 내보내기</h2>
+        <div class="field">
+          <span class="label" id="unitLabel">표시 단위</span>
+          <div class="seg" role="group" aria-labelledby="unitLabel">
+            <button type="button" id="unitCm" class="seg-btn">cm</button>
+            <button type="button" id="unitIn" class="seg-btn">inch</button>
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" id="exportBtn" class="btn primary">주석 이미지 PNG 저장</button>
+          <button type="button" id="clearAllBtn" class="btn ghost">주석 모두 지우기</button>
+        </div>
+        <p class="meta">내보낸 PNG에는 사진과 치수선·기준선이 함께 담겨요. 사진과 측정값은 서버로 전송되지 않아요.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>사진 실측자 · 모든 계산은 이 브라우저 안에서 처리돼요. 사진은 저장되지 않고 탭을 닫으면 사라져요.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

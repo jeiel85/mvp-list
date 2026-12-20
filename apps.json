@@ -2645,5 +2645,61 @@
   "repo": null,
   "prune_after": "2027-02-04",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-20_120222-local-llm-rig-estimator/"
+ },
+ {
+  "date": "2026-12-20",
+  "dir": "2026-12-20_180424-photo-scale-ruler",
+  "slug": "photo-scale-ruler",
+  "title": "사진 실측자",
+  "one_liner": "기준 물건 하나만 있으면 사진 속 가구와 공간의 실제 치수를 재고 이미지에 표시할 수 있어요.",
+  "target_user": "중고 가구를 사기 전에 집에 들어갈지 치수를 확인하려는 사람, 마켓플레이스에 치수 표기 이미지를 올려야 하는 셀러, 목공·DIY 초보",
+  "monetization": "고해상도 주석 이미지 내보내기, 원근 보정 모드, 치수 프리셋 저장을 1회 결제(약 $4)로 해금합니다. 근거: 가구 구매 전 실측과 마켓플레이스용 치수 이미지 제작은 반복 수요가 뚜렷하고, 무료 도구는 워터마크나 저해상도로 제한하고 유료 해금을 두는 과금이 흔합니다.",
+  "source": "https://github.com/TiElixir/blender-anything",
+  "inspired_by": "TiElixir/blender-anything",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-20_180424",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-20 18:31 MVP 2026-12-20_180424 (trend): photo-scale-ruler"
+  ],
+  "files": 7,
+  "code_lines": 2375,
+  "tests": "-",
+  "test_summary": "34 unit tests passed (node --test app/); browser smoke test passed (buttons 19, clicked 18, loadErrors [] and clickErrors []); 72 additional end-to-end browser checks passed with no page errors",
+  "done": [
+   "로컬 사진 파일(File API) 불러오기와 캔버스 렌더링, 휠·버튼·핀치·드래그·키보드 확대/이동",
+   "기준 물건 프리셋(A4 긴/짧은 변, 신용카드 긴/짧은 변, 500원·100원 동전)과 직접 길이 입력으로 직선 축척 보정",
+   "두 점 찍기 치수선 측정, 색상별 라벨·측정 목록·개별 삭제·Esc 취소, 기준 변경 시 기존 측정값 자동 재계산",
+   "네 모서리 4점 호모그래피 원근 보정(A4·신용카드·직접 입력 기준면, 가로/세로 바꾸기, 해제, 잘못된 사각형 거부)",
+   "cm/inch 단위 전환(목록·라벨·입력칸 환산, localStorage에 단위 저장)",
+   "원본 해상도 주석 PNG 내보내기(기준선·원근 기준면·치수선·라벨 포함)",
+   "예시 사진 생성으로 별도 준비물 없이 바로 사용 가능",
+   "입력 검증과 한국어 오류/안내 메시지, 375px 우선 반응형 레이아웃과 데스크톱 2단 레이아웃, 키보드 접근성"
+  ],
+  "not_done": [
+   "사진·측정값·보정값 영속화 없음(새로고침/탭 종료 시 사라지며 프로젝트 저장·불러오기 없음)",
+   "원근 보정은 한 평면만 지원하고 렌즈 왜곡 보정, 기준점 자동 인식, 이미 찍은 점의 드래그 미세 조정은 없음",
+   "JPG 내보내기·해상도 선택·라벨 스타일 설정 없음(PNG만 지원)",
+   "EXIF 회전이 일부 기기에서 어긋날 수 있고 사진 회전 버튼은 없음",
+   "아주 큰 사진은 동기 PNG 인코딩 때문에 내보내기가 잠깐 느려질 수 있음",
+   "한국어 전용이며 키보드만으로 캔버스 좌표를 찍는 대체 입력은 없음"
+  ],
+  "next": [
+   "프로젝트(사진+기준+측정값)를 IndexedDB나 JSON 파일로 저장·불러오기해 여러 가구를 이어서 작업하고 마켓플레이스용 치수 시트를 재사용하게 하기",
+   "고해상도·워터마크 없는 내보내기, 원근 보정 프리셋 저장, JPG/PDF 치수 시트 출력을 1회 결제(약 $4)로 해금하는 과금 구조 붙이기",
+   "기준점 자동 스냅(모서리·원 검출)과 드래그 미세 조정, 다중 평면 보정으로 정확도와 재측정 편의를 높이기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-02-04",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-20_180424-photo-scale-ruler/"
  }
 ]
