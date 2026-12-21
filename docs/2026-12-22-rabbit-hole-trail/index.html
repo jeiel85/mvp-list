@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f3ecdf" />
+    <title>토끼굴 지도 · 탐색 궤적 노트</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <header class="site-header">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="21" fill="#efe3d0" />
+          <path d="M24 7c9 0 16 7 16 16 0 7-5 12-12 12-6 0-10-4-10-9 0-4 3-7 7-7 3 0 5 2 5 5 0 2-1 3-3 3" fill="none" stroke="#7a4a22" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="27" cy="24" r="1.8" fill="#7a4a22" />
+        </svg>
+        <div>
+          <h1>토끼굴 지도</h1>
+          <p class="tagline">꼬리에 꼬리를 무는 탐색을 하나의 궤적으로</p>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="panel trail-bar" aria-labelledby="trail-heading">
+        <h2 id="trail-heading" class="sr-only">트레일 선택과 관리</h2>
+        <div class="row">
+          <div class="field grow">
+            <label for="trail-select">현재 트레일</label>
+            <select id="trail-select" aria-describedby="trail-hint"></select>
+          </div>
+          <button type="button" id="new-trail-toggle" class="ghost" aria-expanded="false" aria-controls="new-trail-form">
+            새 트레일
+          </button>
+        </div>
+        <p id="trail-hint" class="hint">하나의 질문에서 시작해 갈래를 따라가며 기록합니다.</p>
+
+        <form id="new-trail-form" class="inline-form" hidden novalidate>
+          <label for="new-trail-title">새 트레일 이름</label>
+          <div class="row">
+            <input id="new-trail-title" class="grow" maxlength="80" placeholder="예: 도시의 밤은 어디로 갔나" autocomplete="off" />
+            <button type="submit" class="primary">만들기</button>
+            <button type="button" id="new-trail-cancel" class="ghost">취소</button>
+          </div>
+          <p class="error" id="new-trail-error" role="alert"></p>
+        </form>
+
+        <div class="row trail-actions">
+          <button type="button" id="rename-trail" class="ghost">이름 변경</button>
+          <button type="button" id="delete-trail" class="ghost danger-text">트레일 삭제</button>
+          <button type="button" id="load-sample" class="ghost">예시 채우기</button>
+        </div>
+
+        <form id="rename-form" class="inline-form" hidden novalidate>
+          <label for="rename-title">트레일 이름 바꾸기</label>
+          <div class="row">
+            <input id="rename-title" class="grow" maxlength="80" autocomplete="off" />
+            <button type="submit" class="primary">저장</button>
+            <button type="button" id="rename-cancel" class="ghost">취소</button>
+          </div>
+          <p class="error" id="rename-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="empty-state" class="panel empty-state" hidden>
+        <svg class="empty-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+          <circle cx="48" cy="48" r="38" fill="none" stroke="#d8c9b2" stroke-width="2" stroke-dasharray="4 6" />
+          <path d="M30 60c0-12 8-22 20-22s20 8 20 18c0 8-6 14-14 14-7 0-12-5-12-11 0-5 4-9 9-9 4 0 7 3 7 7" fill="none" stroke="#a97544" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <h2>아직 트레일이 없어요</h2>
+        <p>첫 링크를 저장하면 이곳에 탐색 궤적이 그려집니다. 예시로 먼저 둘러봐도 좋아요.</p>
+        <div class="row center">
+          <button type="button" id="empty-new" class="primary">첫 트레일 만들기</button>
+          <button type="button" id="empty-sample" class="ghost">예시로 둘러보기</button>
+        </div>
+      </section>
+
+      <div id="workspace" hidden>
+        <section class="panel" aria-labelledby="add-heading">
+          <div class="panel-head">
+            <h2 id="add-heading">발견 추가</h2>
+            <span id="edit-badge" class="badge" hidden>수정 중</span>
+          </div>
+          <p class="hint">링크를 붙여 넣고, 왜 저장했는지 한 줄만 남겨 두세요.</p>
+          <form id="finding-form" novalidate>
+            <div class="field">
+              <label for="f-url">주소 (URL) <span class="req">필수</span></label>
+              <input id="f-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/article" aria-describedby="f-url-error" />
+              <p class="error" id="f-url-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="f-title">제목 <span class="optional">비우면 도메인으로 저장</span></label>
+              <input id="f-title" type="text" maxlength="160" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="f-note">한 줄 메모</label>
+              <textarea id="f-note" rows="2" maxlength="280" placeholder="이 링크에서 건진 것, 다음에 확인할 것"></textarea>
+              <p class="counter" id="note-count">0 / 280</p>
+            </div>
+            <fieldset class="tag-field">
+              <legend>태그</legend>
+              <div class="tag-options" id="tag-options"></div>
+            </fieldset>
+            <div class="field">
+              <label for="f-parent">어디서 이어졌나요?</label>
+              <select id="f-parent"></select>
+              <p class="error" id="f-parent-error" role="alert"></p>
+            </div>
+            <p class="error" id="form-error" role="alert"></p>
+            <div class="row">
+              <button type="submit" class="primary" id="add-finding">궤적에 추가</button>
+              <button type="button" class="ghost" id="cancel-edit" hidden>수정 취소</button>
+              <button type="button" class="ghost" id="move-up" hidden>앞으로 당기기</button>
+              <button type="button" class="ghost" id="move-down" hidden>뒤로 보내기</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="map-heading">
+          <div class="panel-head map-head">
+            <div>
+              <h2 id="map-heading">탐색 궤적</h2>
+              <p class="hint">위에서 아래로 시간 순서입니다. 번호 점을 끌어 순서를 바꿀 수 있어요.</p>
+            </div>
+          </div>
+          <div class="row export-row">
+            <button type="button" id="export-png" class="primary">PNG로 저장</button>
+            <button type="button" id="copy-md" class="ghost">Markdown 복사</button>
+            <button type="button" id="download-md" class="ghost">Markdown 저장</button>
+          </div>
+          <div class="map-wrap">
+            <svg id="trail-map" role="group" aria-labelledby="map-title map-desc"></svg>
+          </div>
+          <p id="map-empty" class="empty-inline" hidden>아직 발견이 없습니다. 위에서 첫 링크를 추가해 보세요.</p>
+          <p id="map-desc" class="hint map-desc">각 점은 저장한 발견이며, 선은 어디서 이어졌는지를 보여줍니다.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="findings-heading">
+          <div class="panel-head">
+            <h2 id="findings-heading">발견 목록</h2>
+            <span id="findings-count" class="count">0개</span>
+          </div>
+          <ol id="findings-list" class="finding-list"></ol>
+          <p id="findings-empty" class="empty-inline" hidden>목록이 비어 있어요. 위의 “발견 추가”에서 시작하세요.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="stats-heading">
+          <div class="panel-head">
+            <h2 id="stats-heading">이 트레일의 결산</h2>
+            <span id="stats-total" class="count">0개</span>
+          </div>
+          <div id="stats-tags" class="stats-tags"></div>
+          <h3 class="sub-head">도메인별 출처</h3>
+          <div id="stats-domains" class="stats-domains"></div>
+          <p id="stats-empty" class="empty-inline" hidden>발견을 추가하면 태그와 도메인 통계가 나타납니다.</p>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="search-heading">
+        <div class="panel-head">
+          <h2 id="search-heading">모든 트레일에서 찾기</h2>
+          <span id="search-count" class="count">0개</span>
+        </div>
+        <div class="field">
+          <label for="search-input">검색어</label>
+          <input id="search-input" type="search" placeholder="제목, 메모, 주소, 도메인" autocomplete="off" />
+        </div>
+        <div class="row">
+          <div class="field grow">
+            <label for="search-tag">태그</label>
+            <select id="search-tag"></select>
+          </div>
+          <div class="field grow">
+            <label for="search-trail">트레일</label>
+            <select id="search-trail"></select>
+          </div>
+          <button type="button" id="search-clear" class="ghost">조건 지우기</button>
+        </div>
+        <div id="search-results" class="search-results"></div>
+        <p id="search-empty" class="empty-inline" hidden>조건에 맞는 발견이 없어요.</p>
+      </section>
+
+      <footer class="site-footer">
+        <p>모든 기록은 이 브라우저(localStorage)에만 저장됩니다. 로그인도, 전송도 없어요.</p>
+      </footer>
+    </main>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <noscript><p class="wrap">이 앱을 쓰려면 자바스크립트를 켜 주세요.</p></noscript>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

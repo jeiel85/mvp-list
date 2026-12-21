@@ -1,15 +1,16 @@
 # MVP 목록
 
-hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-21 18:24 KST
+hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-22 06:18 KST
 
-- 앱 52개 (완성 49 · 실패 3) · 보관 4개
-- 실행 52회 · 코드 104,952줄 · 테스트 686개
+- 앱 53개 (완성 50 · 실패 3) · 보관 4개
+- 실행 53회 · 코드 108,209줄 · 테스트 686개
 - 보관하지 않은 앱은 마지막 작업 뒤 약 45일이 지나면 서버에서 정리되지만, 목록과 데모는 여기 계속 남습니다.
 - 키울 앱은 MVP 개발 봇에게 "보관해"라고 하면 따로 저장소(`jeiel85/mvp-<앱>`)가 생깁니다.
 - 완성된 앱은 데모가 GitHub Pages에서 바로 열립니다: https://jeiel85.github.io/mvp-list/
 
 | 날짜 | 앱 | 상태 | 작업 횟수 | 코드(줄) | 테스트 | 최근 작업: 된 것 / 남은 것 | 링크 |
 |---|---|---|---|---|---|---|---|
+| 2026-12-22 | [토끼굴 지도](#2026-12-22-rabbit-hole-trail) | 진행 중 (~2027-02-06 정리) | 1 | 3,257 | - | 7 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-22-rabbit-hole-trail/) |
 | 2026-12-21 | [해지 마감판](#2026-12-21_180312-cancel-by-board) | 진행 중 (~2027-02-05 정리) | 1 | 2,448 | 33 | 10 / 8 | [데모](https://jeiel85.github.io/mvp-list/2026-12-21_180312-cancel-by-board/) |
 | 2026-12-21 | [포즈 마네킹 스튜디오](#2026-12-21_120424-pose-mannequin-studio) | 진행 중 (~2027-02-05 정리) | 1 | 2,494 | 44 | 9 / 13 | [데모](https://jeiel85.github.io/mvp-list/2026-12-21_120424-pose-mannequin-studio/) |
 | 2026-12-21 | [색감 배합소](#2026-12-21-chroma-mix-drill) | 진행 중 (~2027-02-05 정리) | 1 | 2,068 | 13 | 7 / 5 | [데모](https://jeiel85.github.io/mvp-list/2026-12-21-chroma-mix-drill/) |
@@ -62,6 +63,46 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 | 2026-12-02 | [슬롭린트](#2026-12-02-slop-lint) | 실패 | 0 | 191 | - | 0 / 0 | - |
 | 2026-12-01 | [살림장부](#2026-12-01_231340-pocket-ledger) | 보관 | 1 | 1,794 | 18 | 9 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01_231340-pocket-ledger/) · [저장소](https://github.com/jeiel85/mvp-pocket-ledger) |
 | 2026-12-01 | [보표런](#2026-12-01-sight-reading-sprint) | 보관 | 2 | 2,112 | 14 | 3 / 0 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01-sight-reading-sprint/) · [저장소](https://github.com/jeiel85/mvp-sight-reading-sprint) |
+
+<a id="2026-12-22-rabbit-hole-trail"></a>
+## 토끼굴 지도 (`rabbit-hole-trail`)
+
+> 탐색 중 만난 링크와 메모를 하나의 탐색 궤적으로 쌓고, 출처 목록과 공유용 이미지로 내보내는 도구
+
+- **상태**: 진행 중
+- **누구를 위해**: 뉴스레터·유튜브·블로그 글을 쓰려고 자료를 뒤지는 프리랜서 작가와 1인 리서처
+- **수익 가설**: 제작자용 내보내기 팩(워터마크 없는 고해상도 PNG, 브랜드 헤더·테마, 무제한 트레일)을 1회 결제로 판다. 근거: 유튜버·뉴스레터 작가들은 '내가 내려간 토끼굴' 콘텐츠와 출처 카드를 꾸준히 공유하며, 이런 테마·템플릿 팩은 브라우저 도구에서 검증된 소액 결제 모델이다.
+- **출처**: Show HN: A web browser for going down rabbit holes (https://news.ycombinator.com/item?id=50975131)
+- **규모**: 파일 11개 · 코드 3,257줄 · 15 unit tests passed (node --test app/); browser smoke returned loadErrors=[] and clickErrors=[]; extended Playwright E2E (add/edit/validate/reorder via mouse drag/search/new trail/rename/delete/PNG download/Markdown download+copy/reload persistence/mobile+desktop overflow) all passed with no console or page errors
+
+**작업 이력**
+
+1. `2026-12-22` 트렌드에서 새로 만듦 — 완료
+
+**최근 작업에서 된 것**
+
+- 발견 빠른 추가: URL(필수·형식 검증), 제목(비우면 도메인), 한 줄 메모(280자 카운터), 태그 4종(질문·단서·막다른 길·금광), 부모 발견 연결
+- SVG 탐색 궤적 지도: 시간순 세로 배치, 부모-자식 연결선, 번호 점 드래그(마우스 전체/터치 번호 점)와 키보드 접근, 수정 모드의 앞으로/뒤로 이동 버튼
+- 여러 트레일을 localStorage에 저장, 생성·이름 변경·삭제, 활성 트레일별 태그 막대 통계와 도메인별 출처 집계
+- 공유용 PNG 내보내기(제목·요약·지도·날짜를 Canvas로 그림)와 메모·출처 링크·부모 연결이 포함된 Markdown 클립보드 복사 및 .md 다운로드
+- 모든 트레일과 발견을 아우르는 검색(제목·메모·주소·도메인), 태그·트레일 필터, 일치 부분 강조, 결과에서 해당 발견으로 바로 이동
+- 모바일 우선(375px) 반응형 UI, 실제 빈 상태 메시지, 입력 오류 한국어 안내, 접근성 레이블·aria-live 상태 알림, 예시 트레일 2개
+- 순수 함수 중심의 로직 분리(logic.js, layout.js)와 node:test 단위 테스트 15개, 브라우저 스모크 및 자체 Playwright E2E 검증
+
+**남은 것**
+
+- 계정·클라우드 동기화가 없어 기기 간 공유는 PNG/Markdown 파일로만 가능하고, JSON 백업/가져오기 기능은 없음
+- PNG 지도 안에서는 긴 제목 2줄·메모 1줄로 텍스트가 잘리며 전체 메모는 카드와 Markdown에만 남음
+- URL 메타데이터 자동 제목/미리보기 없음(오프라인 원칙), 되돌리기(undo) 없음
+- 유료 내보내기 팩(워터마크 없는 고해상도, 브랜드 헤더·테마 선택)과 결제 기능은 미구현이며 PNG 테마는 1종
+- 모바일에서 순서 변경은 번호 점을 잡아야 하고, 구형 브라우저·스크린리더 환경에서는 수정 모드의 이동 버튼을 써야 함
+- 대량 데이터 최적화 없음: 트레일 200개·트레이당 발견 1000개 상한으로만 읽음
+
+**다음에 할 일**
+
+- 제작자용 유료 내보내기 팩: 워터마크 없는 고해상도 PNG, 브랜드 헤더·테마 선택, 템플릿을 1회 결제로 판매
+- JSON 백업·가져오기와 공유용 묶음(지도 이미지+Markdown+출처 카드)으로 리서치 결과를 편집자·팀과 주고받게 하기
+- 뉴스레터·유튜브 대본용 Markdown 템플릿과 선택적 온라인 모드의 링크 메타데이터 가져오기, 문단별 출처 자동 정리 추가
 
 <a id="2026-12-21_180312-cancel-by-board"></a>
 ## 해지 마감판 (`cancel-by-board`)
