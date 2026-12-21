@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="무료체험과 구독이 결제되기 전에 해지 마감일과 할 일을 한눈에 보고, 캘린더 알림 파일과 해지 요청 문구를 만들어 주는 도구">
+  <title>해지 마감판 — 무료체험·구독 해지 마감 관리</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
+        <rect x="3" y="6" width="34" height="31" rx="7" fill="#fff8ea"/>
+        <rect x="3" y="6" width="34" height="10" rx="7" fill="#e8b04a"/>
+        <rect x="3" y="12" width="34" height="4" fill="#e8b04a"/>
+        <circle cx="13" cy="10" r="2" fill="#1d2433"/>
+        <circle cx="27" cy="10" r="2" fill="#1d2433"/>
+        <path d="M12 24.5l5.5 5.5L29 19" fill="none" stroke="#0f6b62" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h1>해지 마감판</h1>
+        <p class="tagline">결제되기 전에, 해지할 것만 모아 보는 마감판</p>
+      </div>
+    </div>
+    <button id="proBtn" class="btn btn-pro" type="button">Pro 잠금 해제</button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="stats" aria-label="결제 요약">
+    <div class="stat">
+      <span class="stat-label">예정 결제 합계</span>
+      <strong id="statUpcoming">0원</strong>
+      <span class="stat-sub" id="statUpcomingSub">예정된 결제가 없어요</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">연간 구독료</span>
+      <strong id="statYearly">0원</strong>
+      <span class="stat-sub" id="statYearlySub">결제 중인 구독이 없어요</span>
+    </div>
+    <div class="stat stat-next">
+      <span class="stat-label">가장 급한 마감</span>
+      <strong id="statNext">없음</strong>
+      <span class="stat-sub" id="statNextSub">구독을 추가하면 알려 드려요</span>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="화면 전환">
+    <button class="tab" type="button" role="tab" id="tab-dashboard" data-tab="dashboard" aria-selected="true" aria-controls="view-dashboard">대시보드</button>
+    <button class="tab" type="button" role="tab" id="tab-text" data-tab="text" aria-selected="false" aria-controls="view-text" tabindex="-1">해지 문구</button>
+    <button class="tab" type="button" role="tab" id="tab-archive" data-tab="archive" aria-selected="false" aria-controls="view-archive" tabindex="-1">보관함 <span id="archiveCount" class="count">0</span></button>
+  </nav>
+
+  <section id="view-dashboard" class="view" role="tabpanel" aria-labelledby="tab-dashboard" tabindex="0">
+    <div class="toolbar">
+      <button id="addBtn" class="btn btn-primary" type="button" aria-expanded="false" aria-controls="itemForm">+ 구독 추가</button>
+      <button id="sampleBtn" class="btn" type="button">샘플 불러오기</button>
+      <button id="icsBtn" class="btn" type="button">캘린더(.ics) 내보내기</button>
+      <button id="printBtn" class="btn" type="button">체크리스트 인쇄</button>
+    </div>
+    <p id="limitNote" class="note limit-note"></p>
+
+    <form id="itemForm" class="card form" novalidate hidden>
+      <h2 id="formTitle">구독 추가</h2>
+      <div id="formErrors" class="form-errors" role="alert" hidden></div>
+      <div class="field-grid">
+        <div class="field field-full">
+          <label for="nameInput">서비스 이름 <span class="req">*</span></label>
+          <input id="nameInput" name="name" type="text" maxlength="60" autocomplete="off" placeholder="예: 구름 노트" aria-describedby="err-name">
+          <p class="field-error" id="err-name" data-error="name"></p>
+        </div>
+        <div class="field">
+          <label for="cycleInput">결제 주기 <span class="req">*</span></label>
+          <select id="cycleInput" name="cycle" aria-describedby="err-cycle">
+            <option value="trial">무료체험 (체험 후 1회 결제)</option>
+            <option value="monthly" selected>매월 구독</option>
+            <option value="yearly">매년 구독</option>
+          </select>
+          <p class="field-error" id="err-cycle" data-error="cycle"></p>
+        </div>
+        <div class="field">
+          <label for="priceInput">결제 금액(원) <span class="req">*</span></label>
+          <input id="priceInput" name="price" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 9900" aria-describedby="err-price">
+          <p class="field-error" id="err-price" data-error="price"></p>
+        </div>
+        <div class="field">
+          <label for="chargeAtInput">결제(체험 종료) 날짜·시간 <span class="req">*</span></label>
+          <input id="chargeAtInput" name="chargeAt" type="datetime-local" aria-describedby="err-chargeAt">
+          <p class="field-error" id="err-chargeAt" data-error="chargeAt"></p>
+        </div>
+        <div class="field">
+          <label for="leadInput">미리 알림 <span class="req">*</span></label>
+          <select id="leadInput" name="leadMinutes" aria-describedby="err-leadMinutes"></select>
+          <p class="field-error" id="err-leadMinutes" data-error="leadMinutes"></p>
+        </div>
+        <div class="field">
+          <label for="emailInput">계정 이메일 <span class="opt">(선택)</span></label>
+          <input id="emailInput" name="email" type="email" inputmode="email" autocomplete="off" placeholder="me@example.com" aria-describedby="err-email">
+          <p class="field-error" id="err-email" data-error="email"></p>
+        </div>
+        <div class="field">
+          <label for="cancelUrlInput">해지 페이지 주소 <span class="opt">(선택)</span></label>
+          <input id="cancelUrlInput" name="cancelUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://" aria-describedby="err-cancelUrl">
+          <p class="field-error" id="err-cancelUrl" data-error="cancelUrl"></p>
+        </div>
+        <div class="field field-full">
+          <label for="checklistInput">해지 체크리스트 <span class="opt">(한 줄에 하나씩)</span></label>
+          <textarea id="checklistInput" name="checklistText" rows="5"></textarea>
+          <p class="field-error" id="err-checklistText" data-error="checklistText"></p>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="submitBtn">추가하기</button>
+        <button type="button" class="btn" id="cancelFormBtn">취소</button>
+      </div>
+    </form>
+
+    <div id="itemList" class="list"></div>
+  </section>
+
+  <section id="view-text" class="view" role="tabpanel" aria-labelledby="tab-text" tabindex="0" hidden>
+    <div class="card">
+      <h2>해지 요청 문구 만들기</h2>
+      <p class="note">서비스에 보낼 해지 요청 문구를 만들어 드려요. 빈 칸은 자리표시자로 남으니 채운 뒤 복사해 붙여넣으세요.</p>
+      <div class="field field-full" id="textPickerWrap" hidden>
+        <label for="textPicker">대시보드 구독에서 불러오기</label>
+        <select id="textPicker"></select>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="textService">서비스 이름</label>
+          <input id="textService" type="text" maxlength="60" autocomplete="off" placeholder="예: 구름 노트" aria-describedby="err-textService">
+          <p class="field-error" id="err-textService" data-error="textService"></p>
+        </div>
+        <div class="field">
+          <label for="textEmail">계정 이메일</label>
+          <input id="textEmail" type="email" inputmode="email" autocomplete="off" placeholder="me@example.com" aria-describedby="err-textEmail">
+          <p class="field-error" id="err-textEmail" data-error="textEmail"></p>
+        </div>
+        <div class="field">
+          <label for="textAccount">아이디 <span class="opt">(선택)</span></label>
+          <input id="textAccount" type="text" maxlength="40" autocomplete="off" placeholder="예: gureum01">
+        </div>
+        <div class="field">
+          <label for="textPlan">요금제 <span class="opt">(선택)</span></label>
+          <input id="textPlan" type="text" maxlength="40" autocomplete="off" placeholder="예: 매월 구독">
+        </div>
+        <div class="field">
+          <label for="textDate">요청일</label>
+          <input id="textDate" type="date">
+        </div>
+        <div class="field">
+          <label for="textChargeDate">결제 예정일</label>
+          <input id="textChargeDate" type="date">
+        </div>
+        <div class="field">
+          <label for="textPrice">결제 예정 금액</label>
+          <input id="textPrice" type="text" maxlength="30" autocomplete="off" placeholder="예: 9,900원">
+        </div>
+        <div class="field field-full">
+          <label for="textExtra">추가로 요청할 내용 <span class="opt">(선택)</span></label>
+          <input id="textExtra" type="text" maxlength="160" autocomplete="off" placeholder="예: 등록된 카드 정보도 삭제해 주세요.">
+        </div>
+        <div class="field field-full">
+          <label for="cancelText">완성된 문구 <span class="opt">(직접 고쳐도 돼요)</span></label>
+          <textarea id="cancelText" rows="15" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button id="copyTextBtn" class="btn btn-primary" type="button">문구 복사</button>
+        <button id="resetTextBtn" class="btn" type="button">입력 비우기</button>
+      </div>
+      <p id="textMsg" class="note" role="status"></p>
+    </div>
+  </section>
+
+  <section id="view-archive" class="view" role="tabpanel" aria-labelledby="tab-archive" tabindex="0" hidden>
+    <div class="card">
+      <h2>해지 완료 보관함</h2>
+      <p class="note">해지 완료로 표시한 구독이 처리 시각과 함께 보관돼요. 실수로 표시했다면 되살릴 수 있어요.</p>
+      <div id="archiveList" class="list"></div>
+    </div>
+  </section>
+
+  <section class="card data" aria-labelledby="dataTitle">
+    <h2 id="dataTitle">백업과 복원</h2>
+    <p class="note">모든 기록은 이 브라우저에만 저장돼요. 기기를 바꾸거나 기록을 지우기 전에 백업 파일로 저장해 두세요. 백업을 가져오면 현재 목록은 백업 내용으로 바뀌어요.</p>
+    <div class="toolbar">
+      <button id="backupBtn" class="btn" type="button">백업 파일 저장</button>
+      <label class="btn file-btn" for="restoreInput">백업 파일 가져오기</label>
+      <input id="restoreInput" class="visually-hidden" type="file" accept=".json,application/json">
+    </div>
+    <p id="dataMsg" class="note" role="status"></p>
+    <button id="resetProBtn" class="btn btn-ghost" type="button" hidden>Pro 잠금 되돌리기 (무료판으로 보기)</button>
+  </section>
+
+  <footer class="site-footer">
+    <p>해지 마감판 · 기록은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않아요.</p>
+  </footer>
+</main>
+
+<dialog id="proDialog" class="dialog" aria-labelledby="proTitle">
+  <h2 id="proTitle" tabindex="-1">해지 마감판 Pro 열기</h2>
+  <p id="proReason" class="note"></p>
+  <ul class="pro-list">
+    <li>구독·무료체험 <strong>무제한</strong> 등록 (무료판은 3개까지)</li>
+    <li><strong>캘린더(.ics)</strong> 파일 내보내기 — 결제일과 미리 알림 포함</li>
+    <li><strong>인쇄용 해지 체크리스트</strong> 미리보기와 인쇄</li>
+  </ul>
+  <p class="note">이 화면은 결제 없이 동작하는 체험용 잠금 해제예요. 실제 결제는 이루어지지 않고, 이 브라우저에만 기억돼요.</p>
+  <div class="form-actions">
+    <button id="unlockBtn" class="btn btn-primary" type="button">체험판으로 잠금 해제</button>
+    <button id="proCloseBtn" class="btn" type="button">닫기</button>
+  </div>
+</dialog>
+
+<dialog id="printDialog" class="dialog dialog-wide" aria-labelledby="printTitle">
+  <h2 id="printTitle" tabindex="-1">인쇄용 체크리스트 미리보기</h2>
+  <div id="printPreview" class="print-preview"></div>
+  <div class="form-actions">
+    <button id="doPrintBtn" class="btn btn-primary" type="button">인쇄하기</button>
+    <button id="printCloseBtn" class="btn" type="button">닫기</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="printSheet" class="print-sheet" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
