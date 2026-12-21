@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e8">
+  <meta name="description" content="관절을 드래그해서 인체 마네킹 포즈를 만들고 투명 PNG·SVG로 내려받는 무료 포즈 참고 도구">
+  <title>포즈 마네킹 스튜디오 – 드래그로 만드는 인체 포즈 참고 이미지</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d9603c'/%3E%3Ccircle cx='16' cy='8' r='3.6' fill='%23fff6ea'/%3E%3Cpath d='M16 12v9M16 14l-6 4M16 14l6 4M16 21l-4 6M16 21l4 6' stroke='%23fff6ea' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#stage">포즈 편집 화면으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40" focusable="false">
+          <rect width="40" height="40" rx="11" fill="#d9603c"/>
+          <circle cx="20" cy="10" r="4.4" fill="#fff6ea"/>
+          <path d="M20 15v11M20 18l-7.5 5M20 18l7.5 5M20 26l-5 8M20 26l5 8" fill="none" stroke="#fff6ea" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div>
+        <h1>포즈 마네킹 스튜디오</h1>
+        <p class="tagline">관절을 드래그해 인체 포즈 참고 이미지를 만들고, 투명 PNG·SVG로 내려받으세요.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="col-main">
+      <section class="panel stage-panel" id="stagePanel" aria-labelledby="stageTitle">
+        <div class="panel-head">
+          <h2 id="stageTitle">작업 화면</h2>
+          <label class="switch" for="onionToggle">
+            <input type="checkbox" id="onionToggle" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-label">이전 자세 고스트</span>
+          </label>
+        </div>
+        <div id="stage" class="stage" tabindex="-1"></div>
+        <p class="hint" id="stageHelp">
+          몸의 동그란 조절점을 드래그하면 손·발·무릎·머리·허리가 따라 움직여요.
+          조절점을 고른 뒤 <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> 키로 미세 조정할 수 있습니다.
+          고스트를 켜 두면 직전 자세가 청록색 실루엣으로 겹쳐 보여 실루엣을 비교하기 좋아요.
+        </p>
+      </section>
+
+      <section class="panel actions-panel" id="actionsPanel" aria-label="자세 도구">
+        <div class="actions-row">
+          <button type="button" class="btn" id="undoBtn" disabled>되돌리기</button>
+          <button type="button" class="btn" id="redoBtn" disabled>다시 실행</button>
+          <button type="button" class="btn" id="neutralBtn">중립 자세</button>
+          <button type="button" class="btn" id="mirrorBtn">좌우 반전</button>
+        </div>
+      </section>
+
+      <section class="panel" id="proportionsPanel" aria-labelledby="propTitle">
+        <div class="panel-head">
+          <h2 id="propTitle">체형 비율</h2>
+          <button type="button" class="btn btn-small btn-text" id="resetPropsBtn">비율 초기화</button>
+        </div>
+        <div class="sliders" id="proportionSliders"></div>
+      </section>
+    </div>
+
+    <div class="col-side">
+      <section class="panel" id="presetsPanel" aria-labelledby="presetsTitle">
+        <div class="panel-head">
+          <h2 id="presetsTitle">기본 포즈</h2>
+          <span class="count" id="presetCount"></span>
+        </div>
+        <div class="preset-grid" id="presetGrid"></div>
+      </section>
+
+      <section class="panel" id="savedPanel" aria-labelledby="savedTitle">
+        <div class="panel-head">
+          <h2 id="savedTitle">내 포즈 보관함</h2>
+          <span class="count" id="savedCount"></span>
+        </div>
+        <form id="saveForm" class="save-form" novalidate>
+          <label for="poseName">자세 이름</label>
+          <div class="save-row">
+            <input id="poseName" name="poseName" type="text" maxlength="24" placeholder="예: 앉아서 책 읽기"
+              autocomplete="off" enterkeyhint="done" aria-describedby="saveHint saveError">
+            <button type="submit" class="btn btn-primary" id="saveBtn">자세 저장</button>
+          </div>
+          <p class="field-hint" id="saveHint">현재 자세와 체형 비율이 이 브라우저에만 저장됩니다.</p>
+          <p class="field-error" id="saveError" role="alert" hidden></p>
+        </form>
+        <div id="savedList" class="saved-list"></div>
+      </section>
+
+      <section class="panel" id="exportPanel" aria-labelledby="exportTitle">
+        <div class="panel-head">
+          <h2 id="exportTitle">내려받기</h2>
+        </div>
+        <div class="field">
+          <label for="pngScale">PNG 해상도</label>
+          <select id="pngScale">
+            <option value="1">600 × 800 (1배)</option>
+            <option value="2" selected>1200 × 1600 (2배)</option>
+            <option value="3">1800 × 2400 (3배)</option>
+          </select>
+        </div>
+        <div class="export-row">
+          <button type="button" class="btn btn-primary" id="exportPngBtn">PNG 내려받기</button>
+          <button type="button" class="btn" id="exportSvgBtn">SVG 내려받기</button>
+        </div>
+        <p class="field-hint">배경이 투명한 파일로 저장됩니다. 고스트와 조절점은 포함되지 않아요.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    모든 작업은 이 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./main.mjs"></script>
+</body>
+</html>
