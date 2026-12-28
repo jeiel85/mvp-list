@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="LTE 하향링크 자원 격자를 칠하고 QAM 성상도와 OFDM 파형·스펙트럼을 눈으로 확인하는 오프라인 학습 도구">
+  <title>셀룰러 프레임 실험실 · LTE 자원 격자와 OFDM</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">LTE 하향링크 · 물리계층 실험 노트</p>
+      <h1>셀룰러 프레임 실험실</h1>
+      <p class="lede">10 ms 무선 프레임의 자원 격자를 직접 칠하고, QAM 성상과 OFDM 파형·스펙트럼이 어떻게 바뀌는지 눈으로 확인하세요.</p>
+      <ul class="quick-facts" aria-label="이 실험실의 기준">
+        <li>5 MHz · 25 RB · 300 부반송파</li>
+        <li>서브프레임 1 ms = 14 OFDM 심볼</li>
+        <li>1칸 = 12 RE</li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="card" aria-labelledby="grid-title">
+      <div class="card-head">
+        <h2 id="grid-title"><span class="step">1</span> 자원 격자 칠하기</h2>
+        <p class="hint">가로는 OFDM 심볼(0~13), 세로는 RB(0~24)입니다. 한 칸은 1 RB(12 부반송파) × 1 심볼 = 12 RE입니다.</p>
+      </div>
+
+      <div class="toolbar" role="group" aria-label="서브프레임 선택">
+        <span class="toolbar-label" id="subframe-label">서브프레임</span>
+        <div id="subframe-tabs" class="chip-row" role="group" aria-labelledby="subframe-label"></div>
+      </div>
+
+      <div class="toolbar" role="group" aria-label="칠할 채널 선택">
+        <span class="toolbar-label" id="channel-label">붓</span>
+        <div id="channel-palette" class="chip-row" role="group" aria-labelledby="channel-label"></div>
+      </div>
+      <p id="channel-desc" class="callout"></p>
+
+      <div class="grid-wrap">
+        <canvas id="grid-canvas" width="360" height="600" tabindex="0" role="application" aria-roledescription="자원 격자 편집기" aria-label="LTE 자원 격자. 화살표 키로 칸을 옮기고 Enter 또는 Space로 칠합니다." aria-describedby="grid-help"></canvas>
+      </div>
+      <p id="cursor-info" class="hint mono" aria-live="off"></p>
+      <p id="grid-help" class="hint">격자를 누르거나 드래그해 칠합니다. 키보드는 격자를 클릭한 뒤 화살표로 칸을 옮기고 Enter 또는 Space로 칠하세요. 같은 칸을 다시 칠하면 덮어씁니다.</p>
+      <p id="grid-status" class="sr-only" aria-live="polite"></p>
+
+      <div class="toolbar presets" role="group" aria-label="프리셋과 편집">
+        <span class="toolbar-label" id="preset-label">프리셋</span>
+        <div id="preset-row" class="chip-row" role="group" aria-labelledby="preset-label"></div>
+      </div>
+      <p id="preset-desc" class="hint" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="inspect-title">
+      <div class="card-head">
+        <h2 id="inspect-title">격자 인스펙터</h2>
+        <p class="hint">지금 보고 있는 서브프레임과 10 ms 프레임 전체의 자원 요소 사용량입니다.</p>
+      </div>
+      <div id="inspector" class="inspector"></div>
+    </section>
+
+    <section class="card" aria-labelledby="keep-title">
+      <div class="card-head">
+        <h2 id="keep-title">보관 · PNG 내보내기</h2>
+        <p class="hint">저장한 격자는 이 브라우저의 localStorage에만 남습니다.</p>
+      </div>
+      <form id="save-form" class="save-form" novalidate>
+        <label for="save-name">저장 이름</label>
+        <div class="save-row">
+          <input id="save-name" name="save-name" type="text" maxlength="24" placeholder="예: PBCH 연습" autocomplete="off" aria-describedby="save-msg">
+          <button id="save-btn" type="submit" class="btn primary">저장</button>
+        </div>
+        <p id="save-msg" class="msg" role="status" aria-live="polite"></p>
+      </form>
+      <ul id="saved-list" class="saved-list" aria-label="저장한 격자"></ul>
+      <p id="saved-empty" class="empty">저장한 격자가 아직 없습니다. 이름을 적고 <strong>저장</strong>을 누르면 여기에 쌓입니다.</p>
+      <div class="export-row">
+        <button id="export-btn" type="button" class="btn">PNG로 내보내기</button>
+        <span class="hint">10개 서브프레임 전체와 범례·활용률을 한 장의 PNG로 저장합니다.</span>
+      </div>
+      <p id="export-msg" class="msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="mod-title">
+      <div class="card-head">
+        <h2 id="mod-title"><span class="step">2</span> 변조 탐색기</h2>
+        <p class="hint">비트가 I/Q 평면의 어느 점이 되는지 확인합니다. 변조 방식을 바꾸면 성상도와 OFDM 파형도 함께 바뀝니다.</p>
+      </div>
+      <div class="toolbar" role="group" aria-label="변조 방식 선택">
+        <span class="toolbar-label" id="mod-label">변조</span>
+        <div id="mod-row" class="chip-row" role="group" aria-labelledby="mod-label"></div>
+      </div>
+      <p id="mod-desc" class="callout"></p>
+      <div class="split">
+        <div class="panel">
+          <h3>성상도</h3>
+          <canvas id="constellation-canvas" width="300" height="300" aria-label="선택한 변조의 I/Q 성상도"></canvas>
+          <p class="hint">점을 누르면 그 심볼의 비트열이 입력창에 들어갑니다. 점선 원은 평균 전력 1을 나타냅니다.</p>
+        </div>
+        <div class="panel">
+          <h3>비트 → 심볼</h3>
+          <label for="bits-input" id="bits-label">비트열</label>
+          <input id="bits-input" type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" placeholder="00" aria-describedby="bits-msg bits-result">
+          <p id="bits-msg" class="msg" role="status" aria-live="polite"></p>
+          <div id="bits-result" class="result-box" aria-live="polite"></div>
+          <h3>전체 사상표</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="비트-심볼 사상표">
+            <table id="mapping-table">
+              <thead><tr><th scope="col">#</th><th scope="col">비트</th><th scope="col">I</th><th scope="col">Q</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="ofdm-title">
+      <div class="card-head">
+        <h2 id="ofdm-title"><span class="step">3</span> OFDM 파형 · 스펙트럼</h2>
+        <p class="hint">지금 격자에서 고른 OFDM 심볼(열)에 실린 자원을 512점 IFFT로 합성한 결과입니다. 스펙트럼 막대 색은 칠한 채널을 그대로 따릅니다.</p>
+      </div>
+      <div class="toolbar slider-row">
+        <label class="toolbar-label" for="ofdm-symbol">OFDM 심볼</label>
+        <input id="ofdm-symbol" type="range" min="0" max="13" step="1" value="0" aria-describedby="ofdm-summary">
+        <output id="ofdm-symbol-out" for="ofdm-symbol" class="mono">0</output>
+      </div>
+      <div id="ofdm-summary" class="chips"></div>
+      <div class="panel">
+        <h3>시간 영역 파형 (I 성분)</h3>
+        <canvas id="wave-canvas" class="chart" aria-label="OFDM 시간 영역 파형"></canvas>
+      </div>
+      <div class="panel">
+        <h3>주파수 영역 스펙트럼 (300 부반송파)</h3>
+        <canvas id="spectrum-canvas" class="chart" aria-label="OFDM 주파수 영역 스펙트럼"></canvas>
+      </div>
+      <div id="spectrum-legend" class="legend" aria-label="스펙트럼 채널 범례"></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>모든 계산은 이 브라우저 안에서만 이루어집니다. 로그인·추적·네트워크 호출은 없습니다.</p>
+  </footer>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

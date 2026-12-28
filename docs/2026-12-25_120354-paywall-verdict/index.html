@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A/B 테스트 숫자로 페이월 요금제를 배포할지, 더 기다릴지, 되돌릴지 근거와 함께 판정하는 무료 도구.">
+  <meta name="color-scheme" content="light">
+  <title>페이월 판정소 — A/B 테스트 배포·유지·롤백 판정</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317202b'/%3E%3Cpath d='M8 21h16M16 8v13M11 11h10M11 11l-3 6a3.5 3.5 0 0 0 6 0zM21 11l-3 6a3.5 3.5 0 0 0 6 0z' fill='none' stroke='%23f6c453' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" width="36" height="36" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="#17202b"/>
+        <path d="M8 21h16M16 8v13M11 11h10M11 11l-3 6a3.5 3.5 0 0 0 6 0zM21 11l-3 6a3.5 3.5 0 0 0 6 0z" fill="none" stroke="#f6c453" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h1>페이월 판정소</h1>
+        <p class="tagline">A/B 숫자로 배포·유지·되돌리기를 판정합니다</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="화면 이동">
+      <button type="button" role="tab" id="tab-verdict" aria-controls="view-verdict" aria-selected="true" data-view="verdict">판정</button>
+      <button type="button" role="tab" id="tab-planner" aria-controls="view-planner" aria-selected="false" tabindex="-1" data-view="planner">사전 기획</button>
+      <button type="button" role="tab" id="tab-history" aria-controls="view-history" aria-selected="false" tabindex="-1" data-view="history">기록 <span class="count" id="tab-history-count" hidden></span></button>
+      <button type="button" role="tab" id="tab-studio" aria-controls="view-studio" aria-selected="false" tabindex="-1" data-view="studio">스튜디오</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ── 판정 ─────────────────────────────────────────────── -->
+    <section id="view-verdict" class="view" role="tabpanel" aria-labelledby="tab-verdict" tabindex="0">
+      <p class="lead">A는 지금 요금제, B는 새 요금제예요. 방문자·전환·결제 금액을 넣으면 <strong>방문자 1명당 기대 매출</strong>을 기준으로 배포·유지·되돌리기를 판정합니다.</p>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>실험 숫자 입력</h2>
+          <div class="mode-field">
+            <label for="mode">실험 유형</label>
+            <select id="mode" name="mode">
+              <option value="visitors">방문자 → 결제</option>
+              <option value="trials">체험 → 유료 전환</option>
+            </select>
+          </div>
+        </div>
+        <p class="meta-line" id="mode-hint">방문자 중 몇 명이 결제했는지 입력하는 모드예요.</p>
+
+        <form id="exp-form" novalidate autocomplete="off">
+          <div class="grid-2">
+            <fieldset class="variant variant-a">
+              <legend><span class="dot dot-a" aria-hidden="true">A</span> 현재 요금제</legend>
+              <div class="field">
+                <label for="aVisitors" data-count="visitors">방문자 수</label>
+                <input id="aVisitors" name="aVisitors" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1240" aria-describedby="aVisitors-err">
+                <p class="err" id="aVisitors-err" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="aConversions" data-count="conversions">결제 수</label>
+                <input id="aConversions" name="aConversions" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 47" aria-describedby="aConversions-err">
+                <p class="err" id="aConversions-err" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="aPrice">결제 금액 (원)</label>
+                <input id="aPrice" name="aPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 5900" aria-describedby="aPrice-err aPrice-help">
+                <p class="help" id="aPrice-help">전환 1건당 받는 금액</p>
+                <p class="err" id="aPrice-err" role="alert"></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="variant variant-b">
+              <legend><span class="dot dot-b" aria-hidden="true">B</span> 새 요금제</legend>
+              <div class="field">
+                <label for="bVisitors" data-count="visitors">방문자 수</label>
+                <input id="bVisitors" name="bVisitors" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1215" aria-describedby="bVisitors-err">
+                <p class="err" id="bVisitors-err" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="bConversions" data-count="conversions">결제 수</label>
+                <input id="bConversions" name="bConversions" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 66" aria-describedby="bConversions-err">
+                <p class="err" id="bConversions-err" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="bPrice">결제 금액 (원)</label>
+                <input id="bPrice" name="bPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 6900" aria-describedby="bPrice-err">
+                <p class="err" id="bPrice-err" role="alert"></p>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="field">
+            <label for="dailyVisitors">하루 평균 전체 방문자 수 (A+B 합계)</label>
+            <input id="dailyVisitors" name="dailyVisitors" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 300" aria-describedby="dailyVisitors-help dailyVisitors-err">
+            <p class="help" id="dailyVisitors-help">기다리는 비용과 되돌리기 위험을 계산할 때 씁니다.</p>
+            <p class="err" id="dailyVisitors-err" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="note">메모 (선택)</label>
+            <input id="note" name="note" type="text" maxlength="120" placeholder="예: 월 5,900원 vs 연 69,000원">
+          </div>
+
+          <p class="err form-err" id="form-err" role="alert"></p>
+          <div class="actions">
+            <button type="submit" class="btn primary" id="btn-judge">판정하기</button>
+            <button type="button" class="btn" id="btn-sample">예시 채우기</button>
+            <button type="button" class="btn ghost" id="btn-reset">비우기</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card result" id="result-card" aria-labelledby="result-title">
+        <h2 id="result-title" class="sr-only">판정 결과</h2>
+
+        <div id="result-empty" class="empty">
+          <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+            <rect x="6" y="8" width="36" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M14 30l6-7 5 4 8-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p><strong>아직 판정 결과가 없어요.</strong></p>
+          <p>위에 두 요금제의 숫자를 입력하고 <em>판정하기</em>를 누르면 배포·유지·되돌리기와 그 이유를 보여 드려요.</p>
+        </div>
+
+        <div id="result-body" tabindex="-1" hidden>
+          <div class="verdict-row">
+            <span class="badge" id="verdict-badge">유지</span>
+            <div>
+              <p class="verdict-en" id="verdict-en">HOLD</p>
+              <p class="verdict-summary" id="verdict-summary"></p>
+            </div>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi">
+              <span class="kpi-label">B가 A를 이길 확률</span>
+              <strong id="r-prob">–</strong>
+              <span class="kpi-sub" id="r-prob-sub"></span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">1,000명당 기대 매출 변화</span>
+              <strong id="r-lift">–</strong>
+              <span class="kpi-sub" id="r-lift-sub"></span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">p-value</span>
+              <strong id="r-p">–</strong>
+              <span class="kpi-sub" id="r-p-sub"></span>
+            </div>
+          </div>
+
+          <p class="reason" id="r-reason"></p>
+          <p class="guidance" id="r-guidance"></p>
+
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">요금제 A와 B의 지표 비교</caption>
+              <thead>
+                <tr><th scope="col">지표</th><th scope="col">A 현재</th><th scope="col">B 새 안</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">전환율</th><td id="t-a-rate">–</td><td id="t-b-rate">–</td></tr>
+                <tr><th scope="row">방문자 1명당 매출</th><td id="t-a-rpv">–</td><td id="t-b-rpv">–</td></tr>
+                <tr><th scope="row">1,000명당 매출</th><td id="t-a-rp1000">–</td><td id="t-b-rp1000">–</td></tr>
+                <tr class="diff-row"><th scope="row">차이 (B − A)</th><td colspan="2" id="t-diff">–</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="waiting" aria-labelledby="waiting-title">
+            <h3 id="waiting-title">기다리는 비용 &amp; 되돌리기 위험</h3>
+            <div class="grid-2">
+              <div class="mini">
+                <h4>지금 유지(HOLD)하면</h4>
+                <strong id="w-perday">–</strong>
+                <span class="mini-sub">하루 기준</span>
+                <p id="w-perday-note"></p>
+              </div>
+              <div class="mini warn">
+                <h4>B를 되돌리면</h4>
+                <strong id="w-rollback">–</strong>
+                <span class="mini-sub">한 달(30일) 최대 손실</span>
+                <p id="w-rollback-note"></p>
+              </div>
+            </div>
+          </div>
+
+          <p class="saved-note" id="r-saved"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 사전 기획 ─────────────────────────────────────────── -->
+    <section id="view-planner" class="view" role="tabpanel" aria-labelledby="tab-planner" tabindex="0" hidden>
+      <p class="lead">실험을 시작하기 전에 <strong>얼마나 오래 모아야 판정할 수 있을지</strong> 계산해요. 통계적으로 유의미한 차이를 잡으려면 요금제당 몇 명이 필요한지 알려 드립니다.</p>
+
+      <div class="card">
+        <h2>표본·기간 계산</h2>
+        <form id="plan-form" novalidate autocomplete="off">
+          <div class="grid-2">
+            <div class="field">
+              <label for="baselineRate">기준 전환율 (%)</label>
+              <input id="baselineRate" name="baselineRate" type="text" inputmode="decimal" placeholder="예: 5" aria-describedby="baselineRate-help baselineRate-err">
+              <p class="help" id="baselineRate-help">현재 요금제 A의 방문자 대비 결제 비율</p>
+              <p class="err" id="baselineRate-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="mde">최소 감지 상승폭 (%)</label>
+              <input id="mde" name="mde" type="text" inputmode="decimal" placeholder="예: 20" aria-describedby="mde-help mde-err">
+              <p class="help" id="mde-help">B가 A보다 최소 몇 % 더 높아야 잡아낼지 (상대값)</p>
+              <p class="err" id="mde-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="dailyTrafficP">하루 방문자 수 (A+B 합계)</label>
+              <input id="dailyTrafficP" name="dailyTrafficP" type="text" inputmode="numeric" placeholder="예: 200" aria-describedby="dailyTrafficP-err">
+              <p class="err" id="dailyTrafficP-err" role="alert"></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="confidence">신뢰수준</label>
+                <select id="confidence" name="confidence" aria-describedby="confidence-err">
+                  <option value="0.95">95%</option>
+                  <option value="0.9">90%</option>
+                  <option value="0.99">99%</option>
+                </select>
+                <p class="err" id="confidence-err" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="power">검정력</label>
+                <select id="power" name="power" aria-describedby="power-err">
+                  <option value="0.8">80%</option>
+                  <option value="0.9">90%</option>
+                </select>
+                <p class="err" id="power-err" role="alert"></p>
+              </div>
+            </div>
+          </div>
+
+          <p class="err form-err" id="plan-form-err" role="alert"></p>
+          <div class="actions">
+            <button type="submit" class="btn primary" id="btn-plan">계획 계산하기</button>
+            <button type="button" class="btn" id="btn-plan-pull">현재 실험 수치 불러오기</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card result" id="planner-card" aria-labelledby="planner-title">
+        <h2 id="planner-title" class="sr-only">사전 기획 결과</h2>
+        <div id="planner-empty" class="empty">
+          <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+            <circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M24 15v10l6 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p><strong>아직 계산한 계획이 없어요.</strong></p>
+          <p>기준 전환율과 하루 방문자 수를 넣으면 요금제당 필요한 표본과 예상 기간을 알려 드려요.</p>
+        </div>
+        <div id="planner-body" tabindex="-1" hidden>
+          <p class="plan-summary" id="plan-summary"></p>
+          <div class="kpis">
+            <div class="kpi"><span class="kpi-label">요금제당 필요 표본</span><strong id="plan-n">–</strong><span class="kpi-sub" id="plan-n-sub"></span></div>
+            <div class="kpi"><span class="kpi-label">전체 필요 표본</span><strong id="plan-total">–</strong><span class="kpi-sub">A+B 합계</span></div>
+            <div class="kpi"><span class="kpi-label">예상 기간</span><strong id="plan-days">–</strong><span class="kpi-sub" id="plan-weeks"></span></div>
+          </div>
+          <p class="reason" id="plan-explain"></p>
+          <p class="guidance" id="plan-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 기록 ─────────────────────────────────────────────── -->
+    <section id="view-history" class="view" role="tabpanel" aria-labelledby="tab-history" tabindex="0" hidden>
+      <p class="lead">판정한 실험은 이 브라우저에 자동으로 쌓입니다. 메모를 붙이고 JSON·CSV로 내보내 스프레드시트나 노션에 옮겨 보세요.</p>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>실험 기록 <span class="count" id="history-count"></span></h2>
+        </div>
+        <div id="history-empty" class="empty">
+          <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+            <path d="M12 8h18l6 6v26H12z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M18 22h12M18 28h12M18 34h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <p><strong>저장된 기록이 없어요.</strong></p>
+          <p>‘판정’ 화면에서 실험 숫자를 입력하고 <em>판정하기</em>를 누르면 여기에 자동 저장됩니다.</p>
+        </div>
+
+        <div id="history-tools" hidden>
+          <div class="actions">
+            <button type="button" class="btn" id="btn-json">JSON 내보내기</button>
+            <button type="button" class="btn" id="btn-csv">CSV 내보내기</button>
+            <button type="button" class="btn ghost" id="btn-clear">전체 삭제</button>
+          </div>
+          <div class="confirm-row" id="clear-confirm" hidden>
+            <span>기록을 모두 지울까요? 되돌릴 수 없어요.</span>
+            <button type="button" class="btn danger" id="btn-clear-yes">정말 삭제</button>
+            <button type="button" class="btn" id="btn-clear-no">취소</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="history-list" class="history-list" aria-live="polite"></div>
+      <p class="saved-note" id="history-status" role="status"></p>
+    </section>
+
+    <!-- ── 스튜디오 팩 ──────────────────────────────────────── -->
+    <section id="view-studio" class="view" role="tabpanel" aria-labelledby="tab-studio" tabindex="0" hidden>
+      <p class="lead">판정 계산기, 기록, 사전 기획, JSON·CSV 내보내기는 계속 무료예요. 여러 실험을 동시에 굴리는 분을 위해 <strong>스튜디오 팩</strong>을 준비하고 있어요.</p>
+
+      <div class="card studio">
+        <div class="studio-head">
+          <div>
+            <p class="eyebrow">유료 · 1회 결제</p>
+            <h2>스튜디오 팩 <span class="lock" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </span><span class="sr-only">잠금 상태</span></h2>
+            <p class="studio-price">$12 <span>한 번 결제, 평생 사용</span></p>
+          </div>
+        </div>
+        <ul class="features">
+          <li class="locked">
+            <strong>시나리오 여러 개 저장</strong>
+            <span>가격대별 실험을 이름 붙여 나란히 보관</span>
+            <span class="tag">잠김</span>
+          </li>
+          <li class="locked">
+            <strong>나란히 비교</strong>
+            <span>두 실험의 승리 확률·매출 상승분을 한 화면에서 비교</span>
+            <span class="tag">잠김</span>
+          </li>
+          <li class="locked">
+            <strong>인쇄용 판정 카드</strong>
+            <span>회의·투자자 공유용 A4 판정 요약 템플릿</span>
+            <span class="tag">잠김</span>
+          </li>
+        </ul>
+        <p class="studio-note">결제는 외부 체크아웃 페이지에서 진행돼요. 이 페이지는 결제 정보를 받지 않습니다.</p>
+        <a class="btn primary" id="checkout-link" href="https://example.com/paywall-verdict/studio-pack" target="_blank" rel="noopener noreferrer">스튜디오 팩 구매하기 (외부 체크아웃)</a>
+        <p class="help">* 체크아웃 주소는 출시 전 실제 결제 링크로 교체해야 하는 자리표시자입니다.</p>
+      </div>
+
+      <div class="card">
+        <h2>무료로 계속 쓸 수 있는 것</h2>
+        <ul class="plain-list">
+          <li>방문자·전환·결제 금액을 넣는 A/B 판정 계산기</li>
+          <li>방문자 1명당 기대 매출 기준의 배포·유지·되돌리기 판정과 근거</li>
+          <li>필요 표본·기간 사전 기획 계산</li>
+          <li>기다리는 비용과 되돌리기 위험 패널</li>
+          <li>최근 실험 50개 기록, 메모, JSON·CSV 내보내기</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>모든 계산은 이 브라우저 안에서만 이루어지고, 기록은 이 기기의 localStorage에만 저장돼요. 서버 전송·로그인·추적은 없습니다.</p>
+    <p>판정은 입력한 숫자에 기반한 통계적 참고이며, 투자나 사업 결정의 최종 책임은 사용자에게 있어요.</p>
+  </footer>
+
+  <p class="sr-only" id="sr-status" role="status" aria-live="polite"></p>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

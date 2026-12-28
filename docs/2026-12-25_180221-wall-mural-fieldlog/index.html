@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="벽화 사진을 올려 패널별 작가·연도·메모를 남기고, 덧칠 전후를 겹쳐 보는 오프라인 현장기록.">
+  <title>벽화 현장기록 — 덧칠되기 전 벽면을 남기는 오프라인 노트</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <rect x="4" y="8" width="40" height="32" rx="4" fill="#f4ead8" stroke="#2b3440" stroke-width="2.5"/>
+        <path d="M8 32c6-10 10-10 15 0s10 8 17-6" fill="none" stroke="#3f8f7c" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="30" cy="17" r="5" fill="#f0a43a"/>
+        <path d="M12 15l5 7M17 15l-5 7" stroke="#d4584c" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1 id="app-title">벽화 현장기록</h1>
+        <p class="tagline">덧칠되기 전 벽면을 사진과 패널 기록으로 남기는 오프라인 노트</p>
+      </div>
+    </div>
+    <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+  </header>
+
+  <main id="main">
+    <!-- 홈: 새 벽면 기록 + 저장된 벽면 목록 -->
+    <section id="view-home" class="view" aria-labelledby="home-title">
+      <div class="hero">
+        <p class="eyebrow">현장 노트</p>
+        <h2 id="home-title">사진 한 장으로 시작하는 벽면 기록</h2>
+        <p class="hero-text">벽 사진 위에 패널 영역을 그리고 작가·연도·상태 메모를 붙입니다. 시간이 지난 사진을 더해 덧칠 전후를 슬라이더로 겹쳐 보고, PNG·JSON·인쇄 문서로 꺼내 보세요.</p>
+        <ol class="steps" aria-label="사용 순서">
+          <li><strong>사진 올리기</strong><span>벽면 사진을 고르면 브라우저 안에서만 저장됩니다.</span></li>
+          <li><strong>패널 그리기</strong><span>사진을 드래그해 영역을 만들고 내용을 적습니다.</span></li>
+          <li><strong>겹쳐 보기</strong><span>나중 사진을 더해 덧칠 전후를 비교하고 내보냅니다.</span></li>
+        </ol>
+      </div>
+
+      <form id="new-project-form" class="card form-card" novalidate aria-labelledby="new-project-title">
+        <h3 id="new-project-title">새 벽면 기록</h3>
+        <div class="field">
+          <label for="np-title">벽면 이름 <span class="req">필수</span></label>
+          <input id="np-title" name="title" type="text" maxlength="60" autocomplete="off" placeholder="예: ○○마을 골목 3번 벽" aria-describedby="np-title-error">
+          <p class="field-error" id="np-title-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="np-location">위치 <span class="opt">선택</span></label>
+          <input id="np-location" name="location" type="text" maxlength="80" autocomplete="off" placeholder="예: 부산 ○○구 ○○길 입구" aria-describedby="np-location-error">
+          <p class="field-error" id="np-location-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="np-note">벽면 메모 <span class="opt">선택</span></label>
+          <textarea id="np-note" name="note" rows="2" maxlength="300" placeholder="축제 이름, 관리 주체, 답사 메모 등" aria-describedby="np-note-error"></textarea>
+          <p class="field-error" id="np-note-error" hidden></p>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">벽면 기록 만들기</button>
+          <button type="button" id="btn-sample" class="btn ghost">예시 벽면 불러오기</button>
+        </div>
+      </form>
+
+      <section class="project-section" aria-labelledby="projects-title">
+        <div class="section-head">
+          <h3 id="projects-title">내 벽면 기록</h3>
+          <span id="project-count" class="muted"></span>
+        </div>
+        <div id="project-list" class="project-list"></div>
+      </section>
+    </section>
+
+    <!-- 벽면 작업실 -->
+    <section id="view-wall" class="view" aria-labelledby="wall-title" hidden>
+      <div class="wall-top">
+        <button type="button" id="btn-home" class="btn ghost small">← 벽면 목록</button>
+        <div class="wall-heading">
+          <h2 id="wall-title" tabindex="-1"></h2>
+          <p id="wall-meta" class="muted"></p>
+        </div>
+        <button type="button" id="btn-edit-wall" class="btn ghost small" aria-expanded="false" aria-controls="wall-edit-form">벽면 정보</button>
+      </div>
+
+      <form id="wall-edit-form" class="card form-card" novalidate hidden aria-label="벽면 정보 수정">
+        <div class="field">
+          <label for="we-title">벽면 이름 <span class="req">필수</span></label>
+          <input id="we-title" type="text" maxlength="60" autocomplete="off" aria-describedby="we-title-error">
+          <p class="field-error" id="we-title-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="we-location">위치</label>
+          <input id="we-location" type="text" maxlength="80" autocomplete="off" aria-describedby="we-location-error">
+          <p class="field-error" id="we-location-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="we-note">메모</label>
+          <textarea id="we-note" rows="2" maxlength="300" aria-describedby="we-note-error"></textarea>
+          <p class="field-error" id="we-note-error" hidden></p>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn primary small">저장</button>
+          <button type="button" id="btn-cancel-wall" class="btn ghost small">취소</button>
+          <button type="button" id="btn-delete-wall" class="btn ghost small danger">이 벽면 삭제</button>
+        </div>
+      </form>
+
+      <section class="card" aria-labelledby="photos-title">
+        <div class="section-head">
+          <h3 id="photos-title">사진 기록</h3>
+          <span id="photo-count" class="muted"></span>
+        </div>
+        <div id="photo-chips" class="chips" role="group" aria-label="사진 기록 선택"></div>
+        <div class="photo-actions">
+          <button type="button" id="btn-add-photo" class="btn primary small">+ 사진 추가</button>
+          <button type="button" id="btn-delete-photo" class="btn ghost small danger">현재 사진 삭제</button>
+        </div>
+        <label class="check" for="chk-copy-panels">
+          <input type="checkbox" id="chk-copy-panels" checked>
+          <span>새 사진에 이전 사진의 패널 영역·내용 복사</span>
+        </label>
+        <p class="field-error" id="photo-error" role="alert" hidden></p>
+        <div class="field compact">
+          <label for="photo-label-input">현재 사진 이름</label>
+          <input id="photo-label-input" type="text" maxlength="40" autocomplete="off" placeholder="예: 2024년 봄 첫 조사" aria-describedby="photo-label-error">
+          <p class="field-error" id="photo-label-error" hidden></p>
+        </div>
+        <p class="muted small">사진은 긴 변 1400px 이하 JPG로 바꿔 이 브라우저(localStorage)에만 저장합니다. 서버로 보내지 않습니다.</p>
+      </section>
+
+      <section class="card" aria-labelledby="stage-title">
+        <div class="section-head">
+          <h3 id="stage-title">패널 영역 그리기</h3>
+          <span id="stage-photo-label" class="muted"></span>
+        </div>
+        <p id="stage-help" class="hint">사진 위를 손가락이나 마우스로 <strong>드래그</strong>해 새 패널 영역을 만들고, 이미 그린 영역을 <strong>누르면</strong> 선택해 내용을 적을 수 있습니다. 빈 곳을 톡 누르면 선택이 풀립니다. 키보드만 쓴다면 <strong>영역 추가</strong> 버튼으로 기본 영역을 만들 수 있습니다.</p>
+        <div id="stage-wrap" class="stage-wrap">
+          <canvas id="stage-canvas" class="stage-canvas" role="img" aria-label="벽면 사진과 패널 영역" aria-describedby="stage-help" hidden></canvas>
+          <div id="stage-empty" class="empty">아직 사진이 없습니다. 위의 <strong>+ 사진 추가</strong>로 벽면 사진을 올려 주세요.</div>
+        </div>
+        <div class="stage-tools">
+          <span id="panel-count" class="muted"></span>
+          <div class="tool-buttons">
+            <button type="button" id="btn-add-panel" class="btn ghost small" disabled>영역 추가</button>
+            <button type="button" id="btn-delete-panel" class="btn ghost small danger" disabled>선택한 패널 삭제</button>
+          </div>
+        </div>
+        <p id="stage-hint" class="field-error" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section class="card" aria-labelledby="panels-title">
+        <div class="section-head">
+          <h3 id="panels-title">패널 기록</h3>
+          <span class="muted">작가·연도·상태 메모</span>
+        </div>
+        <div id="panel-list" class="panel-list"></div>
+        <form id="panel-form" class="panel-form" novalidate aria-label="선택한 패널 편집"></form>
+      </section>
+
+      <section class="card" aria-labelledby="compare-title">
+        <div class="section-head">
+          <h3 id="compare-title">시간 비교 — 덧칠 전과 후</h3>
+        </div>
+        <div id="compare-empty" class="empty">사진이 두 장 이상이면 여기서 덧칠 전후를 슬라이더로 겹쳐 볼 수 있습니다.</div>
+        <div id="compare-body" hidden>
+          <div class="compare-selects">
+            <div class="field compact">
+              <label for="cmp-a">이전 사진</label>
+              <select id="cmp-a"></select>
+            </div>
+            <div class="field compact">
+              <label for="cmp-b">이후 사진</label>
+              <select id="cmp-b"></select>
+            </div>
+          </div>
+          <div id="compare-wrap" class="compare-wrap">
+            <canvas id="compare-canvas" class="compare-canvas" role="img" aria-label="이전 사진과 이후 사진을 나눠 겹쳐 보여 주는 비교 화면"></canvas>
+          </div>
+          <label class="range-label" for="cmp-range">겹쳐 보기 위치 <span id="cmp-percent" class="muted"></span></label>
+          <input id="cmp-range" type="range" min="0" max="100" value="50" step="1">
+          <div class="compare-labels"><span id="cmp-a-label"></span><span id="cmp-b-label"></span></div>
+          <p class="muted small">왼쪽은 이전 사진, 오른쪽은 이후 사진입니다. 선을 좌우로 움직여 덧칠되기 전 모습을 확인하세요.</p>
+          <p id="compare-note" class="muted small"></p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="export-title">
+        <div class="section-head">
+          <h3 id="export-title">내보내기와 인쇄</h3>
+        </div>
+        <div class="export-actions">
+          <button type="button" id="btn-export-png" class="btn primary small">현재 사진 주석 PNG</button>
+          <button type="button" id="btn-export-json" class="btn small">JSON 백업</button>
+          <button type="button" id="btn-import-json" class="btn small">JSON 복원</button>
+          <button type="button" id="btn-print-view" class="btn small">인쇄용 문서 보기</button>
+        </div>
+        <p id="export-message" class="muted small" role="status" aria-live="polite">모든 파일은 이 브라우저 안에서 만들어지며 서버로 전송되지 않습니다.</p>
+      </section>
+    </section>
+
+    <!-- 인쇄용 문서 -->
+    <section id="view-print" class="view" aria-labelledby="print-title" hidden>
+      <div class="print-toolbar no-print">
+        <button type="button" id="btn-print-back" class="btn ghost small">← 기록으로 돌아가기</button>
+        <button type="button" id="btn-do-print" class="btn primary small">인쇄 / PDF로 저장</button>
+      </div>
+      <div id="print-sheet" class="print-sheet"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp" hidden>
+  <input type="file" id="backup-input" accept="application/json,.json" hidden>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="로그 수문은 기가바이트급 로그 파일을 업로드 없이 브라우저 안에서만 열어 시간대별 분포와 오류 줄을 빠르게 훑는 로컬 전용 도구입니다.">
+  <title>로그 수문 — 업로드 없는 로컬 로그 탐색기</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f2a2e'/%3E%3Cpath d='M7 11h18M7 16h9M16 16h9M7 21h18' stroke='%232dd4bf' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='14' y='12' width='4' height='13' rx='2' fill='%23fbbf24'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="#0f2a2e" stroke="#2dd4bf" stroke-width="2"/>
+          <path d="M9 13h22M9 20h11M24 20h7M9 27h22" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="18" y="14" width="5" height="18" rx="2.5" fill="#fbbf24"/>
+        </svg>
+        <div class="brand-text">
+          <h1>로그 수문</h1>
+          <p class="tagline">대용량 로그를 브라우저 안에서만 열어 훑는 로컬 탐색기</p>
+        </div>
+      </div>
+      <span class="privacy-badge" title="파일은 서버로 전송되지 않고 이 브라우저 메모리에서만 읽힙니다.">
+        <span class="dot" aria-hidden="true"></span>100% 로컬 · 업로드 없음
+      </span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="panel load-panel" aria-labelledby="loadTitle">
+      <h2 id="loadTitle" class="panel-title"><span class="step">1</span>로그 파일 열기</h2>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="group" aria-label="로그 파일을 이 영역에 끌어다 놓거나 파일 선택 버튼을 누르세요">
+        <svg class="drop-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path d="M24 8v20m0-20-7 7m7-7 7 7" fill="none" stroke="#5eead4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 28v6a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4v-6" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M16 24h16" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <p class="drop-main">로그 파일을 여기로 끌어다 놓으세요</p>
+        <p class="drop-sub">.log · .txt · .jsonl · .ndjson · .out — 파일은 이 브라우저 밖으로 나가지 않습니다</p>
+        <div class="drop-actions">
+          <button type="button" id="pickBtn" class="btn primary">파일 선택</button>
+          <button type="button" id="sampleBtn" class="btn">샘플 로그 보기</button>
+        </div>
+        <input type="file" id="fileInput" class="visually-hidden" tabindex="-1" aria-hidden="true" accept=".log,.txt,.jsonl,.ndjson,.out,.csv,text/*,application/json,application/x-ndjson">
+      </div>
+
+      <p id="loadStatus" class="status" role="status" aria-live="polite">아직 연 파일이 없습니다. 로그 파일을 고르거나 샘플로 먼저 둘러보세요.</p>
+
+      <div id="fileCard" class="file-card" hidden>
+        <dl class="file-meta">
+          <div><dt>파일</dt><dd id="fileName">—</dd></div>
+          <div><dt>크기</dt><dd id="fileSize">—</dd></div>
+          <div><dt>인덱싱</dt><dd id="indexedInfo">—</dd></div>
+        </dl>
+        <div class="format-row">
+          <label for="formatSelect">시간 형식</label>
+          <select id="formatSelect"></select>
+        </div>
+        <p id="formatHint" class="hint"></p>
+        <p id="loadWarning" class="notice warn" role="status" hidden></p>
+        <div class="file-actions">
+          <button type="button" id="clearBtn" class="btn small">파일 비우기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel filter-panel" aria-labelledby="filterTitle">
+      <div class="panel-head">
+        <h2 id="filterTitle" class="panel-title"><span class="step">2</span>걸러내기</h2>
+        <span id="matchSummary" class="summary" role="status" aria-live="polite">표시할 줄 없음</span>
+      </div>
+
+      <div class="filter-grid">
+        <div class="field search-field">
+          <label for="queryInput">검색어</label>
+          <input id="queryInput" type="text" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="500" placeholder="예: timeout, status=500, host=db">
+          <div class="search-opts">
+            <label class="check"><input type="checkbox" id="useRegex"> 정규식으로 찾기</label>
+            <label class="check"><input type="checkbox" id="caseSensitive"> 대소문자 구분</label>
+          </div>
+          <p id="queryError" class="field-error" role="alert" hidden></p>
+          <p id="timeError" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="levelSelect">로그 등급</label>
+          <select id="levelSelect"></select>
+        </div>
+
+        <div class="field">
+          <label for="fromInput">시작 시각 (UTC)</label>
+          <input id="fromInput" type="datetime-local" step="1">
+        </div>
+
+        <div class="field">
+          <label for="toInput">끝 시각 (UTC)</label>
+          <input id="toInput" type="datetime-local" step="1">
+        </div>
+
+        <div class="filter-actions">
+          <button type="button" id="resetBtn" class="btn">필터 초기화</button>
+        </div>
+      </div>
+
+      <div class="search-nav" role="group" aria-label="검색 일치 항목 이동">
+        <button type="button" id="prevBtn" class="btn small">◀ 이전 일치</button>
+        <span id="matchPosition" class="match-pos" aria-live="polite">검색어를 입력하세요</span>
+        <button type="button" id="nextBtn" class="btn small">다음 일치 ▶</button>
+      </div>
+
+      <div id="levelCounts" class="level-counts" aria-label="표시 중인 줄의 등급별 개수" hidden></div>
+
+      <div class="hist-wrap">
+        <div class="hist-head">
+          <span class="hist-title">시간대별 일치 줄 분포</span>
+          <span class="hint">막대를 누르면 그 구간이 시간 필터로 걸립니다</span>
+        </div>
+        <canvas id="histogram" class="histogram" height="120" role="img" aria-label="시간대별 일치 줄 분포 그래프"></canvas>
+        <p id="histEmpty" class="empty-inline" hidden>시간 정보가 있는 줄이 없어 분포를 그릴 수 없습니다. 시간 형식을 확인해 보세요.</p>
+      </div>
+    </section>
+
+    <section class="panel viewer-panel" aria-labelledby="viewerTitle">
+      <div class="panel-head">
+        <h2 id="viewerTitle" class="panel-title"><span class="step">3</span>로그 줄</h2>
+        <div class="viewer-actions">
+          <button type="button" id="copyBtn" class="btn small">필터 결과 복사</button>
+          <button type="button" id="exportBtn" class="btn small">텍스트로 저장</button>
+        </div>
+      </div>
+      <p class="hint viewer-hint">보이는 범위만 그려서 줄이 많아도 가볍습니다. 목록을 누르면 ↑↓ · PageUp · PageDown · Home · End 키로 이동할 수 있습니다.</p>
+      <div id="viewer" class="viewer" tabindex="0" aria-label="필터된 로그 줄 목록">
+        <div id="viewerBody" class="viewer-body">
+          <div id="viewerContent" class="viewer-content"></div>
+        </div>
+        <div id="viewerEmpty" class="viewer-empty">
+          <p id="emptyTitle" class="empty-title">아직 로그가 없습니다</p>
+          <p id="emptyBody" class="empty-body">위에서 로그 파일을 고르거나 <strong>샘플 로그 보기</strong>를 눌러 보세요.</p>
+        </div>
+      </div>
+      <p id="viewerFooter" class="hint" aria-live="polite"></p>
+    </section>
+
+    <section class="panel preset-panel" aria-labelledby="presetTitle">
+      <h2 id="presetTitle" class="panel-title"><span class="step">4</span>프리셋</h2>
+      <p class="hint">시간 형식과 필터를 이름으로 저장해 두고 다음 장애 때 한 번에 불러옵니다. 이 브라우저(localStorage)에만 저장됩니다.</p>
+      <div class="preset-grid">
+        <div class="preset-row">
+          <div class="field">
+            <label for="presetName">프리셋 이름</label>
+            <input id="presetName" type="text" maxlength="40" autocomplete="off" placeholder="비우면 자동으로 이름을 붙입니다">
+          </div>
+          <button type="button" id="savePresetBtn" class="btn primary">프리셋 저장</button>
+        </div>
+        <div class="preset-row">
+          <div class="field">
+            <label for="presetSelect">저장된 프리셋</label>
+            <select id="presetSelect"></select>
+          </div>
+          <div class="preset-actions">
+            <button type="button" id="applyPresetBtn" class="btn">불러오기</button>
+            <button type="button" id="deletePresetBtn" class="btn danger">삭제</button>
+          </div>
+        </div>
+      </div>
+      <p id="presetStatus" class="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>로그 수문은 열어 본 파일을 어디에도 올리지 않습니다. 모든 계산과 저장은 이 브라우저 안에서 끝납니다.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

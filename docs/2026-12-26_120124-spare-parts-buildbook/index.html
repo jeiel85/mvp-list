@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="집에 남은 조립 블록·빔·핀·기어·바퀴를 체크하면 지금 바로 만들 수 있는 미니 모형과 부족한 부품을 알려 주는 오프라인 조립책.">
+  <title>여분 부품 조립책 · 남는 블록으로 미니 모형 짓기</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#drawer">부품 서랍으로 건너뛰기</a>
+
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="wrap">
+        <p class="eyebrow">부품 서랍 × 미니 도면</p>
+        <h1>여분 부품 조립책</h1>
+        <p class="lede">서랍 속 블록·빔·핀·기어·바퀴를 체크해 보세요. 지금 바로 지을 수 있는 미니 모형과 부족한 부품을 알려 드립니다.</p>
+
+        <div class="hero-stats" aria-label="한눈에 보기">
+          <div class="stat">
+            <span class="stat-num" id="stat-owned">0</span>
+            <span class="stat-label">서랍 부품</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="stat-buildable">0</span>
+            <span class="stat-label">지금 만들 모형</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="stat-built">0</span>
+            <span class="stat-label">완성한 모형</span>
+          </div>
+        </div>
+
+        <p class="closest-line" id="closest-line" aria-live="polite"></p>
+
+        <nav class="jump-nav" aria-label="구역 바로가기">
+          <a href="#drawer">부품 서랍</a>
+          <a href="#models">미니 모형</a>
+          <a href="#built">만든 기록</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section id="drawer" class="panel" aria-labelledby="drawer-title">
+        <div class="section-head">
+          <div>
+            <h2 id="drawer-title">내 부품 서랍</h2>
+            <p class="section-sub">가진 수량을 적으면 자동으로 저장되고, 도면마다 모자란 부품을 계산합니다.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-soft" id="btn-sample">예시 서랍 채우기</button>
+            <button type="button" class="btn btn-outline" id="btn-clear">서랍 비우기</button>
+          </div>
+        </div>
+
+        <div id="inventory-list" class="inventory-grid"></div>
+
+        <div class="panel-foot">
+          <button type="button" class="btn btn-outline" id="btn-print-inventory">서랍 체크리스트 인쇄</button>
+          <p class="foot-note">수량은 이 브라우저에만 저장됩니다. 서버로 보내지 않아요.</p>
+        </div>
+      </section>
+
+      <section id="models" class="panel" aria-labelledby="models-title">
+        <div class="section-head">
+          <div>
+            <h2 id="models-title">미니 모형 도서관</h2>
+            <p class="section-sub">부족한 부품이 적은 순서대로 정렬했습니다. '도면 보기'를 눌러 단계별 도면과 부품표를 확인하세요.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <label class="field-label" for="sort-select">정렬</label>
+          <select id="sort-select">
+            <option value="match">추가 부품이 적은 순</option>
+            <option value="name">이름 가나다순</option>
+            <option value="parts">필요 부품이 적은 순</option>
+          </select>
+          <label class="check">
+            <input type="checkbox" id="filter-buildable">
+            <span>지금 만들 수 있는 모형만</span>
+          </label>
+        </div>
+
+        <div id="model-detail" class="detail" hidden></div>
+        <div id="model-list" class="model-grid"></div>
+      </section>
+
+      <section id="built" class="panel" aria-labelledby="built-title">
+        <div class="section-head">
+          <div>
+            <h2 id="built-title" tabindex="-1">만든 기록</h2>
+            <p class="section-sub">완성한 모형을 남겨 두면 배지가 쌓이고, 다음에 지을 모형을 고를 때 헷갈리지 않아요.</p>
+          </div>
+        </div>
+        <div id="built-summary"></div>
+        <div id="built-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>여분 부품 조립책 · 모든 데이터는 이 브라우저에만 저장됩니다 · 오프라인에서도 열 수 있어요</p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="print-area" class="print-area" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

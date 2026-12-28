@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UI 모션 18가지를 직접 조절하고 CSS·JavaScript 코드를 복사해 바로 쓰는 오프라인 도구">
+  <title>모션 조리대 — UI 모션 레시피 18선</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="motion.css">
+</head>
+<body>
+  <a class="skip-link" href="#gallery-section">레시피 목록으로 건너뛰기</a>
+
+  <header class="site-header wrap">
+    <div class="brand-row">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 15c3-8 5 2 8-4s5 4 8-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <h1>모션 조리대</h1>
+      <span class="offline-badge">오프라인 · 외부 요청 0</span>
+    </div>
+    <p class="lede">UI 모션 18가지를 직접 만져 보고, 원하는 속도와 탄성으로 튜닝한 뒤 CSS와 JavaScript 코드를 그대로 복사해 쓰세요.</p>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <label for="search-input">레시피 검색</label>
+        <input id="search-input" type="search" placeholder="예: 모달, 로딩, 버튼" autocomplete="off" aria-describedby="search-msg">
+        <p class="field-msg" id="search-msg" role="alert"></p>
+      </div>
+      <div class="chips" id="category-chips" role="group" aria-label="카테고리 필터"></div>
+      <div class="chips">
+        <button type="button" class="chip bookmark-chip" id="bookmark-filter" aria-pressed="false">★ 북마크만 <span class="count" id="bookmark-count">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="tuner" id="tuner" aria-labelledby="tuner-title" hidden>
+      <div class="tuner-head">
+        <div>
+          <div class="tuner-title-row">
+            <span class="cat" id="tuner-cat"></span>
+            <h2 id="tuner-title">레시피</h2>
+          </div>
+          <p class="tuner-desc" id="tuner-desc"></p>
+        </div>
+        <button type="button" class="icon-btn" id="tuner-close" aria-label="조절대 닫기">✕</button>
+      </div>
+
+      <div class="tuner-grid">
+        <div>
+          <div class="stage big" id="tuner-stage" data-recipe=""></div>
+          <div class="stage-tools">
+            <button type="button" class="btn primary" id="replay-btn">다시 재생</button>
+            <button type="button" class="btn ghost" id="tuner-bookmark" aria-pressed="false">☆ 북마크</button>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="control">
+            <div class="control-head">
+              <label for="duration-range">지속 시간</label>
+              <output id="duration-out" for="duration-range">420ms</output>
+            </div>
+            <input type="range" id="duration-range" min="100" max="1200" step="10" value="420">
+          </div>
+
+          <div class="control">
+            <div class="control-head">
+              <label for="delay-range">시작 지연</label>
+              <output id="delay-out" for="delay-range">0ms</output>
+            </div>
+            <input type="range" id="delay-range" min="0" max="800" step="10" value="0">
+          </div>
+
+          <div class="control" id="spring-control">
+            <div class="control-head">
+              <label for="spring-range">스프링 강도</label>
+              <output id="spring-out" for="spring-range">45</output>
+            </div>
+            <input type="range" id="spring-range" min="0" max="100" step="1" value="45">
+            <span class="control-hint">값이 클수록 끝에서 더 탄성 있게 튀어요.</span>
+          </div>
+
+          <div class="control" id="easing-control">
+            <div class="control-head">
+              <label for="easing-select">이징 곡선</label>
+            </div>
+            <select id="easing-select"></select>
+            <span class="control-hint">움직임의 가속과 감속 리듬을 정해요.</span>
+          </div>
+
+          <div class="tuner-actions">
+            <button type="button" class="btn ghost" id="reset-btn">기본값으로 초기화</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="snippets" style="margin-top: 16px;">
+        <div class="snippet-tabs" role="group" aria-label="코드 종류 선택">
+          <button type="button" class="tab" id="tab-css" aria-pressed="true">CSS</button>
+          <button type="button" class="tab" id="tab-js" aria-pressed="false">JavaScript</button>
+        </div>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span id="code-label">CSS 코드</span>
+            <button type="button" class="btn" id="copy-btn">복사</button>
+          </div>
+          <pre><code id="snippet-code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head" id="gallery-section">
+      <h2>레시피 갤러리</h2>
+      <span class="result-count" id="result-count" aria-live="polite"></span>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+
+    <div class="empty" id="empty-state" hidden>
+      <strong id="empty-title">조건에 맞는 레시피가 없어요.</strong>
+      <p id="empty-desc">검색어를 바꾸거나 필터를 초기화해 보세요.</p>
+      <button type="button" class="btn ghost" id="empty-reset">필터 초기화</button>
+    </div>
+
+    <section class="notice" aria-labelledby="notice-title">
+      <h2 id="notice-title">정리 안내</h2>
+      <ul>
+        <li>외부 라이브러리, CDN 스크립트, 외부 폰트나 이미지를 전혀 쓰지 않아요.</li>
+        <li>네트워크 요청이 없어 비행기 모드에서도 그대로 동작해요.</li>
+        <li>북마크는 이 브라우저의 localStorage에만 저장되고 어디에도 전송되지 않아요.</li>
+        <li>복사한 CSS와 JavaScript는 라이브러리 없이 어떤 프로젝트에든 붙여 넣을 수 있어요.</li>
+      </ul>
+      <div class="notice-actions">
+        <button type="button" class="btn ghost" id="clear-bookmarks">북마크 모두 지우기</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>모션 조리대 · 정적 HTML/CSS/JS · 데이터는 이 브라우저에만 머물러요.</span>
+    </footer>
+  </main>
+
+  <div class="toast-status" id="status" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

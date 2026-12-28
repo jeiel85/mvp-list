@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1ec">
+  <meta name="description" content="블렌더 없이 브라우저에서 3D 제품 목업을 배치하고 조명을 바꿔 고해상도 PNG로 내려받는 무료 도구">
+  <title>한 컷 제품 렌더실 · 브라우저 제품컷 스튜디오</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231f2430'/%3E%3Cpath d='M24 8 39 16.5v15L24 40 9 31.5v-15Z' fill='%232f3646'/%3E%3Cpath d='M24 8 39 16.5 24 25 9 16.5Z' fill='%23f3a13b'/%3E%3Cpath d='M24 25v15L9 31.5v-15Z' fill='%23e2643c'/%3E%3Cpath d='M24 25v15l15-8.5v-15Z' fill='%23c94f32'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#controls">편집 패널로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="#1f2430"/>
+        <path d="M24 9 38 17v14L24 39 10 31V17Z" fill="#2f3646"/>
+        <path d="M24 9 38 17 24 25 10 17Z" fill="#f3a13b"/>
+        <path d="M24 25v14L10 31V17Z" fill="#e2643c"/>
+        <path d="M24 25v14l14-8V17Z" fill="#c24f2e"/>
+        <circle cx="31" cy="13" r="3.2" fill="#fff6e6"/>
+      </svg>
+      <div>
+        <h1>한 컷 제품 렌더실</h1>
+        <p class="tagline">블렌더 없이, 브라우저에서 제품컷 한 장</p>
+      </div>
+    </div>
+    <button type="button" id="btn-reset" class="btn ghost">장면 초기화</button>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="제품 렌더 미리보기">
+      <div class="stage-frame" id="stage-frame">
+        <canvas id="view" class="canvas" width="320" height="400" role="img" aria-label="제품 렌더 미리보기"></canvas>
+        <canvas id="guides" class="canvas guides" width="320" height="400" aria-hidden="true"></canvas>
+        <div id="stage-empty" class="stage-empty" hidden>
+          <strong>장면이 비어 있습니다</strong>
+          <span>‘장면’ 탭에서 도형을 추가하면 여기에 렌더가 나타납니다.</span>
+        </div>
+        <div id="render-busy" class="busy" hidden>
+          <div class="busy-box" role="status" aria-live="polite">
+            <p id="busy-text">고해상도로 렌더링 중…</p>
+            <progress id="busy-progress" max="100" value="0">0%</progress>
+          </div>
+        </div>
+      </div>
+      <div class="stage-meta">
+        <p id="stage-summary" class="summary">미리보기 준비 중…</p>
+        <button type="button" id="btn-guide" class="chip" aria-pressed="true">가이드: 삼분할</button>
+      </div>
+      <p class="stage-note">미리보기는 320×400 저해상도로 갱신되고, 내보내기는 최대 2배 해상도로 렌더링합니다. 마우스나 손가락으로 캔버스를 끌어 시점을 돌릴 수 있어요.</p>
+    </section>
+
+    <section class="controls" id="controls" aria-label="편집 패널">
+      <div class="tabs" role="tablist" aria-label="편집 항목">
+        <button type="button" class="tab" role="tab" id="tab-scene" aria-controls="panel-scene" aria-selected="true" data-tab="scene">장면</button>
+        <button type="button" class="tab" role="tab" id="tab-lighting" aria-controls="panel-lighting" aria-selected="false" tabindex="-1" data-tab="lighting">조명·재질</button>
+        <button type="button" class="tab" role="tab" id="tab-camera" aria-controls="panel-camera" aria-selected="false" tabindex="-1" data-tab="camera">카메라</button>
+        <button type="button" class="tab" role="tab" id="tab-export" aria-controls="panel-export" aria-selected="false" tabindex="-1" data-tab="export">저장·내보내기</button>
+      </div>
+
+      <div id="panel-scene" class="panel" role="tabpanel" aria-labelledby="tab-scene" data-panel="scene">
+        <section class="card">
+          <h2>도형 추가</h2>
+          <div class="btn-grid four">
+            <button type="button" class="btn add" data-add="box">+ 상자</button>
+            <button type="button" class="btn add" data-add="cylinder">+ 원기둥</button>
+            <button type="button" class="btn add" data-add="sphere">+ 구</button>
+            <button type="button" class="btn add" data-add="plane">+ 바닥</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>오브젝트</h2>
+          <div id="object-list" class="object-list" role="group" aria-label="장면 오브젝트 목록"></div>
+          <p id="object-empty" class="empty" hidden>아직 오브젝트가 없습니다. 위에서 도형을 추가해 보세요.</p>
+
+          <div id="object-editor" class="editor">
+            <div class="editor-head">
+              <h3 id="editor-title">선택한 오브젝트</h3>
+              <span id="editor-type" class="badge">상자</span>
+            </div>
+
+            <label class="field">
+              <span>이름</span>
+              <input id="obj-name" type="text" maxlength="24" autocomplete="off">
+            </label>
+
+            <div class="field-row">
+              <label class="field" id="wrap-sizeX">
+                <span id="label-sizeX">가로</span>
+                <input id="obj-sizeX" type="number" inputmode="decimal" step="0.05" min="0.15" max="8">
+              </label>
+              <label class="field" id="wrap-sizeY">
+                <span id="label-sizeY">높이</span>
+                <input id="obj-sizeY" type="number" inputmode="decimal" step="0.05" min="0.15" max="8">
+              </label>
+              <label class="field" id="wrap-sizeZ">
+                <span id="label-sizeZ">깊이</span>
+                <input id="obj-sizeZ" type="number" inputmode="decimal" step="0.05" min="0.15" max="8">
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span>위치 X</span>
+                <input id="obj-x" type="number" inputmode="decimal" step="0.05" min="-6" max="6">
+              </label>
+              <label class="field">
+                <span id="label-obj-y">높이 위치</span>
+                <input id="obj-y" type="number" inputmode="decimal" step="0.05" min="0" max="6">
+              </label>
+              <label class="field">
+                <span>위치 Z</span>
+                <input id="obj-z" type="number" inputmode="decimal" step="0.05" min="-6" max="6">
+              </label>
+            </div>
+            <p class="field-error" id="err-object" role="alert" hidden></p>
+
+            <label class="range-field" id="wrap-rotY">
+              <span>수평 회전 <output id="out-rotY">0°</output></span>
+              <input id="obj-rotY" type="range" min="-180" max="180" step="1" value="0">
+            </label>
+
+            <label class="field color-field">
+              <span>색상</span>
+              <input id="obj-color" type="color" value="#dd5a3c">
+            </label>
+
+            <div class="btn-row">
+              <button type="button" id="btn-snap" class="btn">바닥에 붙이기</button>
+              <button type="button" id="btn-duplicate" class="btn">복제</button>
+              <button type="button" id="btn-delete" class="btn danger">삭제</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="panel-lighting" class="panel" role="tabpanel" aria-labelledby="tab-lighting" data-panel="lighting" hidden>
+        <section class="card">
+          <h2>재질 <small id="mat-target">· 상자 1</small></h2>
+          <div class="seg" role="group" aria-label="선택한 오브젝트의 재질">
+            <button type="button" class="seg-btn" data-material="matte">무광</button>
+            <button type="button" class="seg-btn" data-material="glossy">유광</button>
+            <button type="button" class="seg-btn" data-material="metal">금속</button>
+          </div>
+          <p class="hint">재질은 ‘장면’ 탭에서 선택한 오브젝트에 적용됩니다. 무광은 차분한 종이·플라스틱, 유광은 선명한 하이라이트, 금속은 주변 조명을 반사합니다.</p>
+        </section>
+
+        <section class="card">
+          <h2>조명 프리셋</h2>
+          <div class="chip-grid">
+            <button type="button" class="chip-btn" data-light-preset="soft">소프트 스튜디오</button>
+            <button type="button" class="chip-btn" data-light-preset="dramatic">드라마틱</button>
+            <button type="button" class="chip-btn" data-light-preset="noon">자연광</button>
+            <button type="button" class="chip-btn" data-light-preset="neon">네온 나이트</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>스튜디오 조명</h2>
+          <label class="range-field">
+            <span>키 라이트 방향 <output id="out-keyAngle">-40°</output></span>
+            <input id="light-keyAngle" type="range" min="-180" max="180" step="1" value="-40">
+          </label>
+          <label class="range-field">
+            <span>그림자 부드러움 <output id="out-softness">0.45</output></span>
+            <input id="light-softness" type="range" min="0" max="1" step="0.01" value="0.45">
+          </label>
+          <label class="range-field">
+            <span>림 라이트 세기 <output id="out-rim">0.55</output></span>
+            <input id="light-rim" type="range" min="0" max="1" step="0.01" value="0.55">
+          </label>
+          <label class="range-field">
+            <span>노출 <output id="out-exposure">1.00</output></span>
+            <input id="light-exposure" type="range" min="0.5" max="1.8" step="0.01" value="1">
+          </label>
+          <label class="field color-field">
+            <span>배경색</span>
+            <input id="light-bgColor" type="color" value="#f2efe9">
+          </label>
+          <div class="swatches" role="group" aria-label="배경색 빠른 선택">
+            <button type="button" class="swatch" data-bg="#f2efe9" style="--sw:#f2efe9" aria-label="웜 화이트 배경"></button>
+            <button type="button" class="swatch" data-bg="#f1e6da" style="--sw:#f1e6da" aria-label="베이지 배경"></button>
+            <button type="button" class="swatch" data-bg="#dfe8ee" style="--sw:#dfe8ee" aria-label="하늘색 배경"></button>
+            <button type="button" class="swatch" data-bg="#e3efe6" style="--sw:#e3efe6" aria-label="민트 배경"></button>
+            <button type="button" class="swatch" data-bg="#3b4250" style="--sw:#3b4250" aria-label="슬레이트 배경"></button>
+            <button type="button" class="swatch" data-bg="#181b21" style="--sw:#181b21" aria-label="검정 배경"></button>
+          </div>
+        </section>
+      </div>
+
+      <div id="panel-camera" class="panel" role="tabpanel" aria-labelledby="tab-camera" data-panel="camera" hidden>
+        <section class="card">
+          <h2>카메라 프리셋</h2>
+          <div class="chip-grid">
+            <button type="button" class="chip-btn" data-cam-preset="hero">정면 45°</button>
+            <button type="button" class="chip-btn" data-cam-preset="front">정면</button>
+            <button type="button" class="chip-btn" data-cam-preset="side">측면</button>
+            <button type="button" class="chip-btn" data-cam-preset="top">하이 앵글</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>프레이밍</h2>
+          <label class="range-field">
+            <span>카메라 거리 <output id="out-distance">6.40</output></span>
+            <input id="cam-distance" type="range" min="2.5" max="14" step="0.05" value="6.4">
+          </label>
+          <label class="range-field">
+            <span>카메라 높이 <output id="out-height">2.50</output></span>
+            <input id="cam-height" type="range" min="0.3" max="8" step="0.05" value="2.5">
+          </label>
+          <label class="range-field">
+            <span>좌우 회전 <output id="out-azimuth">22°</output></span>
+            <input id="cam-azimuth" type="range" min="-180" max="180" step="1" value="22">
+          </label>
+          <label class="range-field">
+            <span>렌즈 초점거리 <output id="out-focal">50mm</output></span>
+            <input id="cam-focal" type="range" min="24" max="85" step="1" value="50">
+          </label>
+          <label class="range-field">
+            <span>바라보는 높이 <output id="out-targetY">0.68</output></span>
+            <input id="cam-targetY" type="range" min="0" max="3" step="0.05" value="0.68">
+          </label>
+          <p class="hint">초점거리가 길수록(망원) 제품이 크고 납작하게, 짧을수록(광각) 원근감이 강해집니다.</p>
+        </section>
+
+        <section class="card">
+          <h2>구도 가이드</h2>
+          <div class="seg" role="group" aria-label="구도 가이드 종류">
+            <button type="button" class="seg-btn" data-guide="none">없음</button>
+            <button type="button" class="seg-btn" data-guide="thirds">삼분할</button>
+            <button type="button" class="seg-btn" data-guide="center">중앙 십자</button>
+          </div>
+          <p class="hint">가이드는 미리보기 위에 겹쳐 보입니다. ‘저장·내보내기’에서 ‘가이드 포함’을 켜면 PNG에도 그려집니다.</p>
+        </section>
+      </div>
+
+      <div id="panel-export" class="panel" role="tabpanel" aria-labelledby="tab-export" data-panel="export" hidden>
+        <section class="card">
+          <h2>장면 템플릿</h2>
+          <div id="template-list" class="template-list"></div>
+        </section>
+
+        <section class="card">
+          <h2>내 장면 저장</h2>
+          <form id="save-form" novalidate>
+            <label class="field">
+              <span>장면 이름</span>
+              <input id="preset-name" type="text" maxlength="24" placeholder="예: 봄 시즌 향수컷" autocomplete="off">
+            </label>
+            <p class="field-error" id="preset-error" role="alert" hidden></p>
+            <button type="submit" id="btn-save-preset" class="btn primary">현재 장면 저장</button>
+          </form>
+          <h3 class="sub">저장한 장면</h3>
+          <div id="preset-list" class="preset-list"></div>
+          <p id="preset-empty" class="empty">아직 저장한 장면이 없습니다. 위 이름 칸에 이름을 적고 저장해 보세요.</p>
+        </section>
+
+        <section class="card">
+          <h2>PNG 내보내기</h2>
+          <label class="field">
+            <span>해상도</span>
+            <select id="export-size">
+              <option value="1x">1배 · 720×900</option>
+              <option value="2x">2배 · 1440×1800</option>
+            </select>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="export-guides">
+            <span>구도 가이드도 함께 그리기</span>
+          </label>
+          <p id="export-hint" class="hint">내보내기는 현재 화면 그대로를 고해상도로 다시 계산합니다. 2배 해상도는 몇 초 정도 걸릴 수 있습니다.</p>
+          <p id="export-error" class="field-error" role="alert" hidden></p>
+          <button type="button" id="btn-export" class="btn primary big">PNG 내려받기</button>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>모든 장면과 저장 프리셋은 이 브라우저(localStorage)에만 보관됩니다. 로그인도, 추적도, 외부 전송도 없습니다.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

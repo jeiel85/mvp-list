@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>경로 단면 스튜디오</title>
+  <meta name="description" content="GPX·TCX 경로를 브라우저에서 바로 분석하는 고도 단면 도구. 거리·고도·경사와 구간별 난이도를 확인하고 두 경로를 비교하세요.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314532d'/%3E%3Cpath d='M4 24 L12 12 L17 19 L21 14 L28 24 Z' fill='%23f4f1ea'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <p class="eyebrow">로컬 전용 경로 분석</p>
+      <h1>경로 단면 스튜디오</h1>
+      <p class="tagline">GPX·TCX 파일을 끌어다 놓으면 거리·고도·경사 단면과 구간별 난이도를 브라우저에서 바로 확인합니다. 파일은 어디에도 전송되지 않아요.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="import" class="card import-card" aria-labelledby="import-title">
+      <h2 id="import-title">경로 불러오기</h2>
+      <div class="import-grid">
+        <label class="dropzone" id="dropzone">
+          <input id="file-input" class="sr-only" type="file" accept=".gpx,.tcx,application/gpx+xml,application/xml,text/xml" aria-describedby="import-hint">
+          <svg class="drop-icon" viewBox="0 0 64 44" width="64" height="44" aria-hidden="true" focusable="false">
+            <rect x="1" y="1" width="62" height="42" rx="10" fill="#eaf3ea" stroke="#b7cdb9" stroke-width="2"/>
+            <path d="M8 34 L22 16 L30 26 L38 15 L56 34 Z" fill="#14532d"/>
+            <path d="M22 16 L27 22.5 L23 25 L19 22 Z" fill="#f4f1ea"/>
+            <path d="M32 19 V8.5 M27.5 12.5 L32 8 L36.5 12.5" fill="none" stroke="#d97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <strong>GPX / TCX 파일을 여기로 끌어다 놓으세요</strong>
+          <span>또는 눌러서 파일 선택</span>
+        </label>
+        <div class="import-side">
+          <p id="import-hint" class="hint">GPX(트랙·경로)와 TCX를 지원해요. 최대 8MB. 파일은 이 브라우저 안에서만 읽고, 서버로 보내지 않습니다.</p>
+          <button id="demo-btn" type="button" class="btn btn-secondary">예시 경로 불러오기</button>
+          <p class="hint hint-small">예시는 약 5.6km, 상승 380m의 가상 능선 코스예요.</p>
+        </div>
+      </div>
+      <p id="file-status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="route-section" class="route-section" hidden aria-labelledby="route-title">
+      <div class="card route-head">
+        <div class="route-title-box">
+          <p class="eyebrow eyebrow-dark">분석 중인 경로</p>
+          <h2 id="route-title">경로 이름</h2>
+          <p id="route-meta" class="meta"></p>
+        </div>
+        <form id="save-form" class="save-form" novalidate>
+          <label for="save-name">경로함에 저장</label>
+          <div class="save-row">
+            <input id="save-name" name="save-name" type="text" maxlength="50" autocomplete="off" placeholder="경로 이름 (최대 50자)" aria-describedby="save-msg">
+            <button id="save-btn" type="submit" class="btn btn-primary">경로함에 저장</button>
+          </div>
+          <p id="save-msg" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div id="stats-grid" class="stats" aria-label="경로 요약"></div>
+
+      <div class="card speed-card">
+        <div class="speed-head">
+          <label for="speed">이동 속도 (평지 기준)</label>
+          <output id="speed-out" for="speed">4.5 km/h</output>
+        </div>
+        <input id="speed" type="range" min="2" max="20" step="0.5" value="4.5" aria-describedby="speed-hint">
+        <p id="speed-hint" class="hint">예상 시간 = 거리 ÷ 속도 + 상승 고도 100m당 10분(오르막·휴식 보정).</p>
+      </div>
+
+      <section class="card chart-card" aria-labelledby="chart-title">
+        <div class="card-head">
+          <h2 id="chart-title">고도 단면</h2>
+          <p id="readout" class="readout" aria-live="polite">그래프 위를 움직이면 거리·고도·경사를 보여 줘요.</p>
+        </div>
+        <div id="legend" class="legend" aria-label="경사 색상 범례"></div>
+        <div id="chart-box" class="chart-box"></div>
+        <p class="hint">그래프를 누르면 그 지점의 1km 구간이 선택돼요. 키보드로는 그래프에 초점을 맞춘 뒤 ←/→로 이동하고 Enter로 선택하세요.</p>
+      </section>
+
+      <div class="two-col">
+        <section class="card splits-card" aria-labelledby="splits-title">
+          <div class="card-head">
+            <h2 id="splits-title">1km 구간별 요약</h2>
+            <span class="meta">행을 누르면 단면에 표시</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="splits-table">
+              <caption class="sr-only">1km 구간별 거리, 상승·하강, 평균 경사, 예상 시간</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구간</th>
+                  <th scope="col">거리</th>
+                  <th scope="col">상승 / 하강</th>
+                  <th scope="col">평균 경사</th>
+                  <th scope="col">예상 시간</th>
+                </tr>
+              </thead>
+              <tbody id="splits-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card climbs-card" aria-labelledby="climbs-title">
+          <div class="card-head">
+            <h2 id="climbs-title">주요 오르막</h2>
+            <span class="meta">상승 80m↑ · 400m↑ · 평균 3%↑</span>
+          </div>
+          <div id="climbs-list" class="climbs"></div>
+          <p id="climbs-empty" class="empty" hidden>뚜렷하게 이어지는 오르막이 없어요. 완만한 경로입니다.</p>
+        </section>
+      </div>
+    </section>
+
+    <section id="library" class="card library-card" aria-labelledby="library-title">
+      <div class="card-head">
+        <h2 id="library-title">내 경로함</h2>
+        <span id="library-count" class="meta"></span>
+      </div>
+      <p id="library-empty" class="empty">아직 저장한 경로가 없어요. 경로를 분석한 뒤 <strong>경로함에 저장</strong>을 눌러 보세요. 이 브라우저에만 저장됩니다.</p>
+      <ul id="library-list" class="saved-list"></ul>
+
+      <div class="compare">
+        <h3>두 경로 비교</h3>
+        <div class="compare-pickers" id="compare-pickers">
+          <div class="pick">
+            <label for="compare-a">경로 A</label>
+            <select id="compare-a"></select>
+          </div>
+          <div class="pick">
+            <label for="compare-b">경로 B</label>
+            <select id="compare-b"></select>
+          </div>
+        </div>
+        <p id="compare-empty" class="empty">비교하려면 경로를 2개 이상 저장하세요. 아래 표는 B − A 차이를 보여 줍니다.</p>
+        <div id="compare-wrap" hidden>
+          <p id="compare-names" class="compare-names"></p>
+          <div class="table-scroll">
+            <table class="data-table compare-table" id="compare-table">
+              <caption class="sr-only">두 저장 경로의 지표 비교</caption>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">경로 단면 스튜디오 · 모든 계산과 저장은 이 브라우저 안에서만 이루어집니다.</div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

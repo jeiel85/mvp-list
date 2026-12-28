@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SVG를 붙여넣으면 브라우저 안에서 바로 용량을 줄이고 전후를 비교할 수 있는 무료 도구입니다.">
+  <title>SVG 슬림실 — 브라우저에서 SVG 용량 줄이기</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1e1a'/%3E%3Cpath d='M9 11h9M9 16h6M9 21h9' stroke='%23d7f26a' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M22 9l4 4-4 4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="36" height="36" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#1b1e1a"/>
+          <path d="M9 11h9M9 16h6M9 21h9" stroke="#d7f26a" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M22 9l4 4-4 4" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>SVG 슬림실</h1>
+          <p class="tagline">붙여넣고, 줄이고, 바로 내보내기</p>
+        </div>
+      </div>
+      <p class="offline-badge">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 8.5l3.5 3.5L14 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        서버 전송 없음 · 오프라인 동작
+      </p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="intro">아이콘과 일러스트 SVG의 주석, 편집기 찌꺼기, 안 쓰는 defs, 과도한 소수점을 브라우저 안에서 정리합니다. 파일은 어디에도 업로드되지 않아요.</p>
+
+    <div class="workspace">
+      <section class="card input-card" aria-labelledby="input-title">
+        <div class="card-head">
+          <h2 id="input-title">1. SVG 넣기</h2>
+          <button type="button" class="btn btn-quiet" id="file-btn">파일 열기</button>
+          <input type="file" id="file-input" accept=".svg,image/svg+xml,text/plain" hidden>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <label class="field-label" for="svg-input">SVG 코드</label>
+          <textarea id="svg-input" rows="9" spellcheck="false" autocomplete="off" autocapitalize="off"
+            placeholder="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 24&quot;&gt;…&lt;/svg&gt;"
+            aria-describedby="input-hint input-error"></textarea>
+          <p class="hint" id="input-hint">붙여넣기, 파일 선택, 또는 <code>.svg</code> 파일을 이 영역으로 끌어다 놓으세요. <kbd>Ctrl</kbd>+<kbd>Enter</kbd>로 바로 최적화할 수 있어요.</p>
+          <p class="drop-overlay" aria-hidden="true">여기에 놓으면 바로 읽어요</p>
+        </div>
+        <p class="field-error" id="input-error" role="alert" hidden></p>
+
+        <div class="row sample-row">
+          <button type="button" class="btn btn-quiet" id="sample-icon">아이콘 예시</button>
+          <button type="button" class="btn btn-quiet" id="sample-illustration">일러스트 예시</button>
+          <button type="button" class="btn btn-quiet" id="clear-btn">비우기</button>
+        </div>
+
+        <fieldset class="preset-group">
+          <legend>2. 정리 강도</legend>
+          <div class="preset-options">
+            <label class="preset-option">
+              <input type="radio" name="preset" value="icon" checked>
+              <span class="preset-body"><strong>아이콘</strong><small>소수점 1자리</small></span>
+            </label>
+            <label class="preset-option">
+              <input type="radio" name="preset" value="illustration">
+              <span class="preset-body"><strong>일러스트</strong><small>소수점 2자리</small></span>
+            </label>
+            <label class="preset-option">
+              <input type="radio" name="preset" value="aggressive">
+              <span class="preset-body"><strong>공격적</strong><small>기본값·빈 그룹 제거</small></span>
+            </label>
+          </div>
+          <p class="preset-desc" id="preset-desc"></p>
+        </fieldset>
+
+        <button type="button" class="btn btn-primary btn-block" id="optimize-btn">
+          최적화하기
+          <span class="btn-key" aria-hidden="true">Ctrl + Enter</span>
+        </button>
+        <p class="hint center" id="auto-note">입력하면 잠시 뒤 자동으로도 최적화돼요.</p>
+      </section>
+
+      <section class="card result-card" aria-labelledby="result-title">
+        <div class="card-head">
+          <h2 id="result-title">3. 결과 비교</h2>
+          <span class="pill" id="result-preset" hidden></span>
+        </div>
+
+        <div class="empty-state" id="result-empty">
+          <svg viewBox="0 0 120 84" width="150" height="105" aria-hidden="true">
+            <rect x="8" y="10" width="48" height="60" rx="8" fill="#fff" stroke="#c9c5b8" stroke-width="2"/>
+            <rect x="64" y="18" width="48" height="52" rx="8" fill="#e3f1e8" stroke="#1f6f4a" stroke-width="2"/>
+            <path d="M20 26h22M20 36h16M20 46h22M20 56h10" stroke="#c9c5b8" stroke-width="3" stroke-linecap="round"/>
+            <path d="M76 32h22M76 42h14M76 52h22" stroke="#1f6f4a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M56 40h-6M50 40l3-3M50 40l3 3M64 40h6M70 40l-3-3M70 40l-3 3" stroke="#1b1e1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="empty-title">아직 최적화 결과가 없어요</p>
+          <p class="empty-text">왼쪽에 SVG를 넣거나 예시 버튼을 눌러 보세요. 원본과 최적화 결과를 나란히 비교해 드릴게요.</p>
+        </div>
+
+        <div id="result" hidden>
+          <dl class="stats">
+            <div class="stat">
+              <dt>원본</dt>
+              <dd id="stat-original">–</dd>
+            </div>
+            <div class="stat">
+              <dt>최적화</dt>
+              <dd id="stat-optimized">–</dd>
+            </div>
+            <div class="stat stat-accent">
+              <dt>절약</dt>
+              <dd><span id="stat-saved">–</span> <small id="stat-percent"></small></dd>
+            </div>
+            <div class="stat">
+              <dt>예상 gzip</dt>
+              <dd><span id="stat-gzip">–</span> <small id="stat-gzip-note"></small></dd>
+            </div>
+          </dl>
+
+          <div class="previews">
+            <figure class="preview-pane">
+              <div class="preview-frame" id="pane-original">
+                <img id="preview-original" alt="원본 SVG 미리보기">
+                <span class="preview-fallback" hidden>미리보기를 표시할 수 없어요</span>
+              </div>
+              <figcaption>원본 <span class="mono" id="caption-original"></span></figcaption>
+            </figure>
+            <figure class="preview-pane">
+              <div class="preview-frame" id="pane-optimized">
+                <img id="preview-optimized" alt="최적화된 SVG 미리보기">
+                <span class="preview-fallback" hidden>미리보기를 표시할 수 없어요</span>
+              </div>
+              <figcaption>최적화 <span class="mono" id="caption-optimized"></span></figcaption>
+            </figure>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="copy-btn">복사</button>
+            <button type="button" class="btn" id="download-btn">SVG 다운로드</button>
+            <button type="button" class="btn" id="save-btn">기록 저장</button>
+          </div>
+
+          <div class="transforms">
+            <h3 id="transforms-title">적용된 변환</h3>
+            <ul class="transform-list" id="transform-list" aria-labelledby="transforms-title"></ul>
+            <p class="hint" id="transforms-none" hidden>바꾼 내용이 없어요. 이미 충분히 가벼운 SVG예요.</p>
+          </div>
+
+          <details class="code-details">
+            <summary>최적화된 코드 보기</summary>
+            <pre tabindex="0" aria-label="최적화된 SVG 코드"><code id="optimized-code"></code></pre>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <section class="card history-card" aria-labelledby="history-title">
+      <div class="card-head">
+        <h2 id="history-title">최근 기록 <span class="count" id="history-count"></span></h2>
+        <button type="button" class="btn btn-quiet" id="history-clear">전체 삭제</button>
+      </div>
+      <p class="empty-text" id="history-empty">아직 저장된 기록이 없어요. 결과에서 <strong>기록 저장</strong>을 누르면 이 브라우저에만 남습니다.</p>
+      <ul class="history-list" id="history-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>모든 처리는 이 브라우저 안에서만 이뤄져요. 최적화 기록은 localStorage에 최대 8개까지 저장됩니다.</p>
+    <p class="footer-note">공격적 프리셋은 <code>title</code>/<code>desc</code>와 루트 <code>width</code>/<code>height</code>를 제거하니, 접근성 텍스트나 고정 크기가 필요하면 아이콘 프리셋을 쓰세요.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1e6">
+  <meta name="description" content="자주 반복되는 고객 문의 답장을 저장해 두고, 빈칸만 채워 바로 복사하는 오프라인 답장 템플릿 선반">
+  <title>답장 선반 – 반복 문의 답장 템플릿</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button type="button" class="brand" data-action="home" aria-label="답장 선반 보관함으로">
+      <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false">
+        <rect x="3" y="5" width="34" height="30" rx="8" fill="#1f6f5c"/>
+        <rect x="9" y="12" width="22" height="3.2" rx="1.6" fill="#f7f1e6"/>
+        <rect x="9" y="19" width="22" height="3.2" rx="1.6" fill="#f7f1e6" opacity=".75"/>
+        <rect x="9" y="26" width="14" height="3.2" rx="1.6" fill="#f7f1e6" opacity=".55"/>
+        <rect x="25" y="24" width="6" height="7" rx="1.6" fill="#f2b84b"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">답장 선반</span>
+        <span class="brand-sub">꺼내 쓰는 답장 보관함</span>
+      </span>
+    </button>
+    <button type="button" class="btn btn-primary" data-action="new" aria-label="새 답장 만들기">+ 새 답장</button>
+  </header>
+
+  <main id="main" class="shell">
+    <section id="library-view" aria-labelledby="library-heading">
+      <h1 id="library-heading" class="sr-only" tabindex="-1">답장 보관함</h1>
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <label class="sr-only" for="search-input">답장 검색</label>
+        <input id="search-input" type="search" placeholder="상황, 문의 내용, 태그로 찾기" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div id="tag-filters" class="chips" role="group" aria-label="태그로 거르기"></div>
+      <div id="pack-banner"></div>
+      <div id="library-tools" class="tools"></div>
+      <div id="list" class="list"></div>
+    </section>
+
+    <section id="fill-view" class="view" hidden aria-labelledby="fill-title">
+      <button type="button" class="btn btn-ghost back" data-action="home">← 선반으로</button>
+      <div id="fill-content"></div>
+    </section>
+
+    <section id="edit-view" class="view" hidden aria-labelledby="edit-title">
+      <button type="button" class="btn btn-ghost back" data-action="home">← 선반으로</button>
+      <div id="edit-content"></div>
+    </section>
+
+    <section id="import-view" class="view" hidden aria-labelledby="import-title">
+      <button type="button" class="btn btn-ghost back" data-action="home">← 선반으로</button>
+      <div id="import-content"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    답장은 이 브라우저에만 저장돼요. 기기를 옮기거나 백업하려면 JSON으로 내보내세요.
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript>
+    <p class="noscript">답장 선반을 쓰려면 브라우저에서 JavaScript를 켜 주세요.</p>
+  </noscript>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
