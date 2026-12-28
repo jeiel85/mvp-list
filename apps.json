@@ -2700,7 +2700,7 @@
   "monetization": "고해상도 주석 이미지 내보내기, 원근 보정 모드, 치수 프리셋 저장을 1회 결제(약 $4)로 해금합니다. 근거: 가구 구매 전 실측과 마켓플레이스용 치수 이미지 제작은 반복 수요가 뚜렷하고, 무료 도구는 워터마크나 저해상도로 제한하고 유료 해금을 두는 과금이 흔합니다.",
   "source": "https://github.com/TiElixir/blender-anything",
   "inspired_by": "TiElixir/blender-anything",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2743,8 +2743,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-28",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-20_180424-photo-scale-ruler/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-20_180424-photo-scale-ruler/",
+  "archived": true
  },
  {
   "date": "2026-12-21",
@@ -2756,7 +2757,7 @@
   "monetization": "계절·인쇄용 난이도 팩과 기억 모드를 묶은 '프로 배합 팩'을 1회 결제로 판매한다. 색각 훈련과 팔레트 도구는 디자이너가 기꺼이 유료 구매하는 검증된 카테고리이며, 무료 일일 훈련으로 재방문을 만든 뒤 업그레이드로 전환하는 구조가 현실적이다.",
   "source": "https://colormatchinggame.app/",
   "inspired_by": "Show HN: Color Matching Game – How accurately can you mix colors by eye?",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2797,8 +2798,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-29",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-21-chroma-mix-drill/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-21-chroma-mix-drill/",
+  "archived": true
  },
  {
   "date": "2026-12-21",
@@ -4030,5 +4032,60 @@
   "repo": null,
   "prune_after": "2027-01-05",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-28_180024-gauge-face-forge/"
+ },
+ {
+  "date": "2026-12-29",
+  "dir": "2026-12-29-knot-tying-coach",
+  "slug": "knot-tying-coach",
+  "title": "매듭 연습대",
+  "one_liner": "등산·낚시·보트 초보자가 12가지 기본 매듭을 단계별 로프 애니메이션과 기억력 퀴즈로 익히는 브라우저 연습장.",
+  "target_user": "절벽과 물가에서 매듭을 직접 묶어야 하지만 체계적으로 배운 적 없는 등산·낚시·보트 초보자와 스카우트 지도자",
+  "monetization": "기본 12종은 무료로 두고, 추가 20종 매듭과 인쇄용 포켓 카드 템플릿을 1회 결제(또는 팁)로 해금한다. 낚시·등산 입문자는 매듭 치트시트를 유료로도 구매하며, 무료 학습으로 유입해 추가 팩을 판매하는 구조가 현실적이다.",
+  "source": "https://www.opensurgery.com",
+  "inspired_by": "Show HN: OpenSurgery – practice surgery in your browser",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-29",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-29 06:15 MVP 2026-12-29 (trend): knot-tying-coach"
+  ],
+  "files": 9,
+  "code_lines": 2486,
+  "tests": "18",
+  "test_summary": "18 tests passed (node --test app/); nightly smoke test: 22/22 buttons clicked, loadErrors [], clickErrors []",
+  "done": [
+   "12가지 기본 매듭의 단계별 SVG 로프 도식, 이전/다음/자동 재생/단계 목록 이동, 키보드 좌우 이동",
+   "11가지 상황 시나리오 기반 매듭 추천(추천 이유, 주의사항, 대안 매듭, 바로 학습 연결)",
+   "90초 제한 기억력 퀴즈(단계 순서 맞추기): 실수 감점, 점수/별/통과 판정, 최고 점수·최단 시간·도전 횟수 localStorage 저장",
+   "익힘 완료 수동 표시 및 퀴즈 통과 시 자동 마스터, 학습 진행률 표시",
+   "익힌 매듭만 모아 인쇄/PDF 저장하는 포켓 카드 시트와 인쇄 전용 CSS",
+   "모바일 우선(375px) 반응형 레이아웃, 검색·분류 필터·빈 상태·저장 불가 안내, 건너뛰기 링크와 포커스 관리",
+   "정적 HTML/CSS/JS(ES 모듈)로 오프라인 동작, 서버/로그인/외부 요청 없음",
+   "순수 로직 모듈(app/logic.js)과 node:test 단위 테스트 18개"
+  ],
+  "not_done": [
+   "SVG 도식은 개략도라 실제 밧줄의 오버/언더 교차와 조임 변화를 정밀하게 묘사하지 못함",
+   "퀴즈는 단계 순서 맞추기 한 가지 형식이며 제한 시간 90초·통과 기준 60%가 고정, 난이도 조절 없음",
+   "포켓 카드에는 단계 제목만 실리고, 용지 크기별 접기 레이아웃 최적화는 미흡",
+   "실제 모바일 기기(iOS Safari 등)와 스크린리더 검증은 하지 못함(헤드리스 Chromium 375px 및 데스크톱만 확인)",
+   "추가 매듭 팩, 유료 해금, 계정 동기화, 데이터 내보내기 기능은 없음"
+  ],
+  "next": [
+   "추가 20종 매듭 팩과 인쇄용 포켓 카드 템플릿을 1회 결제로 해금하는 유료 구조를 붙이기",
+   "실제 로프 영상 또는 정밀한 오버·언더 애니메이션으로 도식 정확도를 높이고, 초보자 사용성 테스트로 이탈 지점 개선하기",
+   "PWA 오프라인 설치와 진도 백업/공유, 스카우트 지도자용 단체 진도 관리 기능을 추가하기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-06",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-29-knot-tying-coach/"
  }
 ]
