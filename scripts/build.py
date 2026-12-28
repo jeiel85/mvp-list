@@ -8,7 +8,7 @@
   ~/nightly-mvp/site/<앱>/            (데모 파일 → docs/<앱>/, 이 저장소의 GitHub Pages로 공개)
 
 완성된 앱은 보관 여부와 상관없이 모두 여기 docs/에 데모를 둔다(2026-12-07 — 앱마다 저장소를
-만들지 않고 한 곳에 모음). 서버에서 45일 뒤 정리된 앱도 지난 apps.json과 docs/<앱>/을 이어받아
+만들지 않고 한 곳에 모음). 서버에서 7일 뒤 정리된 앱도 지난 apps.json과 docs/<앱>/을 이어받아
 목록과 데모가 계속 쌓인다(상태 "정리됨"). 앱별 저장소는 주인이 보관한 앱만 따로 만든다. 공개 저장소이므로 서버 주소(Tailscale 100.64/10)가 든 데모는 그 앱만
 빼고 경고를 남긴다. 보관한 앱은 저장소(jeiel85/mvp-<slug>) 링크도 단다.
 
@@ -34,7 +34,7 @@ SITE = HOME / "nightly-mvp/site"
 PAGES_URL = "https://jeiel85.github.io/mvp-list"
 DOCS = Path("docs")
 TS_RE = re.compile(rb"(^|[^0-9])100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9]{1,3}\.[0-9]{1,3}")
-KEEP_DAYS = int(os.environ.get("NIGHTLY_MVP_KEEP_DAYS", "45"))
+KEEP_DAYS = int(os.environ.get("NIGHTLY_MVP_KEEP_DAYS", "7"))
 KST = timezone(timedelta(hours=9))
 CODE_EXT = {".js", ".mjs", ".html", ".css"}
 JOB_KO = {"trend": "트렌드에서 새로 만듦", "new": "요청으로 새로 만듦", "improve": "고치기"}
@@ -86,6 +86,19 @@ def fail_reason(stamp: str) -> str:
     return "결과 파일 없음"
 
 
+def text_of(v) -> str:
+    """RESULT.json은 모델이 쓰므로 글이어야 할 값이 dict로 오기도 한다. 그 앱 하나 때문에 목록 전체가 멈추지 않게 한다."""
+    if isinstance(v, str):
+        return v
+    if isinstance(v, dict) and isinstance(v.get("passed"), int):
+        return f"{v['passed']} tests pass, {v.get('failed', 0)} fail"
+    return json.dumps(v, ensure_ascii=False) if v else ""
+
+
+def list_of(v) -> list[str]:
+    return [text_of(x) for x in v] if isinstance(v, list) else [text_of(v)] if v else []
+
+
 def tests_of(summary: str) -> str:
     m = re.search(r"(\d+)\s*tests?\s*pass", summary or "")
     return m.group(1) if m else "-"
@@ -123,10 +136,10 @@ def collect() -> list[dict]:
                       "tests": r.get("tests"), "smoke": r.get("smoke")} for r in app_runs],
             "commits": commits(folder),
             "files": files, "code_lines": lines,
-            "tests": tests_of(result.get("test_summary", "")),
-            "test_summary": result.get("test_summary", ""),
-            "done": result.get("features_done", []), "not_done": result.get("not_done", []),
-            "next": result.get("next_steps_ko", []),
+            "tests": tests_of(text_of(result.get("test_summary"))),
+            "test_summary": text_of(result.get("test_summary")),
+            "done": list_of(result.get("features_done")), "not_done": list_of(result.get("not_done")),
+            "next": list_of(result.get("next_steps_ko")),
             "kept": kept, "repo": repos.get(d), "prune_after": due,
             "demo": f"{PAGES_URL}/{d}/" if ok and (SITE / d).is_dir() else None,
         })
