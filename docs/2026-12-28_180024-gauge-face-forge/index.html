@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>다이얼 계기판 공방 — 원형 게이지 설계·미리보기·SVG/PNG 내보내기</title>
+  <meta name="description" content="속도계·배터리계 같은 원형 계기판의 눈금, 경고 구간, 바늘, 색상을 브라우저에서 직접 설계하고 SVG와 PNG로 내보내는 무료 도구입니다.">
+  <meta name="theme-color" content="#0b0f15">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#editor">편집기로 건너뛰기</a>
+  <noscript><p class="noscript">이 도구는 눈금과 바늘을 즉석에서 그리므로 JavaScript를 켜야 동작합니다. 브라우저 설정에서 JavaScript를 허용한 뒤 새로고침해 주세요.</p></noscript>
+
+  <header class="site-header">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <circle cx="24" cy="24" r="21" fill="#0f141c" stroke="#2f3d4f" stroke-width="2"/>
+        <path d="M10.5 33 A16 16 0 0 1 23 8.05" fill="none" stroke="#27313f" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M10.5 33 A16 16 0 0 1 17.2 13.4" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M24 24 L31 12" stroke="#fb5a3c" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="3.6" fill="#f2f6fb"/>
+      </svg>
+      <div>
+        <p class="eyebrow">DIY 원형 디스플레이 스튜디오</p>
+        <h1>다이얼 계기판 공방</h1>
+      </div>
+    </div>
+    <p class="tagline">눈금·경고 구간·바늘을 직접 설계하고 움직여 확인한 뒤, ESP32 원형 LCD에 맞는 <strong>SVG</strong>와 <strong>PNG</strong>로 내보내세요. 외부 요청 없이 이 브라우저 안에서만 동작합니다.</p>
+  </header>
+
+  <main id="editor" class="layout">
+    <section class="card preview-card" aria-labelledby="preview-title">
+      <div class="card-head">
+        <h2 id="preview-title">미리보기</h2>
+        <span id="source-chip" class="chip">기본값</span>
+      </div>
+      <div id="gauge" class="gauge"></div>
+      <div class="value-head">
+        <label for="value-range">바늘 값</label>
+        <output id="value-out" for="value-range">64 km/h</output>
+      </div>
+      <input id="value-range" class="range" type="range" min="0" max="160" step="any" value="64" aria-describedby="value-hint">
+      <div class="btn-row">
+        <button id="sweep-btn" class="btn primary" type="button" aria-pressed="false">자동 스윕 시작</button>
+        <button id="reset-btn" class="btn" type="button">기본값 복원</button>
+      </div>
+      <p id="value-hint" class="hint">슬라이더를 움직이면 바늘이 바로 반응합니다. 자동 스윕은 최솟값과 최댓값을 오가며 눈금 가독성을 확인하는 모드입니다.</p>
+    </section>
+
+    <div class="panels">
+      <section class="card" aria-labelledby="preset-title">
+        <div class="card-head">
+          <h2 id="preset-title">프리셋</h2>
+          <span class="badge">이 브라우저에만 저장</span>
+        </div>
+        <div class="fields">
+          <div class="field wide">
+            <label for="preset-name">프리셋 이름</label>
+            <div class="control">
+              <input id="preset-name" type="text" maxlength="40" placeholder="예: 내 차 속도계" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <div class="field wide">
+            <label for="preset-select">저장된 프리셋</label>
+            <div class="control">
+              <select id="preset-select" disabled>
+                <option value="">아직 저장된 프리셋이 없습니다</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="preset-save" class="btn primary" type="button">저장</button>
+          <button id="preset-load" class="btn" type="button" disabled>불러오기</button>
+          <button id="preset-dup" class="btn" type="button" disabled>복제</button>
+          <button id="preset-del" class="btn danger" type="button" disabled>삭제</button>
+        </div>
+        <p id="preset-empty-hint" class="hint">아직 저장된 프리셋이 없습니다. 이름을 입력하고 ‘저장’을 누르거나, 아래 템플릿에서 시작해 보세요. 같은 이름으로 다시 저장하면 덮어씁니다.</p>
+        <h3 class="subhead">템플릿에서 시작</h3>
+        <div id="template-buttons" class="chips"></div>
+      </section>
+
+      <section class="card" aria-labelledby="scale-title">
+        <div class="card-head">
+          <h2 id="scale-title">눈금과 숫자</h2>
+          <span class="badge">범위 · 각도 · 눈금</span>
+        </div>
+        <div id="fields-scale" class="fields"></div>
+      </section>
+
+      <section class="card" aria-labelledby="needle-title">
+        <div class="card-head">
+          <h2 id="needle-title">바늘과 중앙 표시</h2>
+          <span class="badge">길이 · 크기 · 표시</span>
+        </div>
+        <div id="fields-needle" class="fields"></div>
+      </section>
+
+      <section class="card" aria-labelledby="lines-title">
+        <div class="card-head">
+          <h2 id="lines-title">선과 호</h2>
+          <span class="badge">두께 · 경고 구간</span>
+        </div>
+        <div id="fields-lines" class="fields"></div>
+      </section>
+
+      <section class="card" aria-labelledby="colors-title">
+        <div class="card-head">
+          <h2 id="colors-title">색상</h2>
+          <span class="badge">부위별 색</span>
+        </div>
+        <p class="hint">길이와 글자 크기 값은 <strong>512px 내보내기 기준 픽셀</strong>입니다. 다른 크기로 내보내면 전체가 같은 비율로 커지거나 작아집니다.</p>
+        <div id="fields-colors" class="fields"></div>
+      </section>
+
+      <section class="card" aria-labelledby="export-title">
+        <div class="card-head">
+          <h2 id="export-title">내보내기</h2>
+          <span class="badge">SVG · PNG</span>
+        </div>
+        <div class="fields">
+          <div class="field wide">
+            <label for="export-size">내보내기 크기 (정사각형, px)</label>
+            <div class="control">
+              <input id="export-size" type="number" inputmode="numeric" min="64" max="2048" step="1" value="512" aria-describedby="h-export-size e-export-size">
+              <span class="hex">px</span>
+            </div>
+            <p class="fhint" id="h-export-size">원형 LCD 해상도에 맞추세요. 예: 240, 320, 480, 512, 800 (64~2048)</p>
+            <p class="ferr" id="e-export-size" hidden></p>
+          </div>
+        </div>
+        <div class="field check wide">
+          <label for="export-transparent"><input id="export-transparent" type="checkbox"><span>배경 투명하게 내보내기 (PNG에 유용)</span></label>
+        </div>
+        <div class="btn-row">
+          <button id="export-svg" class="btn primary" type="button">SVG 내보내기</button>
+          <button id="export-png" class="btn" type="button">PNG 내보내기</button>
+        </div>
+        <p class="hint">내보내는 파일에는 현재 바늘 값과 지금 보이는 디자인이 그대로 담깁니다. 파일은 브라우저의 다운로드 폴더에 저장됩니다.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>모든 설정과 프리셋은 이 브라우저(localStorage)에만 저장됩니다. 로그인·추적·네트워크 요청 없음.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" data-kind="info"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

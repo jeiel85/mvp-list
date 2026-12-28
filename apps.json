@@ -131,8 +131,9 @@
   "next": [],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-10",
-  "demo": null
+  "prune_after": "",
+  "demo": null,
+  "archived": true
  },
  {
   "date": "2026-12-03",
@@ -266,7 +267,7 @@
   "monetization": "기본 검사는 무료로 열고, 팀·브랜드별 금칙어와 대체 표현을 담은 맞춤 규칙 팩(JSON)을 유료로 판매한다. 문체 통일이 필요한 콘텐츠 팀이 반복 구매할 수 있다는 점이 근거다.",
   "source": "owner",
   "inspired_by": "용은님 요청",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -310,8 +311,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-13",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-05_165448-slop-lint/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-05_165448-slop-lint/",
+  "archived": true
  },
  {
   "date": "2026-12-06",
@@ -336,8 +338,9 @@
   "next": [],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-14",
-  "demo": null
+  "prune_after": "",
+  "demo": null,
+  "archived": true
  },
  {
   "date": "2026-12-07",
@@ -349,7 +352,7 @@
   "monetization": "기본 롤 테이블은 무료로 풀고 공포·사이버펑크·미스터리 테마 테이블 팩을 1회 구매로 판매한다. 세션 준비 시간을 줄여주는 콘텐츠 팩이라 재구매와 입소문이 기대된다.",
   "source": "https://d20bench.com",
   "inspired_by": "Show HN: D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -390,8 +393,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-15",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-07-gm-improv-desk/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-07-gm-improv-desk/",
+  "archived": true
  },
  {
   "date": "2026-12-07",
@@ -403,7 +407,7 @@
   "monetization": "기본 암호 퍼즐은 무료로 두고, 스토리 테마가 있는 추가 문제 팩(예: '냉전 암호국', '해적의 편지')을 1회 구매로 해금한다. 퍼즐 게임 이용자가 레벨 팩에 익숙하게 지불하는 시장이 근거다.",
   "source": "https://raemond.com/enigma/",
   "inspired_by": "Show HN: German Enigma Machine Walkthrough",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -446,8 +450,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-15",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-07_150209-cipher-puzzle-desk/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-07_150209-cipher-puzzle-desk/",
+  "archived": true
  },
  {
   "date": "2026-12-07",
@@ -459,7 +464,7 @@
   "monetization": "베스트 컷 추천, 세션 저장, CSV 내보내기 같은 작업 흐름 기능을 1회 결제(예: 9,000원) 언락으로 판매한다. 사진가들은 이미 Photo Mechanic·Aftershoot 같은 유료 셀렉 도구에 비용을 지불하고 있어 지불 의향이 검증된 시장이다.",
   "source": "https://github.com/boutell/tinydvd",
   "inspired_by": "Show HN: TinyDVD shrinks DVDs by 75% while preserving menus and special features",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -508,8 +513,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-15",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-07_180124-burst-photo-culler/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-07_180124-burst-photo-culler/",
+  "archived": true
  },
  {
   "date": "2026-12-08",
@@ -521,7 +527,7 @@
   "monetization": "날개·동체 템플릿 팩과 인쇄용 SVG 도면 내보내기를 1회 결제로 판매한다. 취미 로켓 제작자는 키트와 도면에 이미 돈을 쓰고, 반복 설계할수록 템플릿 수요가 생긴다.",
   "source": "https://www.henryspeiser.com/projects/custom-rocket",
   "inspired_by": "Show HN: We built a supersonic rocket from scratch",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -563,8 +569,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-16",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-08-rocket-stability-lab/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-08-rocket-stability-lab/",
+  "archived": true
  },
  {
   "date": "2026-12-08",
@@ -576,7 +583,7 @@
   "monetization": "고해상도(4K) 내보내기와 프리미엄 바이옴 팔레트 팩을 1회 결제로 판매한다. 게임 잼·프로토타입용 에셋에 소액을 지불하는 인디 개발자층이 이미 존재하고 로우폴리 에셋 마켓도 활성화되어 있기 때문이다.",
   "source": "https://helsinki.catjam.fi/",
   "inspired_by": "Show HN: Low-Poly Version of Helsinki",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -618,8 +625,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-16",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-08_120122-lowpoly-island-forge/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-08_120122-lowpoly-island-forge/",
+  "archived": true
  },
  {
   "date": "2026-12-08",
@@ -631,7 +639,7 @@
   "monetization": "무료 슬라이서로 유입을 만들고, 애니메이션 프리셋과 팔레트 팩을 1회 구매 상품으로 판매한다. 게임잼 직전에 바로 쓸 수 있는 소재라는 점이 구매 근거다.",
   "source": "https://github.com/xikhar/pixelcore",
   "inspired_by": "xikhar/pixelcore",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -673,8 +681,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-16",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-08_180012-sprite-sheet-surgeon/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-08_180012-sprite-sheet-surgeon/",
+  "archived": true
  },
  {
   "date": "2026-12-09",
@@ -686,7 +695,7 @@
   "monetization": "무료는 단어 30개까지 저장 가능하고, 1회 결제(약 $5)로 무제한 단어장·Anki/CSV 내보내기·인쇄용 복습 시트를 해금한다. 언어 학습자는 복습 덱 내보내기와 인쇄 자료에 이미 지불 의향이 있으며, 서버 없는 1회성 결제라 운영비가 들지 않는다.",
   "source": "https://palimpscape.com",
   "inspired_by": "Show HN: Replace ads with words you want to learn",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -728,8 +737,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-17",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-09-context-vocab-garden/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-09-context-vocab-garden/",
+  "archived": true
  },
  {
   "date": "2026-12-09",
@@ -741,7 +751,7 @@
   "monetization": "핵심 기능은 무료로 제공하고, 로고·브랜드 색상 적용, 무제한 리포트 템플릿 저장, 고해상도 PNG 내보내기를 1회 결제(예: $9) 프로 언락으로 판매한다. 매달 반복되는 고객 리포트 작업을 줄이고 결과물을 전문적으로 보이게 하려는 프리랜서에게 지불 이유가 분명하다.",
   "source": "https://postbirdapp.com/",
   "inspired_by": "Show HN: Postbird – Lightweight Postgres GUI for Mac, Linux and Windows",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -789,8 +799,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-17",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-09_120024-one-page-report/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-09_120024-one-page-report/",
+  "archived": true
  },
  {
   "date": "2026-12-09",
@@ -802,7 +813,7 @@
   "monetization": "중간·기말 대비 문제 팩(100문항 + 단계별 해설)을 일회성으로 판매한다. 대학생이 시험 직전 기출·해설 팩을 유료로 구매하는 관행이 있고, 무료 증명 검증 도구가 자연스러운 유입 경로가 된다.",
   "source": "https://github.com/google-deepmind/formal-papers",
   "inspired_by": "google-deepmind/formal-papers",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -848,8 +859,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-17",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-09_180321-proof-pad/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-09_180321-proof-pad/",
+  "archived": true
  },
  {
   "date": "2026-12-10",
@@ -861,7 +873,7 @@
   "monetization": "언어별·상황별 코드 스니펫 팩(예: React, 알고리즘 면접)과 무제한 커스텀 스니펫 잠금 해제를 3~5달러 1회 결제로 판다. 타이핑 연습 사용자는 꾸준히 새 연습 소재를 원하고, Monkeytype 같은 연습 앱 커뮤니티가 자발적 후원으로 유지되는 점이 근거다.",
   "source": "https://github.com/HKUDS/Game-Anything",
   "inspired_by": "HKUDS/Game-Anything",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -905,8 +917,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-18",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-10-code-typing-dojo/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-10-code-typing-dojo/",
+  "archived": true
  },
  {
   "date": "2026-12-10",
@@ -918,7 +931,7 @@
   "monetization": "300DPI 인쇄용 고해상도 내보내기와 도무송 모양·시트 프리셋 팩을 1회 결제(약 3,000~5,000원)로 판매한다. 사진 굿즈를 소량 제작하는 개인 창작자는 인쇄 품질과 모양 다양성에 기꺼이 돈을 쓴다.",
   "source": "https://thestickerkitchen.com",
   "inspired_by": "Show HN: The Sticker Kitchen – Turn one photo into fun, physical, vinyl stickers",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -959,8 +972,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-18",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-10_120312-diecut-sticker-sheet/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-10_120312-diecut-sticker-sheet/",
+  "archived": true
  },
  {
   "date": "2026-12-10",
@@ -972,7 +986,7 @@
   "monetization": "5MB 초과 파일, 일괄 봉인, 브랜드 캡슐 템플릿을 1회 결제(약 9,900원)로 해제합니다. 프라이버시 유틸리티는 평생 라이선스 일회 구매가 잘 되는 카테고리이고, 무료 용량 한도가 결제로 넘어가는 자연스러운 이유가 됩니다.",
   "source": "https://canaryfile.com",
   "inspired_by": "Show HN: Canaryfile. Post-quantum E2EE file sending",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1021,8 +1035,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-18",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-10_180224-sealed-file-capsule/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-10_180224-sealed-file-capsule/",
+  "archived": true
  },
  {
   "date": "2026-12-11",
@@ -1034,7 +1049,7 @@
   "monetization": "무료 도구에 원룸·스튜디오·카페 배치 템플릿 팩 10종을 약 $5 1회 구매로 판매한다. 페이퍼 플래너와 인테리어 앱에서 사람들이 이미 배치 템플릿에 돈을 내는 시장이 근거다.",
   "source": "https://commonplace-technologies.github.io/kernel/testbed/",
   "inspired_by": "Show HN: A modeling kernel for architecture based on paper surfaces, built solo",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1079,8 +1094,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-19",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-11-iso-room-planner/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-11-iso-room-planner/",
+  "archived": true
  },
  {
   "date": "2026-12-11",
@@ -1105,8 +1121,9 @@
   "next": [],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-19",
-  "demo": null
+  "prune_after": "",
+  "demo": null,
+  "archived": true
  },
  {
   "date": "2026-12-11",
@@ -1118,7 +1135,7 @@
   "monetization": "기본 미리보기와 저해상도 STL은 무료로 두고, 고해상도(예: 200x200 이상) STL 내보내기와 프리셋 팩을 소액 일회 결제로 연다. 3D 프린팅 취미 시장에는 이미 유료 리소그래피·부조 생성 도구가 존재하고, 판매자는 결과물 품질을 위해 몇 달러를 지불하므로 근거가 있다.",
   "source": "https://pistograph.com",
   "inspired_by": "Show HN: pistograph - Design and 3D print a pyramid relief",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1159,8 +1176,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-19",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-11_180012-photo-relief-forge/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-11_180012-photo-relief-forge/",
+  "archived": true
  },
  {
   "date": "2026-12-12",
@@ -1172,7 +1190,7 @@
   "monetization": "고해상도 개인화 독서 포스터와 테마 템플릿 팩을 1회 결제로 판매한다. 개인화 연말 포스터·인쇄물에 이미 돈을 쓰는 수요가 있고, 생성이 브라우저에서 끝나 서버 비용이 들지 않는다.",
   "source": "https://github-unwrapped.netlify.app",
   "inspired_by": "Show HN: GitHub Unwrapped – any GitHub profile as an animated story, no login",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1214,8 +1232,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-20",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-12-reading-year-recap/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-12-reading-year-recap/",
+  "archived": true
  },
  {
   "date": "2026-12-12",
@@ -1227,7 +1246,7 @@
   "monetization": "한 번 결제로 '올해 다크스카이 달력' 인쇄용 팩과 여러 관측지 로그북 잠금 해제. 천체 사진가들이 PhotoPills 같은 계획 앱에 일회성 결제를 하는 것이 확인된 지출 패턴이라 근거가 있다.",
   "source": "https://unplugstays.com/",
   "inspired_by": "Show HN: I scored 12k stays near national parks for dark skies and quiet",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1270,8 +1289,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-20",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-12_120512-dark-sky-window/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-12_120512-dark-sky-window/",
+  "archived": true
  },
  {
   "date": "2026-12-12",
@@ -1283,7 +1303,7 @@
   "monetization": "핵심 생성기는 무료로 열어두고, Figma·Tailwind용 전체 색상 램프와 다크모드 프리셋이 담긴 '디자인 토큰 팩'을 1회 결제(약 $9)로 판매한다. 유사 팔레트 도구들이 템플릿과 프로 기능으로 유료 전환하는 것이 근거다.",
   "source": "https://colorschemer.com/app",
   "inspired_by": "Show HN: I built a desktop app for creating and exporting color systems",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1325,8 +1345,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-20",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-12_180212-contrast-palette-forge/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-12_180212-contrast-palette-forge/",
+  "archived": true
  },
  {
   "date": "2026-12-13",
@@ -1338,7 +1359,7 @@
   "monetization": "계절 테마와 식단·집안일 위젯이 들어간 템플릿 팩을 1회 구매(약 $5)로 판매한다. 기성 구독형 대시보드와 유료 대시보드 템플릿이 이미 거래되는 시장이 근거다.",
   "source": "https://hzqtc.github.io/2026/11/turn-an-old-ipad-into-a-wall-dashboard-with-glance.html",
   "inspired_by": "Show HN: Turning an old iPad into an always-on wall dashboard",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1388,8 +1409,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-21",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-13-kitchen-wall-dashboard/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-13-kitchen-wall-dashboard/",
+  "archived": true
  },
  {
   "date": "2026-12-13",
@@ -1401,7 +1423,7 @@
   "monetization": "무료 도구로 유입을 만들고 40종 프리셋·4K 내보내기·팔레트 팩을 1회 구매(약 $6)로 잠금 해제한다. itch.io와 Gumroad에서 텍스처 팩이 꾸준히 판매되는 시장이 근거다.",
   "source": "https://rdui.app",
   "inspired_by": "Show HN: RDUI – Reaction Diffusion Sandbox (WebGPU)",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1441,8 +1463,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-21",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-13_120424-seamless-texture-lab/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-13_120424-seamless-texture-lab/",
+  "archived": true
  },
  {
   "date": "2026-12-13",
@@ -1454,7 +1477,7 @@
   "monetization": "무료는 3곡까지, 평생 이용권(예: 9,900원)으로 곡·루프 프리셋 무제한과 연습 노트 내보내기를 해금. 근거: Amazing Slow Downer·Transcribe! 같은 구간 반복·속도 조절 앱이 오랫동안 유료로 판매되어 온 검증된 지불 의향이 있고, 설치형 앱 대신 브라우저에서 즉시 쓰는 가벼움이 차별점이 된다.",
   "source": "https://github.com/victorcarrico/oiapeda",
   "inspired_by": "Show HN: OiaPeda, a tiny jukebox on your home WiFi",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1494,8 +1517,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-21",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-13_180424-practice-loop-player/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-13_180424-practice-loop-player/",
+  "archived": true
  },
  {
   "date": "2026-12-14",
@@ -1507,7 +1531,7 @@
   "monetization": "기본 키트는 무료로 두고 추가 드럼 키트·패턴 팩을 1회 3~5달러에 판매한다. 음악 제작자는 샘플·루프 팩 구매에 이미 익숙하고, 정적 페이지라 파일 배포만으로 결제 상품을 운영할 수 있다.",
   "source": "https://technomachina.surge.sh/",
   "inspired_by": "Show HN: Technomachina – A techno music generator running in the browser",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1555,8 +1579,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-22",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-14-techno-loop-kit/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-14-techno-loop-kit/",
+  "archived": true
  },
  {
   "date": "2026-12-14",
@@ -1568,7 +1593,7 @@
   "monetization": "5장 초과 배치 처리, 커스텀 프리셋, 페이지 총용량 목표 모드를 묶은 4~6달러 일회성 언락. TinyPNG류 배치 압축에 이미 유료 수요가 있고, 프리랜서가 작업 도구에 소액 결제하는 패턴이 근거다.",
   "source": "https://cribbinsb.github.io/nanocodec/",
   "inspired_by": "Show HN: I left AI agents running for 15 days to build a video codec",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1610,8 +1635,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-22",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-14_120112-image-budget-press/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-14_120112-image-budget-press/",
+  "archived": true
  },
  {
   "date": "2026-12-14",
@@ -1623,7 +1649,7 @@
   "monetization": "브랜드 테마와 고해상도 내보내기를 1회 결제(예: 4,900원)로 해금합니다. 인디 개발자는 랜딩페이지 전환율을 위해 유료 템플릿·목업 툴에 이미 지불하므로, 무료 1개 프로젝트 후 유료 해금이 자연스럽습니다.",
   "source": "https://github.com/physiclaw/PhysiClaw",
   "inspired_by": "Show HN: A robot that physically operate an iPhone",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1666,8 +1692,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-22",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-14_180312-tap-tour-studio/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-14_180312-tap-tour-studio/",
+  "archived": true
  },
  {
   "date": "2026-12-15",
@@ -1679,7 +1706,7 @@
   "monetization": "로고와 고객명이 들어간 견적서 PNG 내보내기·프리셋 무제한 저장을 1회 결제(약 5,000원)로 해금한다. 주문 견적을 반복해서 보내는 소규모 출력 farm은 브랜딩된 견적서에 기꺼이 소액을 지불한다.",
   "source": "https://p3dk.com/",
   "inspired_by": "Show HN: P3dK – a 3D-printing workbench that runs in the browser",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1726,8 +1753,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-23",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-15-stl-print-quote/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-15-stl-print-quote/",
+  "archived": true
  },
  {
   "date": "2026-12-15",
@@ -1739,7 +1767,7 @@
   "monetization": "흔한 홈랩 구성(Proxmox, Docker, IoT VLAN 등)의 서브넷 템플릿 팩을 1회 결제로 판매한다. 매번 처음부터 대역을 계산하는 사용자가 템플릿을 불러와 바로 시작할 수 있어 지불 이유가 분명하다.",
   "source": "https://ipv4.dev.sarl/",
   "inspired_by": "Show HN: IPv4 Explorer, every IPv4 address on one zoomable map",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1780,8 +1808,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-23",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-15_120312-subnet-map-planner/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-15_120312-subnet-map-planner/",
+  "archived": true
  },
  {
   "date": "2026-12-15",
@@ -1793,7 +1822,7 @@
   "monetization": "추가 스위치 프로필과 완성된 타건 WAV 베드가 담긴 'Foley Pack'을 5~7달러에 일회성 판매한다. 크리에이터가 스트림 오버레이·효과음 팩에 소액을 결제하는 관행이 근거이며, 정적 다운로드로 전달할 수 있다.",
   "source": "https://clackety.hunvreus.workers.dev/",
   "inspired_by": "Show HN: Clackety – Mechanical keyboard sounds for the web",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1837,8 +1866,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-23",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-15_180424-keystroke-foley-studio/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-15_180424-keystroke-foley-studio/",
+  "archived": true
  },
  {
   "date": "2026-12-16",
@@ -1850,7 +1880,7 @@
   "monetization": "기본 상자 2종은 무료로 열고, 개더박스·파우치·서랍형 등 12종 전개도 템플릿 팩을 7~9달러 1회 결제로 판매한다. 셀러는 제품별로 여러 상자 규격이 필요해 무료 도구로 유입된 뒤 템플릿 팩을 충동 구매하기 쉽다.",
   "source": "https://erdos.dev/polyhedra/#cuboctahedron",
   "inspired_by": "Show HN: Polyhedron nets, rearrange and fold in SVG+JS",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1893,8 +1923,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-24",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-16-box-net-forge/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-16-box-net-forge/",
+  "archived": true
  },
  {
   "date": "2026-12-16",
@@ -1906,7 +1937,7 @@
   "monetization": "획 스타일·이징 프리셋 팩과 워터마크 없는 일괄 SVG 내보내기를 1회 구매로 해금한다. 로고 리빌 애니메이션은 외주·템플릿 시장이 형성되어 있어, 결과물을 바로 납품해야 하는 디자이너가 소액 결제할 근거가 분명하다.",
   "source": "https://svglinux.pages.dev",
   "inspired_by": "Show HN: SVG that boots Linux",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -1950,8 +1981,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-24",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-16_120224-stroke-reveal-studio/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-16_120224-stroke-reveal-studio/",
+  "archived": true
  },
  {
   "date": "2026-12-16",
@@ -1963,7 +1995,7 @@
   "monetization": "무료 핵심 기능에 더해 자주 쓰는 상태기계 패턴(인증, 결제, 재시도, 미디어 플레이어 등) 템플릿 팩과 테마/대형 캔버스 내보내기를 9달러 1회 결제로 판매한다. 다이어그램 도구 사용자는 문서·강의용 완성 예제에 기꺼이 소액을 지불한다.",
   "source": "https://github.com/ocelotlang/ocelot",
   "inspired_by": "Show HN: Ocelot – Compiled programming language for modelling programs with FSP",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2009,8 +2041,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-24",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-16_180324-state-trace-sketch/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-16_180324-state-trace-sketch/",
+  "archived": true
  },
  {
   "date": "2026-12-17",
@@ -2022,7 +2055,7 @@
   "monetization": "세로 9:16·4K 출력과 워터마크 제거를 1회 결제(약 $6)로 해금한다. 코드 튜토리얼 크리에이터는 이미 화면 녹화·편집 도구에 비용을 쓰고 영상을 반복 제작하므로, 일회성 업그레이드 수요가 현실적이다.",
   "source": "https://github.com/zhenbai123/GPT-code-video-skills",
   "inspired_by": "zhenbai123/GPT-code-video-skills",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2064,8 +2097,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-25",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-17-code-reel-studio/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-17-code-reel-studio/",
+  "archived": true
  },
  {
   "date": "2026-12-17",
@@ -2077,7 +2111,7 @@
   "monetization": "1회 결제형 '기념 책 템플릿 + 질문 덱' 팩을 판매한다. StoryWorth 같은 유료 가족 인터뷰 서비스가 구독으로 성립하는 시장이며, 프라이버시를 중시하는 가족은 클라우드 구독보다 소장형 템플릿을 선호한다.",
   "source": "https://wisdomtable.ai/",
   "inspired_by": "Show HN: I'm 80 and built a wisdom playground with AI",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2120,8 +2154,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-25",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-17_120212-family-story-vault/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-17_120212-family-story-vault/",
+  "archived": true
  },
  {
   "date": "2026-12-17",
@@ -2133,7 +2168,7 @@
   "monetization": "짧은 메모 전송은 무료로 열고, 더 긴 텍스트·파일 전송과 광고 없는 사용을 한 번만 결제하는 프로 언락으로 판매한다. 에어갭·현장 작업처럼 반복적으로 긴 데이터를 옮기는 사용자는 일회성 결제나 팁에 기꺼이 비용을 낼 이유가 분명하다.",
   "source": "https://sparkyniner.github.io/undertone/",
   "inspired_by": "Show HN: Undertone – Offline encrypted messaging using near-ultrasonic sound",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2178,8 +2213,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-25",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-17_180124-sound-drop-beam/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-17_180124-sound-drop-beam/",
+  "archived": true
  },
  {
   "date": "2026-12-18",
@@ -2191,7 +2227,7 @@
   "monetization": "무료로 시뮬레이션과 저장을 제공하고, 고해상도 평면도 PNG 내보내기와 마당 모양·식재 템플릿 팩을 1회 결제(약 9,000원)로 판매한다. 물길 공사를 앞둔 사용자는 계획서 이미지와 참고 템플릿에 기꺼이 소액을 지불한다.",
   "source": "https://tactile.earth/cloudburst/",
   "inspired_by": "Show HN: A relief map you can pour water on",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2236,8 +2272,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-26",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-18-yard-water-flow-lab/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-18-yard-water-flow-lab/",
+  "archived": true
  },
  {
   "date": "2026-12-18",
@@ -2249,7 +2286,7 @@
   "monetization": "팀 리뷰 체크리스트와 위험 판단 규칙 템플릿 팩을 일회성 구매(예: $9)로 판매한다. 리뷰 기준을 커스터마이즈해 반복 사용하는 팀 리드에게 구매할 이유가 생긴다.",
   "source": "https://whiteboard.build/",
   "inspired_by": "Show HN: Whiteboard (YC W26) – code review for the 10k-line PR",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2295,8 +2332,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-26",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-18_120312-diff-review-radar/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-18_120312-diff-review-radar/",
+  "archived": true
  },
  {
   "date": "2026-12-18",
@@ -2308,7 +2346,7 @@
   "monetization": "32×32 걷기 시트는 무료로 두고, 약 $9 일회성 결제로 64×64 시트, 추가 보행 패턴(달리기·잠행·짐 나르기), JSON 프레임 메타데이터, 상업적 이용 라이선스를 해금한다. 픽셀 아티스트와 인디 개발자는 이미 Aseprite와 스프라이트 팩에 소액을 지불하고 있어, 캐릭터 하나를 몇 분 만에 완성해 주는 도구의 일회성 결제나 보행 프리셋 팩 판매가 현실적이다.",
   "source": "https://github.com/cayden970207/nb3-pixel-character-craft",
   "inspired_by": "cayden970207/nb3-pixel-character-craft",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2352,8 +2390,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-26",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-18_180412-pixel-gait-studio/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-18_180412-pixel-gait-studio/",
+  "archived": true
  },
  {
   "date": "2026-12-19",
@@ -2365,7 +2404,7 @@
   "monetization": "매출·재고·설문용 질문 템플릿 팩을 1회 결제(약 $9)로 판매한다. 유사 데스크톱 분석 도구가 1회 구매로 팔리고 있고, CSV를 업로드하지 않으려는 사용자는 로컬 도구에 기꺼이 비용을 낸다.",
   "source": "https://dotplane.ai/app",
   "inspired_by": "Show HN: Dotplane, SQL editor with built-in data analysis",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2407,8 +2446,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-27",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-19-csv-question-desk/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-19-csv-question-desk/",
+  "archived": true
  },
  {
   "date": "2026-12-19",
@@ -2420,7 +2460,7 @@
   "monetization": "기본 복습은 무료로 두고, 한 번 결제하면 과목별 카드 묶음 가져오기·내보내기와 인쇄용 복습 시트 템플릿을 잠금 해제한다. 시험 기간에 과목을 바꿔 가며 쓰는 학생이 반복 구매보다 한 번의 소액 결제를 선택하기 쉽다.",
   "source": "https://wisetom.com/practice/",
   "inspired_by": "Show HN: WiseTom, a personal tutor that helps you learn and remember anything",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2468,8 +2508,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-27",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-19_120312-recall-teachback-coach/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-19_120312-recall-teachback-coach/",
+  "archived": true
  },
  {
   "date": "2026-12-19",
@@ -2481,7 +2522,7 @@
   "monetization": "일괄 변환, 프리셋 저장, 큰 파일 처리를 1회 결제로 해금한다. 파일을 서버에 올리지 않는다는 신뢰가 있어 소액 결제 전환 근거가 된다.",
   "source": "https://github.com/FedNazar/KittenRed",
   "inspired_by": "Show HN: Kitten Red – compression ratios close to zlib -9, LZ4-like decode speed",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2528,8 +2569,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-27",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-19_180212-fit-upload-limit/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-19_180212-fit-upload-limit/",
+  "archived": true
  },
  {
   "date": "2026-12-20",
@@ -2541,7 +2583,7 @@
   "monetization": "세션 요약을 팀·클라이언트용 브랜드 리포트로 내보내는 1회 결제 언락. 개발자들이 디버깅·회고 자료에 기꺼이 비용을 쓰고, 유사한 개발자 도구가 프로 기능·템플릿 팩으로 판매되는 사례가 근거입니다.",
   "source": "https://github.com/ktataa/patchbay",
   "inspired_by": "Show HN: A live map of what your agents are doing",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2583,8 +2625,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-28",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-20-agent-run-timeline/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-20-agent-run-timeline/",
+  "archived": true
  },
  {
   "date": "2026-12-20",
@@ -2596,7 +2639,7 @@
   "monetization": "계산 결과 옆에 '이 모델이 들어가는 최소 GPU·RAM·SSD' 구성을 제시하고 구매 링크를 붙이는 어필리에이트 수익. 문제가 '돌아가는지 확인 → 장비 구매'로 바로 이어져 구매 의도가 높고, 로컬 추론 도구는 광고 단가도 높은 편이다.",
   "source": "https://github.com/V3sr/chonk.cpp",
   "inspired_by": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2643,8 +2686,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-28",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-20_120222-local-llm-rig-estimator/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-20_120222-local-llm-rig-estimator/",
+  "archived": true
  },
  {
   "date": "2026-12-20",
@@ -3928,5 +3972,63 @@
   "repo": null,
   "prune_after": "2027-01-05",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-28_120209-cursor-anim-forge/"
+ },
+ {
+  "date": "2026-12-28",
+  "dir": "2026-12-28_180024-gauge-face-forge",
+  "slug": "gauge-face-forge",
+  "title": "다이얼 계기판 공방",
+  "one_liner": "DIY 대시보드 제작자가 속도계·배터리계 눈금, 경고 구간, 바늘을 직접 설계하고 미리 움직여 본 뒤 SVG/PNG로 내보낼 수 있다.",
+  "target_user": "ESP32와 원형 LCD로 차량용·전기차 개조 계기판을 만드는 메이커, 심레이싱 대시보드 제작자, 오토바이 커스텀 미터를 만드는 소규모 제작자",
+  "monetization": "기본 편집·미리보기는 무료로 두고, 완성된 게이지 스킨 템플릿 팩(전기차 배터리계, 터보 부스트계, 타코미터 등 10~12종)과 일괄 내보내기를 1회 구매(약 $7)로 판매한다. 대상이 취미로 하드웨어를 사고파는 메이커라 소액 결제 저항이 낮고, 템플릿은 코드가 아니라 디자인 자산이라 계속 팩을 늘려 재판매할 수 있다.",
+  "source": "https://github.com/zhengnanli/round-gauge",
+  "inspired_by": "Show HN: An ESP32 Car Gauge",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-28_180024",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-28 18:16 MVP 2026-12-28_180024 (trend): gauge-face-forge"
+  ],
+  "files": 12,
+  "code_lines": 2076,
+  "tests": "26",
+  "test_summary": "26 tests passed (node --test app/); browser smoke: 12 buttons, 9 enabled clicked, loadErrors 0, clickErrors 0, external 0; 추가 Playwright 점검에서 저장/덮어쓰기/불러오기/복제/삭제/새로고침 유지, SVG·PNG(320/240px) 다운로드, 자동 스윕, 입력 검증 확인",
+  "done": [
+   "원형 게이지 편집기: 최솟값/최댓값, 시작 각도, 스윕 각도, 큰/작은 눈금 수, 자동 번호 라벨(표시 간격·크기)",
+   "경고 구간 호(경고 시작값→최댓값), 중앙 값/단위 표시, 부위별 색상 10종과 길이·두께 조절",
+   "바늘 값 슬라이더와 자동 스윕(왕복) 미리보기, 슬라이더 조작 시 스윕 자동 정지",
+   "프리셋 저장·덮어쓰기·불러오기·복제·삭제(localStorage), 새로고침 후 유지",
+   "기본 템플릿 4종(속도계, 배터리 잔량, 타코미터, 터보 부스트)과 기본값 복원",
+   "SVG/PNG 내보내기: 64~2048px 정사각형 크기, 배경 투명 옵션, 파일명 자동 생성",
+   "한국어 입력 검증 메시지(필드별 인라인 오류, 잘못된 값은 미리보기에 반영하지 않음)",
+   "모바일 우선(375px) 반응형 다크 UI, 키보드 접근성, lang=ko, title, 외부 요청 없음",
+   "순수 로직 모듈(gauge.js, presets.js)과 node:test 단위 테스트 26개"
+  ],
+  "not_done": [
+   "낮은 값 쪽 경고 구간(예: 배터리 부족)은 지원하지 않음 — 경고 호는 경고 시작값→최댓값만 가능",
+   "게이지 위 직접 드래그 편집, 실행 취소/다시 실행 없음",
+   "천 단위 구분 기호·접두/접미사·임의 라벨·게이지 제목 텍스트 등 라벨 형식 고정",
+   "프리셋 파일 가져오기/내보내기, 일괄 내보내기, 템플릿 팩 판매(수익화) 미구현",
+   "SVG에 폰트 미포함(시스템 산세리프) — 다른 환경에서 글자 폭이 약간 달라질 수 있음. PNG는 브라우저 캔버스 변환에 의존",
+   "자동 스윕 속도 조절 불가(왕복 약 5.6초 고정), 여러 계기판 동시 편집/대시보드 미리보기 없음",
+   "마지막 편집 상태 자동 복원 없음(새로 열면 기본 속도계로 시작, 프리셋은 유지)"
+  ],
+  "next": [
+   "낮은 쪽 경고 구간과 다중 경고 밴드(주의/위험)를 추가하고, 눈금 호·바늘·라벨을 드래그로 직접 조정하게 만들어 제작 속도를 높인다",
+   "LVGL/Arduino 코드 스니펫 생성과 해상도별 PNG 일괄 내보내기, 프리셋 파일 공유를 붙여 실제 펌웨어 작업 흐름에 바로 꽂히게 한다",
+   "검증된 게이지 스킨 템플릿 팩(전기차 배터리계, 터보 부스트계 등)을 유료로 판매하고, 무료 편집기에서 템플릿 미리보기→결제→적용 흐름을 만든다"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-05",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-28_180024-gauge-face-forge/"
  }
 ]
