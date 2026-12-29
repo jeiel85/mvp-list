@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1222">
+  <meta name="description" content="음원을 브라우저에서만 처리해 가운데(보컬)를 지우거나 키우고, 3밴드 EQ와 루프 연습 구간을 적용한 뒤 WAV로 내보내는 연습용 트랙 메이커.">
+  <title>센터 채널 커터 · 보컬 제거·강조 연습 트랙 메이커</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="38" height="38" rx="12" fill="#122238"/>
+        <path d="M11 12v16M29 12v16" stroke="#5eead4" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 9v22" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 6"/>
+      </svg>
+      <div>
+        <p class="eyebrow">오프라인 연습 트랙 메이커</p>
+        <h1>센터 채널 커터</h1>
+      </div>
+    </div>
+    <p class="tagline">가운데(보컬)는 지우고, 반주는 남기고, 힘든 구간은 반복해서.<br>
+      음원은 서버로 올리지 않고 이 브라우저 안에서만 처리해요.</p>
+  </header>
+
+  <main id="main" class="layout">
+    <noscript>
+      <p class="card msg error">이 앱은 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켠 뒤 다시 열어 주세요.</p>
+    </noscript>
+
+    <!-- 1. 파일 -->
+    <section class="card span-2" aria-labelledby="fileTitle">
+      <div class="step-head">
+        <span class="step" aria-hidden="true">1</span>
+        <h2 id="fileTitle">음원 불러오기</h2>
+      </div>
+      <label class="dropzone" id="dropZone" for="fileInput">
+        <span class="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 16V5m0 0L7.5 9.5M12 5l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/>
+          </svg>
+        </span>
+        <span class="drop-text">
+          <strong id="dropTitle">MP3 · WAV · OGG 파일 고르기</strong>
+          <span class="drop-sub">또는 이 영역으로 파일을 끌어다 놓으세요. 최대 100MB, 서버 전송 없음.</span>
+        </span>
+        <span class="drop-cta" aria-hidden="true">파일 찾기</span>
+        <input class="sr-only" id="fileInput" type="file" accept="audio/*,.mp3,.wav,.ogg,.oga,.m4a,.aac,.flac,.opus">
+      </label>
+      <p class="file-meta" id="fileInfo" hidden></p>
+      <p class="msg" id="fileStatus" role="status" aria-live="polite" hidden></p>
+      <p class="msg error" id="fileError" role="alert" hidden></p>
+    </section>
+
+    <!-- 2. 재생 & 파형 -->
+    <section class="card" aria-labelledby="playerTitle">
+      <div class="step-head">
+        <span class="step" aria-hidden="true">2</span>
+        <h2 id="playerTitle">듣고 구간 잡기</h2>
+      </div>
+
+      <div class="transport" role="group" aria-label="재생 컨트롤">
+        <button class="btn play" id="playBtn" type="button" disabled aria-pressed="false">
+          <svg class="icon icon-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <svg class="icon icon-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+          <span id="playLabel">재생</span>
+        </button>
+        <button class="btn" id="backBtn" type="button" disabled aria-label="5초 뒤로">&minus;5초</button>
+        <button class="btn" id="fwdBtn" type="button" disabled aria-label="5초 앞으로">+5초</button>
+        <button class="btn toggle" id="abBtn" type="button" disabled aria-pressed="false" aria-describedby="abHint">
+          <span class="toggle-dot" aria-hidden="true"></span><span id="abLabel">A/B 원음 듣기</span>
+        </button>
+      </div>
+      <p class="hint" id="abHint">A/B 버튼을 누르면 처리된 소리와 원음을 바로 번갈아 들을 수 있어요. 비교 중에도 내보내기는 처리된 결과로 만들어집니다.</p>
+
+      <div class="time-row">
+        <span class="time" id="curTime">0:00</span>
+        <span class="source-badge" id="sourceBadge" hidden>처리음</span>
+        <span class="time" id="durTime">0:00</span>
+      </div>
+
+      <div class="wave-wrap" id="waveWrap">
+        <canvas id="wave" role="slider" tabindex="-1" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="불러온 음원 없음" aria-disabled="true"></canvas>
+        <p class="wave-empty" id="waveEmpty">파일을 불러오면 여기에 파형이 그려집니다</p>
+      </div>
+      <p class="hint wave-hint">파형을 누르거나 드래그해 이동 · 파형에 포커스를 두고 ←/→ 2초, Shift+←/→ 10초, Space 재생/일시정지</p>
+      <p class="msg error" id="audioMsg" role="alert" hidden></p>
+
+      <div class="loop-row" role="group" aria-label="루프 연습 구간">
+        <button class="btn" id="loopStartBtn" type="button" disabled>시작점 지정</button>
+        <button class="btn" id="loopEndBtn" type="button" disabled>끝점 지정</button>
+        <button class="btn toggle" id="loopToggle" type="button" disabled aria-pressed="false">
+          <span class="toggle-dot" aria-hidden="true"></span>루프
+        </button>
+        <button class="btn ghost" id="loopClearBtn" type="button" disabled>구간 지우기</button>
+      </div>
+      <p class="loop-info" id="loopInfo" role="status" aria-live="polite">재생 중 원하는 지점에서 ‘시작점 지정’과 ‘끝점 지정’을 누르면 그 구간을 반복할 수 있어요.</p>
+    </section>
+
+    <!-- 3. 소리 다듬기 -->
+    <section class="card" aria-labelledby="toneTitle">
+      <div class="step-head">
+        <span class="step" aria-hidden="true">3</span>
+        <h2 id="toneTitle">소리 다듬기</h2>
+      </div>
+
+      <fieldset class="group">
+        <legend>미드 / 사이드 밸런스</legend>
+        <p class="group-hint">가운데는 보컬·리드처럼 좌우 중앙에 놓인 소리, 사이드는 반주처럼 좌우로 퍼진 소리예요. 슬라이더를 움직이면 바로 반영됩니다.</p>
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="centerDb">가운데 (보컬·리드)</label>
+            <output id="centerDbOut" for="centerDb">0 dB</output>
+          </div>
+          <input type="range" id="centerDb" data-setting="centerDb" min="-40" max="12" step="0.5" value="0" aria-describedby="centerHint">
+          <p class="hint" id="centerHint">왼쪽 끝(−40 dB)은 가운데를 거의 지우고, +는 가운데를 키워요.</p>
+        </div>
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="sideDb">사이드 (반주·공간음)</label>
+            <output id="sideDbOut" for="sideDb">0 dB</output>
+          </div>
+          <input type="range" id="sideDb" data-setting="sideDb" min="-40" max="12" step="0.5" value="0" aria-describedby="sideHint">
+          <p class="hint" id="sideHint">−40 dB로 내리면 좌우에 퍼진 반주 성분이 거의 사라지고, +는 사이드를 키워요.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>3밴드 EQ</legend>
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="lowDb">저음 · 200 Hz</label>
+            <output id="lowDbOut" for="lowDb">0 dB</output>
+          </div>
+          <input type="range" id="lowDb" data-setting="lowDb" min="-12" max="12" step="0.5" value="0">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="midDb">중음 · 1 kHz</label>
+            <output id="midDbOut" for="midDb">0 dB</output>
+          </div>
+          <input type="range" id="midDb" data-setting="midDb" min="-12" max="12" step="0.5" value="0">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="highDb">고음 · 4 kHz</label>
+            <output id="highDbOut" for="highDb">0 dB</output>
+          </div>
+          <input type="range" id="highDb" data-setting="highDb" min="-12" max="12" step="0.5" value="0">
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>출력</legend>
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="outDb">전체 출력 게인</label>
+            <output id="outDbOut" for="outDb">0 dB</output>
+          </div>
+          <input type="range" id="outDb" data-setting="outDb" min="-12" max="12" step="0.5" value="0" aria-describedby="clipMsg">
+        </div>
+        <p class="clip-warning" id="clipMsg" role="status" aria-live="polite" hidden></p>
+      </fieldset>
+
+      <div class="quick-block">
+        <p class="quick-title" id="quickTitle">빠른 설정</p>
+        <div class="quick-row" id="quickRow" role="group" aria-labelledby="quickTitle"></div>
+        <button class="btn ghost" id="resetBtn" type="button">모든 값을 0 dB로 되돌리기</button>
+      </div>
+      <p class="mix-summary" id="mixSummary">가운데 0 dB · 사이드 0 dB</p>
+    </section>
+
+    <!-- 4. 프리셋 -->
+    <section class="card" aria-labelledby="presetTitle">
+      <div class="step-head">
+        <span class="step" aria-hidden="true">4</span>
+        <h2 id="presetTitle">내 프리셋</h2>
+        <span class="tag">이 브라우저에만 저장</span>
+      </div>
+      <div class="field">
+        <label for="presetName">프리셋 이름 <span class="hint-inline">(최대 24자, 같은 이름은 덮어쓰기)</span></label>
+        <div class="input-row">
+          <input type="text" id="presetName" maxlength="24" placeholder="예: 내 키 반주" autocomplete="off" enterkeyhint="done" aria-describedby="presetMsg">
+          <button class="btn" id="savePresetBtn" type="button">지금 설정 저장</button>
+        </div>
+      </div>
+      <p class="msg" id="presetMsg" role="status" aria-live="polite" hidden></p>
+      <ul class="preset-list" id="presetList" aria-label="저장된 프리셋"></ul>
+      <p class="empty-note" id="presetEmpty">아직 저장한 프리셋이 없습니다. 마음에 드는 소리를 만든 뒤 이름을 정해 저장해 보세요. (최대 12개)</p>
+    </section>
+
+    <!-- 5. 내보내기 -->
+    <section class="card" aria-labelledby="exportTitle">
+      <div class="step-head">
+        <span class="step" aria-hidden="true">5</span>
+        <h2 id="exportTitle">WAV로 내보내기</h2>
+        <span class="pill" id="exportPill">무료 미리보기</span>
+      </div>
+      <p class="hint" id="exportHint">무료 모드에서는 한 번에 최대 30초까지 WAV로 저장해요. 30초 이하 곡은 전체가 저장됩니다.</p>
+      <p class="hint" id="exportRange"></p>
+      <button class="btn primary wide" id="exportBtn" type="button" disabled>미리보기 WAV 내보내기 (최대 30초)</button>
+      <p class="msg" id="exportMsg" role="status" aria-live="polite" hidden></p>
+
+      <details class="license" id="licenseBox">
+        <summary>전체 길이 내보내기 잠금 해제 (오프라인 이용 코드)</summary>
+        <div class="license-body">
+          <label for="licenseInput">이용 코드</label>
+          <div class="input-row">
+            <input type="text" id="licenseInput" maxlength="24" placeholder="CCC-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="licenseHelp">
+            <button class="btn" id="licenseBtn" type="button">코드 등록</button>
+          </div>
+          <p class="hint" id="licenseHelp">오프라인 동작을 시험해 보는 데모용 코드예요. 등록하면 이 브라우저에만 기억되고, 곡 전체 길이(루프 구간이 있으면 그 구간 전체)를 WAV로 내보낼 수 있어요.</p>
+          <p class="msg" id="licenseMsg" role="status" aria-live="polite" hidden></p>
+          <button class="btn ghost" id="licenseClearBtn" type="button" hidden>등록 해제</button>
+          <p class="hint demo-code">체험용 코드: <code>CCC-TN8M-FRUQ</code></p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 안내 -->
+    <section class="card span-2 notes" aria-labelledby="notesTitle">
+      <h2 id="notesTitle">이렇게 쓰면 좋아요</h2>
+      <ul class="tips">
+        <li><strong>보컬 줄이기:</strong> ‘가운데’를 −40 dB로 내리고 재생해 보세요. 센터에 자리 잡은 보컬·리드는 대부분 사라지고 좌우 반주가 남습니다. 리버브가 많은 곡은 보컬이 조금 남을 수 있어요.</li>
+        <li><strong>가이드 멜로디 듣기:</strong> ‘가운데’를 +6~+12 dB로 올리면 보컬이 도드라져 멜로디를 따라 부르기 좋습니다.</li>
+        <li><strong>어려운 구간 반복:</strong> 파형을 눌러 이동한 뒤 ‘시작점 지정’ → 끝 지점에서 ‘끝점 지정’을 누르면 루프가 켜지고 그 구간만 반복합니다. WAV 내보내기에도 같은 구간이 쓰여요.</li>
+        <li><strong>휴대폰에서는:</strong> 이어폰이나 헤드폰으로 들어야 미드/사이드 차이와 루프 구간이 또렷하게 들립니다.</li>
+      </ul>
+      <details class="notes-more">
+        <summary>잘 안 될 때 · 알아 둘 점</summary>
+        <ul class="tips">
+          <li>MP3·WAV·OGG 디코딩은 브라우저 기능을 씁니다. 열리지 않는 파일은 다른 형식(예: WAV)으로 바꿔 보세요.</li>
+          <li>미드/사이드 방식은 정확한 AI 소스 분리가 아니라서, 센터에 섞인 반주(베이스·킥·스네어)도 함께 줄어듭니다.</li>
+          <li>슬라이더를 빠르게 움직이면 처리가 끝날 때마다 미리듣기가 아주 짧게 끊길 수 있어요. 멈춘 상태에서 조정하면 더 매끄럽습니다.</li>
+          <li>곡이 5분을 넘으면 메모리를 많이 써서 휴대폰에서 느려질 수 있습니다. 곡 전체는 이용 코드를 등록했을 때만 내보내요.</li>
+          <li>모든 데이터(프리셋·설정·이용 코드)는 이 브라우저의 저장소에만 남습니다. 시크릿 창이나 브라우저 데이터 삭제 시 사라집니다.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>센터 채널 커터 · 모든 처리는 이 기기에서 실행되며 계정·서버·추적이 없습니다.</p>
+  </footer>
+</body>
+</html>
