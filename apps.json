@@ -2877,7 +2877,7 @@
   "monetization": "무료 버전은 구독 3개와 화면 확인만 제공하고, 한 번 결제하면 구독 무제한·캘린더(.ics) 내보내기·인쇄용 체크리스트·여러 기기 백업 파일 생성을 쓰게 하는 1회성 언락(예: 4,900원). 계정과 서버가 필요 없어 결제 외 운영비가 들지 않고, 결제 직전 사용자가 가장 간절해지는 순간에 판매하게 된다.",
   "source": "https://github.com/hitxueliang/cancel-without-pain",
   "inspired_by": "Show HN: Open list of 51 direct cancellation links and refund dispute scripts",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2924,8 +2924,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-29",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-21_180312-cancel-by-board/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-21_180312-cancel-by-board/",
+  "archived": true
  },
  {
   "date": "2026-12-22",
@@ -2937,7 +2938,7 @@
   "monetization": "제작자용 내보내기 팩(워터마크 없는 고해상도 PNG, 브랜드 헤더·테마, 무제한 트레일)을 1회 결제로 판다. 근거: 유튜버·뉴스레터 작가들은 '내가 내려간 토끼굴' 콘텐츠와 출처 카드를 꾸준히 공유하며, 이런 테마·템플릿 팩은 브라우저 도구에서 검증된 소액 결제 모델이다.",
   "source": "https://news.ycombinator.com/item?id=50975131",
   "inspired_by": "Show HN: A web browser for going down rabbit holes",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2979,8 +2980,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-30",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-22-rabbit-hole-trail/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-22-rabbit-hole-trail/",
+  "archived": true
  },
  {
   "date": "2026-12-22",
@@ -4207,5 +4209,62 @@
   "repo": null,
   "prune_after": "2027-01-06",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-29_180224-dinghy-tack-coach/"
+ },
+ {
+  "date": "2026-12-30",
+  "dir": "2026-12-30-transit-diagram-studio",
+  "slug": "transit-diagram-studio",
+  "title": "노선도 공방",
+  "one_liner": "행사장·캠퍼스·작은 도시의 노선도를 클릭으로 그리고 SVG·PNG로 바로 내보내는 웹 도구",
+  "target_user": "행사 안내판, 캠퍼스·박물관·투어 코스 안내도를 직접 만들어야 하는 소규모 행사 기획자와 방문객 안내 담당자",
+  "monetization": "무료 버전은 워터마크가 있는 SVG만 내보내고, 한 번 결제로 워터마크 없는 고해상도 PNG·SVG와 행사/캠퍼스 템플릿 팩을 제공한다. 인쇄 안내판에 바로 쓰는 결과물이라 지불 의향이 생기며, 여러 행사마다 재방문하게 된다.",
+  "source": "https://melb.now/",
+  "inspired_by": "Show HN: Melbourne in 3D, with its real trams, trains and buses moving live",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-30",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-30 06:23 MVP 2026-12-30 (trend): transit-diagram-studio"
+  ],
+  "files": 6,
+  "code_lines": 2813,
+  "tests": "-",
+  "test_summary": "31 unit tests passed (node --test app/); browser smoke test passed with loadErrors=[] and clickErrors=[]",
+  "done": [
+   "24px 격자 캔버스에 클릭으로 역 추가, 드래그로 이동, 이름 변경",
+   "여러 노선 편집(추가·삭제, 이름, 색상, 굵기)과 정차역 순서 변경·제외",
+   "두 노선 이상이 지나는 역의 자동 환승 마커와 수동 환승역 강조",
+   "연속한 역 사이 자동 45도(옥타리니어) 배선",
+   "빈 곳 드래그 팬, 버튼·휠·핀치 줌, 화면 맞춤",
+   "localStorage 자동 저장과 프로젝트 생성·전환·복제·삭제",
+   "빈 지도, 캠퍼스, 작은 도시 시작 템플릿",
+   "제목·범례·워터마크 선택이 있는 SVG·PNG 내보내기",
+   "모바일 우선 반응형 UI, 한국어 입력 검증 메시지, 빈 상태 안내"
+  ],
+  "not_done": [
+   "실행 취소·다시 실행 없음",
+   "노선 분기·순환선 자동 닫기·급행 건너뛰기 없음",
+   "역 라벨 자동 겹침 회피 없음(역 오른쪽 고정)",
+   "캔버스에서 키보드만으로 역을 추가·이동하는 조작 없음",
+   "프로젝트 파일 가져오기/내보내기(백업) 없음",
+   "유료 결제·워터마크 제거 라이선스는 미구현(워터마크는 표시 여부만 선택)"
+  ],
+  "next": [
+   "실행 취소·다시 실행과 프로젝트 JSON 백업/복원을 추가해 실수로 지워도 복구할 수 있게 한다",
+   "유료 라이선스(워터마크 제거·고해상도 PNG·템플릿 팩)와 결제 게이트를 붙여 무료/유료 차이를 만든다",
+   "행사·캠퍼스용 템플릿 팩과 라벨 자동 배치, 인쇄용 A3/A2 PDF 내보내기를 추가해 실제 안내판 제작 흐름을 완성한다"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-07",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-30-transit-diagram-studio/"
  }
 ]
