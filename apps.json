@@ -2812,7 +2812,7 @@
   "monetization": "기본 마네킹은 무료로 두고, 러닝·격투·의자에 앉기 등 테마별 포즈 프리셋 팩 20종을 1회 결제(약 3달러)로 판매한다. 포즈 참고 자료는 작가가 반복해서 찾고 자신의 작업 스타일에 맞는 팩에 기꺼이 돈을 내는 카테고리다.",
   "source": "https://github.com/azakhary/humanoit",
   "inspired_by": "azakhary/humanoit",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -2863,8 +2863,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-29",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-21_120424-pose-mannequin-studio/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-21_120424-pose-mannequin-studio/",
+  "archived": true
  },
  {
   "date": "2026-12-21",
@@ -4151,5 +4152,60 @@
   "repo": null,
   "prune_after": "2027-01-06",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-29_120324-center-channel-cutter/"
+ },
+ {
+  "date": "2026-12-29",
+  "dir": "2026-12-29_180224-dinghy-tack-coach",
+  "slug": "dinghy-tack-coach",
+  "title": "딩기 태킹 연습장",
+  "one_liner": "요트를 배우는 초보자가 탑뷰 돛배를 직접 조종하며 풍향별 돛 조정과 태킹·자이빙을 짧은 훈련으로 반복 연습한다.",
+  "target_user": "ASA 101이나 RYA Day Skipper 같은 요트 입문 과정을 등록했거나 첫 실습을 앞두고 항해 이론과 돛 조정을 미리 몸에 익히려는 성인 초보 세일러",
+  "monetization": "기본 훈련 3종은 무료로 열고, 야간·강풍·스타트 라인 같은 심화 훈련 팩과 기록 분석을 4달러 일회성으로 판매한다. 항해 강좌와 시험에 이미 돈을 쓰는 학습자라 지불 의향이 있고, 서버 없는 단일 웹앱이라 결제 후 파일로 바로 배포할 수 있다.",
+  "source": "https://yacht-simulator.up.railway.app",
+  "inspired_by": "Show HN: Learn to crew and skipper a yacht - theory and 3D simulated exercises",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-29_180224",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-29 18:23 MVP 2026-12-29_180224 (trend): dinghy-tack-coach"
+  ],
+  "files": 7,
+  "code_lines": 2316,
+  "tests": "-",
+  "test_summary": "23 unit tests passed (node --test app/); browser smoke: loadErrors [], clickErrors [] (12/12 buttons clicked); 추가 헤드리스 검증에서 리치 드릴 자동 완주·기록 저장/새로고침 복원, 태킹·자이빙 감지, 일시정지, 튜토리얼 완료 저장, 375px/1280px 레이아웃 가로 넘침 없음 확인",
+  "done": [
+   "탑뷰 캔버스 화면: 회전하는 딩기, 조정 가능한 돛(펄럭임 흔들림·실속 벌지), 바람 화살표와 바람 줄기, 마크(부표), 항적, 노고존 부채꼴, 실시간 속도·풍향각·트림 HUD",
+   "풍향각별 폴라 속도 모델(노고존 <28°에서 정지, 빔 리치 최고, 런에서 감속)과 최적 트림 곡선, 펄럭임/실속/좋음 피드백과 효율 저하",
+   "드릴 3종(풍상 비트, 빔·브로드 리치, 풍하 런): 마크 순서 통과, 시간 측정, 자동 태킹·자이빙 감지와 횟수 누적, 상황별 코칭 문구, 일시정지/재개/다시 도전",
+   "키보드(←→/A D, ↑↓/W S, Space, R)와 화면 버튼(누르고 있기 + 짧은 탭 한 번 조작) 조작, 모드 전환 시 자동 일시정지",
+   "자유 연습 첫 항해 안내 4단계 체크리스트와 드릴별 베스트 기록을 localStorage에 저장하고 새로고침 후에도 유지, 2단계 확인으로 기록 지우기",
+   "모바일 우선(375px) 반응형 레이아웃과 데스크톱 2단 레이아웃, 키보드 포커스 표시·aria-live 코칭·한국어 UI·lang/title",
+   "순수 로직을 logic.js로 분리하고 node:test 단위 테스트 23개 작성"
+  ],
+  "not_done": [
+   "바람이 항상 북풍으로 고정되어 있고 풍속·돌풍·풍향 시프트 등 조건 변화는 없음",
+   "한 척만 조종 가능하며 다른 배, AI, 멀티플레이, 온라인 순위표는 없음",
+   "실제 딩기 모델을 크게 단순화함(조류·파도·리프·스피니커·무게 이동·세부 트림 없음)",
+   "심화 훈련 팩(야간·강풍·스타트 라인), 기록 분석, 결제, 계정, PWA 오프라인 설치는 미구현",
+   "사운드·진동 피드백과 다국어는 없음",
+   "캔버스 장면 자체의 스크린리더 접근성은 짧은 설명 수준이며, 실제 모바일 기기 터치 테스트는 하지 못함(헤드리스 Chromium에 한글 폰트가 없어 자동 스크린샷의 한글은 네모로 표시됨)"
+  ],
+  "next": [
+   "바람 방향·풍속 변화와 풍향 시프트를 넣어 조건별 드릴을 만들고, 완주 기록과 태킹·트림 실수를 분석해 주는 유료 심화 팩(야간·강풍·스타트 라인)을 붙인다",
+   "코스 편집기와 파일 기반 공유로 강사가 자기 레슨 코스를 만들어 학생에게 배포하게 하고, 요트 학교·입문 강좌에 단체 라이선스로 판매한다",
+   "실기기 터치 테스트와 접근성 보완(상황 요약 음성/텍스트, 색약 모드)을 거쳐 PWA 설치를 지원하고, 무료 3종 드릴 + 4달러 일회성 심화 팩 라이선스 키 결제를 검증한다"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-06",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-29_180224-dinghy-tack-coach/"
  }
 ]

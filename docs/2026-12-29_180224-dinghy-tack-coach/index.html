@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="탑뷰 돛배를 직접 조종하며 풍향별 돛 조정과 태킹·자이빙을 짧은 드릴로 반복 연습하는 무료 웹 앱">
+  <title>딩기 태킹 연습장 — 돛 조정·태킹·자이빙 연습</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#controls">조작 버튼으로 건너뛰기</a>
+
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <rect width="48" height="48" rx="12" fill="#0f3a55"/>
+        <path d="M24 8v30" stroke="#eef6ff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M26 12c7 5 9 13 8 21h-8z" fill="#7fe3d4"/>
+        <path d="M22 16c-6 5-8 11-8 17h8z" fill="#ffd166" opacity=".9"/>
+        <path d="M8 39c5 3 10 3 16 0s11-3 16 0" fill="none" stroke="#a9dcff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>딩기 태킹 연습장</h1>
+        <p>탑뷰 돛배로 풍향별 돛 조정과 태킹·자이빙을 몸으로 익히세요.</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="modes" aria-label="훈련 선택">
+    <button type="button" class="mode-btn" data-mode="free" aria-pressed="true">자유 연습</button>
+    <button type="button" class="mode-btn" data-mode="windward" aria-pressed="false">풍상 비트</button>
+    <button type="button" class="mode-btn" data-mode="reach" aria-pressed="false">빔·브로드 리치</button>
+    <button type="button" class="mode-btn" data-mode="run" aria-pressed="false">풍하 런</button>
+  </nav>
+
+  <main class="layout">
+    <section class="play" aria-label="항해 연습">
+      <div class="stage">
+        <canvas id="canvas" width="640" height="640" role="img"
+          aria-label="탑뷰 항해 화면. 돛배, 바람 화살표, 노고존, 마크, 항적이 보입니다."></canvas>
+        <div class="hud hud-top">
+          <div class="hud-chip">
+            <span class="hud-label">속도</span>
+            <strong id="hudSpeed">0.0</strong><span class="unit">kn</span>
+          </div>
+          <div class="hud-chip">
+            <span class="hud-label" id="hudTimerLabel">연습 시간</span>
+            <strong id="hudTimer">0.0초</strong>
+          </div>
+        </div>
+        <div class="hud hud-bottom">
+          <div class="hud-chip" id="hudPointChip">
+            <span class="hud-label">풍향각</span>
+            <strong id="hudTwa">90°</strong><span class="unit" id="hudPoint">빔 리치</span>
+          </div>
+          <div class="hud-chip" id="hudMarkChip" hidden>
+            <span class="hud-label">다음 마크</span>
+            <strong id="hudMark">0m</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="cue" id="cue" role="status" aria-live="polite" data-tone="info">자유 연습을 준비하고 있어요.</div>
+
+      <div class="trim-panel">
+        <div class="trim-head">
+          <span class="trim-title">돛 트림</span>
+          <span class="trim-status" id="trimStatus" data-status="good">좋아요</span>
+        </div>
+        <div class="trim-gauge" id="trimGauge" role="img" aria-label="돛 트림 게이지">
+          <div class="trim-band" id="trimBand"></div>
+          <div class="trim-fill" id="trimFill"></div>
+          <div class="trim-marker" id="trimMarker"></div>
+        </div>
+        <div class="trim-scale">
+          <span>당김</span>
+          <span id="trimReadout">트림 0° · 최적 0°</span>
+          <span>펴짐</span>
+        </div>
+      </div>
+
+      <div class="pad" id="controls" aria-label="조작 버튼">
+        <div class="pad-group">
+          <span class="pad-title">키</span>
+          <div class="pad-row">
+            <button type="button" class="pad-btn" id="btnPort" data-action="port" aria-label="좌현으로 회전, 왼쪽 화살표">
+              <span class="glyph" aria-hidden="true">◀</span><span class="pad-label">좌현</span><kbd>←</kbd>
+            </button>
+            <button type="button" class="pad-btn" id="btnStarboard" data-action="starboard" aria-label="우현으로 회전, 오른쪽 화살표">
+              <span class="glyph" aria-hidden="true">▶</span><span class="pad-label">우현</span><kbd>→</kbd>
+            </button>
+          </div>
+        </div>
+        <div class="pad-group">
+          <span class="pad-title">돛</span>
+          <div class="pad-row">
+            <button type="button" class="pad-btn" id="btnTrimIn" data-action="trimIn" aria-label="돛 당기기, 위쪽 화살표">
+              <span class="glyph" aria-hidden="true">▲</span><span class="pad-label">돛 당기기</span><kbd>↑</kbd>
+            </button>
+            <button type="button" class="pad-btn" id="btnTrimOut" data-action="trimOut" aria-label="돛 펴기, 아래쪽 화살표">
+              <span class="glyph" aria-hidden="true">▼</span><span class="pad-label">돛 펴기</span><kbd>↓</kbd>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="btnPrimary">일시정지</button>
+        <button type="button" class="btn" id="btnReset">위치 초기화</button>
+      </div>
+      <p class="key-help">키보드 <kbd>←</kbd><kbd>→</kbd> 키 · <kbd>↑</kbd><kbd>↓</kbd> 돛 · <kbd>Space</kbd> 시작/일시정지 · <kbd>R</kbd> 초기화</p>
+    </section>
+
+    <aside class="side">
+      <section class="card" id="drillCard" aria-labelledby="drillTitle">
+        <div class="card-top">
+          <span class="badge" id="drillBadge">자유 연습</span>
+          <span class="state-pill" id="drillState">진행 중</span>
+        </div>
+        <h2 id="drillTitle">자유 연습</h2>
+        <p id="drillGoal">바람과 마음껏 씨름하며 키와 돛을 자유롭게 움직여 보세요.</p>
+        <div class="stats" id="drillStats" hidden>
+          <div class="stat"><span>베스트</span><strong id="statBest">—</strong></div>
+          <div class="stat"><span>태킹</span><strong id="statTacks">0</strong></div>
+          <div class="stat"><span>자이빙</span><strong id="statGybes">0</strong></div>
+        </div>
+        <h3>코칭 포인트</h3>
+        <ul class="tips" id="drillTips"></ul>
+      </section>
+
+      <section class="card" id="tutorialCard" aria-labelledby="tutorialTitle">
+        <div class="card-top">
+          <h2 id="tutorialTitle">첫 항해 안내</h2>
+          <span class="done-badge" id="tutorialBadge" hidden>완료</span>
+        </div>
+        <p class="card-sub">자유 연습에서 아래 네 가지를 직접 해 보면 완료로 저장돼요.</p>
+        <ul class="checklist" id="tutorialList"></ul>
+        <button type="button" class="btn small" id="btnTutorialReset">안내 다시 배우기</button>
+      </section>
+
+      <section class="card" id="recordsCard" aria-labelledby="recordsTitle">
+        <div class="card-top">
+          <h2 id="recordsTitle">베스트 기록</h2>
+        </div>
+        <ul class="records" id="recordList"></ul>
+        <p class="card-sub" id="recordsNote">기록은 이 브라우저에만 저장돼요.</p>
+        <button type="button" class="btn small danger" id="btnClearRecords">기록 지우기</button>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <p>바람은 항상 북쪽에서 남쪽으로 붑니다. 모든 기록은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않아요.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
