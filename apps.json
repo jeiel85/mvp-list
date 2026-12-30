@@ -4266,5 +4266,31 @@
   "repo": null,
   "prune_after": "2027-01-07",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-30-transit-diagram-studio/"
+ },
+ {
+  "date": "2026-12-30",
+  "dir": "2026-12-30_120213-fold-away-words",
+  "slug": "fold-away-words",
+  "title": "낱말 접기",
+  "one_liner": "매일 같은 영어 단어 줄을 양끝에서 한 글자씩 접어, 사전에 있는 짧은 단어만 거쳐 한 글자까지 줄이는 3분 데일리 퍼즐.",
+  "target_user": "출퇴근길과 점심시간에 짧은 두뇌 풀기를 즐기는 영어 단어 퍼즐 팬, 그리고 놀이로 영어 어휘 감각을 유지하고 싶은 한국 성인 학습자.",
+  "monetization": "일일 퍼즐은 무료로 열고, 1회 해금(약 4,900원)으로 지난 퍼즐 아카이브·무한 연습 모드·추가 난이도 팩을 제공한다. 근거: 데일리 퍼즐 이용자는 지난 문제 복습과 연습 모드를 위해 소액 결제나 팁에 익숙하고, 서버가 없는 정적 웹앱이라 전환 시 추가 비용이 거의 없다.",
+  "source": "https://foxmot.com/",
+  "inspired_by": "Show HN: A word folding puzzle featuring a daily fox cartoon",
+  "state": "실패",
+  "fail_reason": "구현 실패 (app/index.html이 만들어지지 않음)",
+  "runs": [],
+  "commits": [],
+  "files": 0,
+  "code_lines": 0,
+  "tests": "-",
+  "test_summary": "",
+  "done": [],
+  "not_done": [],
+  "next": [],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-07",
+  "demo": null
  }
 ]
