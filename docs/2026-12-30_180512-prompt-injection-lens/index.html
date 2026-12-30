@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI에 붙여넣기 전에 눈에 보이지 않는 유니코드 문자와 몰래 심긴 지시문을 찾아내고 안전하게 정리합니다. 모든 검사는 브라우저 안에서만 실행됩니다.">
+  <meta name="theme-color" content="#0f2a2e">
+  <title>숨은 지시 돋보기 — AI에 붙여넣기 전 숨은 문자·지시문 검사</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="40" height="40" role="img" focusable="false">
+          <rect x="2" y="2" width="44" height="44" rx="13" fill="#12363b"/>
+          <circle cx="21" cy="21" r="10.5" fill="none" stroke="#7ee0cf" stroke-width="3.2"/>
+          <path d="M29 29 L38 38" stroke="#7ee0cf" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M16 21c1.7-3 3.4-4.5 5-4.5s3.3 1.5 5 4.5c-1.7 3-3.4 4.5-5 4.5s-3.3-1.5-5-4.5Z" fill="#f4fffc" opacity="0.92"/>
+          <circle cx="21" cy="21" r="1.9" fill="#12363b"/>
+        </svg>
+      </span>
+      <div>
+        <p class="eyebrow">로컬 보안 검사 · 오프라인 동작</p>
+        <h1>숨은 지시 돋보기</h1>
+      </div>
+    </div>
+    <p class="tagline">AI에 붙여넣기 전에, 눈에 보이지 않는 문자와 몰래 심긴 지시문을 찾아냅니다. 붙여넣은 내용은 이 브라우저 밖으로 나가지 않습니다.</p>
+    <ul class="header-facts" aria-label="주요 기능">
+      <li>제로폭·양방향·태그 문자 탐지</li>
+      <li>숨김 HTML·주석·의심 URL 탐지</li>
+      <li>안전한 정리본 한 번에 복사</li>
+    </ul>
+  </header>
+
+  <main id="main">
+    <section class="panel input-panel" id="input-panel" aria-labelledby="input-title">
+      <div class="section-head">
+        <h2 id="input-title"><span class="step">1</span> 검사할 내용</h2>
+        <span class="muted small">텍스트 · HTML · 마크다운</span>
+      </div>
+
+      <label class="sr-only" for="input-text">검사할 텍스트, HTML, 마크다운</label>
+      <textarea id="input-text" class="input-area" rows="9" spellcheck="false" autocapitalize="off"
+        autocomplete="off" placeholder="여기에 글, HTML, 마크다운을 붙여넣으세요. 파일을 이 영역으로 끌어다 놓아도 됩니다."></textarea>
+
+      <div class="input-meta">
+        <span id="char-count" aria-live="off">0자</span>
+        <span id="drop-hint">파일 끌어다 놓기 · 최대 1MB</span>
+      </div>
+
+      <p id="input-error" class="message error" role="alert" hidden></p>
+
+      <div class="actions">
+        <button id="btn-analyze" class="btn primary" type="button" title="Ctrl/⌘ + Enter">
+          <span aria-hidden="true">🔍</span> 검사하기
+        </button>
+        <button id="btn-clear" class="btn ghost" type="button">비우기</button>
+        <label class="btn secondary file-btn">
+          파일 선택
+          <input id="file-input" class="sr-only" type="file"
+            accept=".txt,.md,.markdown,.html,.htm,.csv,.json,.xml,.log,.yml,.yaml,.js,.css,text/*">
+        </label>
+      </div>
+      <p class="hint">입력창에서 <kbd>Ctrl</kbd>+<kbd>Enter</kbd>(Mac은 <kbd>⌘</kbd>+<kbd>Enter</kbd>)로도 검사할 수 있습니다.</p>
+
+      <div class="samples">
+        <h3>예시로 바로 체험하기</h3>
+        <p class="muted small">실제 피해 없이 안전하게 만든 연습용 예시입니다.</p>
+        <div id="sample-buttons" class="chips"></div>
+      </div>
+    </section>
+
+    <section class="panel result-panel" id="result-panel" aria-labelledby="result-title" hidden>
+      <div class="result-head">
+        <div>
+          <h2 id="result-title" tabindex="-1"><span class="step">2</span> 검사 결과</h2>
+          <p id="result-source" class="muted small"></p>
+        </div>
+        <div id="risk-badge" class="risk-badge"></div>
+      </div>
+
+      <p id="risk-message" class="risk-message"></p>
+      <div id="stat-row" class="stats"></div>
+
+      <div id="safe-state" class="empty-state" hidden>
+        <span class="empty-icon" aria-hidden="true">✓</span>
+        <div>
+          <strong>탐지된 숨은 요소가 없습니다.</strong>
+          <p class="muted small">눈에 보이는 글자와 태그만 들어 있습니다. 그래도 낯선 출처의 글이라면 원문을 그대로 신뢰하지 마세요.</p>
+        </div>
+      </div>
+
+      <ul id="finding-list" class="finding-list" aria-label="탐지된 항목"></ul>
+
+      <div class="sanitize-box" aria-labelledby="sanitize-title">
+        <div class="sanitize-head">
+          <h3 id="sanitize-title">안전하게 정리한 사본</h3>
+          <label class="toggle" for="opt-instructions">
+            <input type="checkbox" id="opt-instructions" checked>
+            <span>AI 지시문 문장도 제거</span>
+          </label>
+        </div>
+        <p id="sanitize-summary" class="muted small"></p>
+        <ul id="applied-list" class="applied-list" aria-label="정리 내역"></ul>
+        <label class="sr-only" for="clean-text">정리된 텍스트</label>
+        <textarea id="clean-text" class="clean-area" rows="6" readonly spellcheck="false"></textarea>
+        <div class="actions">
+          <button id="btn-copy-clean" class="btn primary" type="button">정리본 복사</button>
+          <button id="btn-copy-report" class="btn secondary" type="button">보고서 복사</button>
+        </div>
+        <p class="hint">복사한 정리본을 AI 도구에 붙여넣으면 됩니다. 원본 입력은 바뀌지 않습니다.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="history-title">
+      <div class="section-head">
+        <h2 id="history-title"><span class="step">3</span> 최근 검사 기록</h2>
+        <button id="btn-clear-history" class="btn small ghost" type="button">기록 비우기</button>
+      </div>
+      <p class="muted small">이 브라우저의 저장소(localStorage)에 최근 6건만 보관합니다. 긴 글은 앞부분 15,000자만 저장합니다.</p>
+      <ul id="history-list" class="history-list" aria-label="최근 검사 기록"></ul>
+      <p id="history-empty" class="empty-state small">아직 저장된 검사 기록이 없습니다. 검사를 실행하면 여기에 쌓입니다.</p>
+    </section>
+
+    <section class="panel explain-panel" aria-labelledby="how-title">
+      <h2 id="how-title">어떻게 동작하나요?</h2>
+      <ol class="how-list">
+        <li><strong>완전 로컬:</strong> 입력한 글은 서버로 전송되지 않습니다. 네트워크 요청 없이 브라우저 안에서만 분석합니다.</li>
+        <li><strong>두 겹 검사:</strong> 보이지 않는 유니코드 문자와 HTML·마크다운에 숨은 요소를 함께 찾습니다.</li>
+        <li><strong>정리본:</strong> 발견한 문자·블록·의심 URL을 빼고, 무엇을 바꿨는지 목록으로 보여 줍니다.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>숨은 지시 돋보기 · 모든 분석은 기기 안에서 실행됩니다. 로그인·추적·외부 요청 없음.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
