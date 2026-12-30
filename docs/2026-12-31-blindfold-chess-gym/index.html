@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="판과 기물을 보지 않고 좌표와 기보만으로 체스를 두며 머릿속 체스판을 키우는 오프라인 훈련 도구.">
+  <meta name="color-scheme" content="light">
+  <title>눈감고 체스 연습장 — 블라인드 체스 5분 훈련</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">♞</span>
+        <div>
+          <p class="eyebrow">매일 5분 두뇌 훈련</p>
+          <h1>눈감고 체스 연습장</h1>
+        </div>
+      </div>
+      <p class="tagline">판을 보지 않고 좌표와 기보만으로 수를 두며 머릿속 체스판을 키웁니다.</p>
+    </div>
+  </header>
+
+  <nav class="wrap tabs" role="tablist" aria-label="훈련 모드">
+    <button type="button" role="tab" id="tab-play" data-tab="play" aria-controls="panel-play" aria-selected="true">블라인드 대국</button>
+    <button type="button" role="tab" id="tab-replay" data-tab="replay" aria-controls="panel-replay" aria-selected="false" tabindex="-1">기보 복기</button>
+    <button type="button" role="tab" id="tab-stats" data-tab="stats" aria-controls="panel-stats" aria-selected="false" tabindex="-1">훈련 기록</button>
+  </nav>
+
+  <main id="main" class="wrap">
+    <section id="panel-play" role="tabpanel" aria-labelledby="tab-play" tabindex="0"></section>
+    <section id="panel-replay" role="tabpanel" aria-labelledby="tab-replay" tabindex="0" hidden></section>
+    <section id="panel-stats" role="tabpanel" aria-labelledby="tab-stats" tabindex="0" hidden></section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>모든 기록은 이 브라우저에만 저장됩니다. 로그인도, 네트워크 연결도 필요 없습니다.</p>
+  </footer>
+
+  <noscript>
+    <p class="wrap noscript">이 연습장은 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜고 다시 열어 주세요.</p>
+  </noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

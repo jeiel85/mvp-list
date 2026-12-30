@@ -3052,7 +3052,7 @@
   "monetization": "스튜디오 조명·배경·구도 프리셋 템플릿 팩을 일회성 구매로 판매한다. 셀러는 매 시즌 제품컷 스타일을 바꾸므로 무료 기본 프리셋을 써 본 뒤 유료 팩을 살 이유가 생기고, 고해상도 내보내기 해금과 함께 판매할 수 있다.",
   "source": "https://github.com/Bndrwe/bob",
   "inspired_by": "Bndrwe/bob",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -3097,8 +3097,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-30",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-22_180324-one-cut-product-render/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-22_180324-one-cut-product-render/",
+  "archived": true
  },
  {
   "date": "2026-12-23",
@@ -3110,7 +3111,7 @@
   "monetization": "기본 도구는 무료로 열고, 목표 길이별 대본 템플릿과 큐시트 양식이 담긴 크리에이터 팩을 일회성 결제로 판매한다. 매주 대본을 쓰고 녹음하는 사용자는 이미 텔레프롬프터·대본 앱에 돈을 쓰고 있고, 저장한 대본과 프리셋이 쌓일수록 다시 찾을 이유가 생긴다.",
   "source": "https://mesmer.tools/free-tools/tts-generator",
   "inspired_by": "Show HN: 600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -3153,8 +3154,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-31",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-23-script-pace-prompter/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-23-script-pace-prompter/",
+  "archived": true
  },
  {
   "date": "2026-12-23",
@@ -4351,5 +4353,63 @@
   "repo": null,
   "prune_after": "2027-01-07",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-30_180512-prompt-injection-lens/"
+ },
+ {
+  "date": "2026-12-31",
+  "dir": "2026-12-31-blindfold-chess-gym",
+  "slug": "blindfold-chess-gym",
+  "title": "눈감고 체스 연습장",
+  "one_liner": "체스 학습자가 판과 기물을 보지 않고 좌표·기보만으로 수를 두며 머릿속 보드 시각화 능력을 기르는 브라우저 훈련 도구.",
+  "target_user": "온라인 체스를 즐기지만 판을 머릿속에 그리는 데 약한 800~1600 레이팅의 아마추어 체스 학습자",
+  "monetization": "기본 훈련은 무료로 두고, '30일 블라인드 체스 코스' 추가 기보·드릴 팩을 1회 결제로 판매한다. 체스 학습자는 이미 유료 학습 도구에 지출하는 층이 있고, 기보 데이터는 서버 없이 정적 파일로 배포할 수 있어 제작·유지 비용이 거의 들지 않는다. 체스 입문서 추천 링크를 곁들인 어필리에이트 수익도 가능하다.",
+  "source": "https://trexgamestudio.com/games/immortal-rex-chess",
+  "inspired_by": "Show HN:Immortal Chess",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2026-12-31",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2026-12-31 06:16 MVP 2026-12-31 (trend): blindfold-chess-gym"
+  ],
+  "files": 10,
+  "code_lines": 2702,
+  "tests": "23",
+  "test_summary": "23 tests passed (node --test app/); browser smoke loadErrors=[] clickErrors=[]",
+  "done": [
+   "표준 체스 합법성 엔진: 캐슬링, 앙파상, 승급(4종), 체크/체크메이트/스테일메이트, 핀 필터링, SAN 생성과 역파싱",
+   "좌표(e2e4, e7e8q)와 기보(Nf3, Bxf7+, O-O) 입력을 모두 지원하는 키보드 우선 수 입력",
+   "판과 기물을 기본으로 가리는 블라인드 대국과 난이도별 도움(쉬움: 목록+엿보기 3회, 보통: 목록+2회, 어려움: 목록 없음+1회)",
+   "기물 목록 켜기/끄기, 제한된 엿보기(다음 수를 둘 때까지 판 표시), 잡은 기물 집계, 이동 기보 표시",
+   "무작위·탐욕 두 강도의 내장 상대와 백/흑 진영 선택, 체크·결과 안내",
+   "공개 역사 기보 3선(1851 불멸의 대국, 1858 오페라 극장의 대국, 1750 레갈의 함정) 블라인드 복기 훈련",
+   "복기 2단계 힌트, 정답 수 대신 두기, 자동 흑 응수, 진행률과 완주 요약",
+   "localStorage 기반 일일 스트릭, 전체 정확도, 오늘 시도, 최근 7일 활동, 세션 히스토리와 2단계 초기화",
+   "375px 우선 반응형 레이아웃, 키보드 접근성, 오류 메시지, 빈 상태, 한국어 UI, 오프라인 정적 실행"
+  ],
+  "not_done": [
+   "50수 규칙·3회 반복·기물 부족에 의한 무승부는 자동 판정하지 않음(체크메이트와 스테일메이트만 판정)",
+   "상대 AI는 무작위와 탐욕 두 단계뿐이며 탐색 기반 난이도 조절은 없음",
+   "대국 중 무르기·기권·수 평가 기능 없음",
+   "복기 기보는 3개 고정이며 PGN/FEN 가져오기·내보내기나 사용자 기보 추가 없음",
+   "세션 히스토리는 최대 30개만 보관하고 기기 간 동기화나 백업 없음",
+   "복기 화면에는 판 엿보기 기능이 없고 힌트로만 보조함",
+   "서비스 워커 기반 오프라인 캐시는 없음(정적 파일 자체는 네트워크 호출 없이 동작)"
+  ],
+  "next": [
+   "30일 블라인드 체스 코스(단계별 기보·드릴 팩)를 정적 데이터로 만들고 1회 결제로 해금하는 구조를 붙인다",
+   "복기 정확도와 취약한 기물·좌표 유형을 분석해 개인별 맞춤 드릴을 추천하고, 스트릭 유지 알림(로컬)을 제공한다",
+   "PGN/FEN 불러오기와 사용자 기보 저장, 탐색 기반 상대 강화, 무승부 규칙 판정을 더해 유료 학습 도구로 확장한다"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-08",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-31-blindfold-chess-gym/"
  }
 ]
