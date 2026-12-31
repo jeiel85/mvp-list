@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="와이파이, 연락처, 링크를 오프라인에서 잘 찍히는 QR 카드로 만들고 인쇄 전에 스캔 성공을 확인하세요.">
+  <title>스캔보장 QR 카드 · 인쇄 전에 스캔 성공을 확인하세요</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="app-header">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="30" height="30" rx="8" fill="#C2410C"/>
+        <rect x="6" y="6" width="8" height="8" rx="1.5" fill="#FFF7ED"/>
+        <rect x="8.5" y="8.5" width="3" height="3" fill="#C2410C"/>
+        <rect x="18" y="6" width="8" height="8" rx="1.5" fill="#FFF7ED"/>
+        <rect x="20.5" y="8.5" width="3" height="3" fill="#C2410C"/>
+        <rect x="6" y="18" width="8" height="8" rx="1.5" fill="#FFF7ED"/>
+        <rect x="8.5" y="20.5" width="3" height="3" fill="#C2410C"/>
+        <rect x="18" y="18" width="3" height="3" fill="#FFF7ED"/>
+        <rect x="23" y="18" width="3" height="3" fill="#FFF7ED"/>
+        <rect x="18" y="23" width="3" height="3" fill="#FFF7ED"/>
+        <rect x="23" y="23" width="3" height="3" fill="#FFF7ED"/>
+      </svg>
+      <div>
+        <p class="brand-name">스캔보장 QR 카드</p>
+        <p class="brand-tag">인쇄 전에 스캔 성공을 미리 확인하세요</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="layout">
+    <section class="panel preview-panel" aria-labelledby="preview-title">
+      <div class="panel-head">
+        <h1 id="preview-title">미리보기</h1>
+        <p class="panel-desc">실제 인쇄 크기와 분위기를 확인하고, 어둡거나 먼 상황을 흉내 내 보세요.</p>
+      </div>
+      <div class="phone-frame">
+        <div class="viewfinder sim-normal" id="viewfinder">
+          <div class="card-preview" id="card-preview"></div>
+          <div class="preview-empty" id="preview-empty" hidden>
+            <strong>아직 QR을 만들 수 없어요</strong>
+            <span>왼쪽(모바일에서는 아래) 내용을 입력하면 카드가 나타납니다.</span>
+          </div>
+        </div>
+        <p class="sim-caption" id="sim-caption" aria-live="polite">정상 인쇄 상태</p>
+      </div>
+      <fieldset class="sim-set">
+        <legend>스캔 상황 시뮬레이션</legend>
+        <div class="segmented four">
+          <label class="seg"><input type="radio" name="sim" value="normal" checked><span>정상</span></label>
+          <label class="seg"><input type="radio" name="sim" value="dark"><span>어두움</span></label>
+          <label class="seg"><input type="radio" name="sim" value="blur"><span>원거리·흐림</span></label>
+          <label class="seg"><input type="radio" name="sim" value="lowcontrast"><span>저대비</span></label>
+        </div>
+      </fieldset>
+      <p class="field-hint">시뮬레이션은 참고용입니다. 실제 카메라와 인쇄 환경에 따라 결과가 달라질 수 있어요.</p>
+
+      <div class="confidence" id="confidence" aria-live="polite"></div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="btn-png">PNG 저장</button>
+        <button type="button" class="btn" id="btn-svg">SVG 저장</button>
+      </div>
+      <p class="status" id="export-status" role="status" aria-live="polite"></p>
+      <p class="field-hint">PNG는 300dpi 기준, SVG는 인쇄소에 넘길 수 있는 벡터 파일입니다. QR 내용은 서버로 전송되지 않습니다.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="content-title">
+      <div class="panel-head">
+        <h2 id="content-title"><span class="step">1</span> 담을 내용</h2>
+        <p class="panel-desc">QR에 넣을 내용을 고르고 입력하세요. 카메라로 찍으면 바로 실행됩니다.</p>
+      </div>
+      <fieldset class="type-set">
+        <legend class="sr-only">내용 유형</legend>
+        <div class="segmented">
+          <label class="seg"><input type="radio" name="type" value="wifi" checked><span>와이파이</span></label>
+          <label class="seg"><input type="radio" name="type" value="vcard"><span>연락처</span></label>
+          <label class="seg"><input type="radio" name="type" value="url"><span>링크</span></label>
+          <label class="seg"><input type="radio" name="type" value="text"><span>텍스트</span></label>
+        </div>
+      </fieldset>
+      <p class="field-hint" id="type-hint">카메라로 찍으면 와이파이에 바로 연결됩니다.</p>
+
+      <div id="fields-wifi" class="field-group">
+        <div class="field">
+          <label for="f-ssid">와이파이 이름 (SSID)</label>
+          <input id="f-ssid" data-field="ssid" type="text" aria-required="true" inputmode="text" autocomplete="off" maxlength="100" placeholder="예: SeoulRoaster_Guest" aria-describedby="err-ssid">
+          <p class="field-error" id="err-ssid" data-error-for="ssid" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-auth">보안 방식</label>
+          <select id="f-auth" data-field="auth">
+            <option value="WPA">WPA / WPA2 / WPA3 (대부분)</option>
+            <option value="WEP">WEP (오래된 공유기)</option>
+            <option value="nopass">개방 (비밀번호 없음)</option>
+          </select>
+          <p class="field-hint">개방 네트워크면 비밀번호 없이도 연결됩니다.</p>
+        </div>
+        <div class="field" id="wifi-password-field">
+          <label for="f-password">비밀번호</label>
+          <input id="f-password" data-field="password" type="password" autocomplete="off" maxlength="80" placeholder="비밀번호를 입력하세요" aria-describedby="err-password">
+          <label class="check"><input type="checkbox" id="show-password"><span>비밀번호 표시</span></label>
+          <p class="field-error" id="err-password" data-error-for="password" hidden></p>
+        </div>
+        <label class="check"><input type="checkbox" data-field="hidden"><span>숨겨진 SSID (숨김 네트워크)</span></label>
+      </div>
+
+      <div id="fields-vcard" class="field-group" hidden>
+        <div class="two-col">
+          <div class="field">
+            <label for="f-name">이름 <span class="req">필수</span></label>
+            <input id="f-name" data-field="name" type="text" aria-required="true" autocomplete="off" maxlength="80" placeholder="예: 김하늘" aria-describedby="err-name">
+            <p class="field-error" id="err-name" data-error-for="name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-org">소속 / 상호</label>
+            <input id="f-org" data-field="org" type="text" autocomplete="off" maxlength="80" placeholder="예: 하늘 로스터리">
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="f-job">직함</label>
+            <input id="f-job" data-field="title" type="text" autocomplete="off" maxlength="60" placeholder="예: 대표">
+          </div>
+          <div class="field">
+            <label for="f-phone">전화번호</label>
+            <input id="f-phone" data-field="phone" type="tel" inputmode="tel" autocomplete="off" maxlength="24" placeholder="예: 010-1234-5678" aria-describedby="err-phone">
+            <p class="field-error" id="err-phone" data-error-for="phone" hidden></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-email">이메일</label>
+          <input id="f-email" data-field="email" type="email" inputmode="email" autocomplete="off" maxlength="120" placeholder="예: hello@example.com" aria-describedby="err-email">
+          <p class="field-error" id="err-email" data-error-for="email" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-vurl">웹 주소 (선택)</label>
+          <input id="f-vurl" data-field="url" type="url" inputmode="url" autocomplete="off" maxlength="200" placeholder="예: https://example.com" aria-describedby="err-vurl">
+          <p class="field-error" id="err-vurl" data-error-for="url" hidden></p>
+        </div>
+        <div class="field">
+          <label for="f-note">메모 (선택)</label>
+          <textarea id="f-note" data-field="note" rows="2" maxlength="200" placeholder="예: 원두 주문은 문자로 부탁드립니다."></textarea>
+        </div>
+      </div>
+
+      <div id="fields-url" class="field-group" hidden>
+        <div class="field">
+          <label for="f-url">연결할 웹 주소</label>
+          <input id="f-url" data-field="url" type="url" aria-required="true" inputmode="url" autocomplete="off" maxlength="500" placeholder="예: https://example.com/menu" aria-describedby="err-url">
+          <p class="field-hint">http:// 또는 https://를 빼고 적어도 https://를 붙여 드립니다.</p>
+          <p class="field-error" id="err-url" data-error-for="url" hidden></p>
+        </div>
+      </div>
+
+      <div id="fields-text" class="field-group" hidden>
+        <div class="field">
+          <label for="f-text">QR에 담을 문구</label>
+          <textarea id="f-text" data-field="text" rows="3" aria-required="true" maxlength="1200" placeholder="예: 오늘의 원두: 에티오피아 구지" aria-describedby="err-text"></textarea>
+          <p class="field-error" id="err-text" data-error-for="text" hidden></p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn small" id="btn-sample">예시로 채우기</button>
+      </div>
+      <p class="form-alert" id="form-alert" role="alert" hidden></p>
+      <p class="form-note" id="form-warnings" hidden></p>
+    </section>
+
+    <section class="panel" aria-labelledby="design-title">
+      <div class="panel-head">
+        <h2 id="design-title"><span class="step">2</span> 카드 디자인</h2>
+        <p class="panel-desc">제목과 크기, 색을 바꾸면 미리보기와 스캔 신뢰도가 바로 업데이트됩니다.</p>
+      </div>
+      <div class="field-group">
+        <div class="field">
+          <label for="d-title">제목</label>
+          <input id="d-title" data-card="title" type="text" maxlength="60" placeholder="예: 무료 와이파이">
+        </div>
+        <div class="field">
+          <label for="d-subtitle">부제목</label>
+          <input id="d-subtitle" data-card="subtitle" type="text" maxlength="90" placeholder="예: 카메라로 스캔해 바로 연결하세요">
+        </div>
+        <div class="field">
+          <label for="d-footer">하단 문구</label>
+          <input id="d-footer" data-card="footer" type="text" maxlength="90" placeholder="예: 비밀번호: welcome2026">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="d-preset">카드 크기 프리셋</label>
+        <select id="d-preset">
+          <option value="card">명함 90×54mm</option>
+          <option value="mini">미니 카드 74×105mm</option>
+          <option value="square">스퀘어 70×70mm</option>
+          <option value="postcard">엽서 105×148mm</option>
+          <option value="table">테이블 카드 100×140mm</option>
+          <option value="custom">직접 입력</option>
+        </select>
+      </div>
+      <div class="three-col">
+        <div class="field">
+          <label for="d-width">가로 (mm)</label>
+          <input id="d-width" data-card="widthMm" type="number" inputmode="decimal" min="50" max="210" step="1" aria-describedby="err-widthMm">
+          <p class="field-error" id="err-widthMm" data-error-for="widthMm" hidden></p>
+        </div>
+        <div class="field">
+          <label for="d-height">세로 (mm)</label>
+          <input id="d-height" data-card="heightMm" type="number" inputmode="decimal" min="30" max="297" step="1" aria-describedby="err-heightMm">
+          <p class="field-error" id="err-heightMm" data-error-for="heightMm" hidden></p>
+        </div>
+        <div class="field">
+          <label for="d-qr">QR 크기 (mm)</label>
+          <input id="d-qr" data-card="qrSizeMm" type="number" inputmode="decimal" min="14" max="150" step="1" aria-describedby="err-qrSizeMm">
+          <p class="field-error" id="err-qrSizeMm" data-error-for="qrSizeMm" hidden></p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label for="d-ecc">오류 정정 수준</label>
+          <select id="d-ecc" data-card="ecc" aria-describedby="ecc-hint">
+            <option value="M">M · 보통 (15%)</option>
+            <option value="H">H · 높음 (30%)</option>
+          </select>
+          <p class="field-hint" id="ecc-hint">H는 더 많이 가려져도 읽히지만 QR이 더 촘촘해집니다.</p>
+        </div>
+        <div class="field">
+          <label for="d-quiet">QR 여백 (모듈)</label>
+          <input id="d-quiet" data-card="quietZone" type="number" inputmode="numeric" min="0" max="8" step="1" aria-describedby="err-quietZone">
+          <p class="field-error" id="err-quietZone" data-error-for="quietZone" hidden></p>
+        </div>
+      </div>
+
+      <fieldset class="palette-set">
+        <legend>팔레트</legend>
+        <div class="swatches">
+          <label class="swatch"><input type="radio" name="palette" data-card="palette" value="ivory" checked><span class="swatch-chip" style="--sw-bg:#FBF6EC;--sw-fg:#201A17;--sw-accent:#C2410C"></span><span class="swatch-name">아이보리</span></label>
+          <label class="swatch"><input type="radio" name="palette" data-card="palette" value="night"><span class="swatch-chip" style="--sw-bg:#11161C;--sw-fg:#F7F3EA;--sw-accent:#F4B740"></span><span class="swatch-name">밤색</span></label>
+          <label class="swatch"><input type="radio" name="palette" data-card="palette" value="mint"><span class="swatch-chip" style="--sw-bg:#ECF6F1;--sw-fg:#0F2A25;--sw-accent:#0E7C66"></span><span class="swatch-name">민트</span></label>
+          <label class="swatch"><input type="radio" name="palette" data-card="palette" value="rose"><span class="swatch-chip" style="--sw-bg:#FCF1F3;--sw-fg:#37101F;--sw-accent:#BE123C"></span><span class="swatch-name">장밋빛</span></label>
+          <label class="swatch"><input type="radio" name="palette" data-card="palette" value="cobalt"><span class="swatch-chip" style="--sw-bg:#EEF1FB;--sw-fg:#111A3E;--sw-accent:#4338CA"></span><span class="swatch-name">코발트</span></label>
+          <label class="swatch"><input type="radio" name="palette" data-card="palette" value="pastel"><span class="swatch-chip" style="--sw-bg:#F6F1F7;--sw-fg:#2E2438;--sw-accent:#8B5CF6"></span><span class="swatch-name">파스텔</span></label>
+          <label class="swatch"><input type="radio" name="palette" data-card="palette" value="fog"><span class="swatch-chip" style="--sw-bg:#F4F4F4;--sw-fg:#525252;--sw-accent:#9CA3AF"></span><span class="swatch-name">안개 (저대비)</span></label>
+        </div>
+      </fieldset>
+
+      <div class="meter" id="palette-meter">
+        <div class="meter-head"><span>QR 대비</span><strong id="meter-value">—</strong></div>
+        <div class="meter-track"><span id="meter-fill"></span></div>
+        <p class="field-hint" id="meter-hint">권장 7:1 이상</p>
+      </div>
+
+      <label class="check"><input type="checkbox" id="d-safezone" data-card="safeZone"><span>안전 영역 가이드 표시 (미리보기에만 표시, 인쇄 파일에는 빠짐)</span></label>
+    </section>
+
+    <section class="panel" aria-labelledby="sheet-title">
+      <div class="panel-head">
+        <h2 id="sheet-title"><span class="step">3</span> A4 인쇄 시트</h2>
+        <p class="panel-desc">한 장에 여러 장을 배치하고 재단선을 넣어 바로 인쇄하거나 SVG로 저장하세요.</p>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label for="d-copies">매수</label>
+          <input id="d-copies" type="number" inputmode="numeric" min="1" max="24" step="1" value="4">
+        </div>
+        <label class="check sheet-check"><input type="checkbox" id="d-cut" data-card="cutGuides" checked><span>재단선 표시</span></label>
+      </div>
+      <p class="field-hint" id="sheet-hint"></p>
+      <div class="sheet-mini" id="sheet-preview" aria-hidden="true"></div>
+      <div class="actions">
+        <button type="button" class="btn" id="btn-sheet-svg">A4 시트 SVG 저장</button>
+        <button type="button" class="btn" id="btn-print">A4 시트 인쇄</button>
+      </div>
+      <p class="status" id="sheet-status" role="status" aria-live="polite"></p>
+      <p class="field-hint">인쇄할 때는 용지 크기 A4, 배율 100%(실제 크기)로 설정하세요.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="library-title">
+      <div class="panel-head">
+        <h2 id="library-title"><span class="step">4</span> 내 카드함</h2>
+        <p class="panel-desc">저장한 카드는 이 브라우저에만 남습니다. JSON으로 옮겨 다른 기기에서도 불러올 수 있어요.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="btn-save">현재 카드 저장</button>
+        <button type="button" class="btn" id="btn-export-json">JSON 내보내기</button>
+        <button type="button" class="btn" id="btn-import-json">JSON 가져오기</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </div>
+      <p class="status" id="library-status" role="status" aria-live="polite"></p>
+      <div id="library-list" class="library-list"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>모든 계산과 저장은 이 브라우저 안에서만 이루어집니다. 로그인, 추적, 서버 전송이 없습니다.</p>
+  </footer>
+
+  <div id="print-root" aria-hidden="true"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
