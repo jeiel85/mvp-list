@@ -3227,7 +3227,7 @@
   "monetization": "무료 핵심 기능(헥스 뷰·시그니처 탐지·문자열 추출)은 열어두고, 1회성 라이선스로 '조사 리포트 팩'(북마크 주석, 구간 표시, 인쇄용 요약, 세션 저장)을 해금한다. 분석 결과를 동료와 공유하거나 증거를 정리해야 하는 보안·개발 실무자가 지불할 이유가 분명하다.",
   "source": "https://github.com/scottvr/vizbin",
   "inspired_by": "Show HN: Recovering your data from an undocumented file format using only vizbin",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -3273,8 +3273,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-31",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-23_180212-byte-autopsy-desk/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-23_180212-byte-autopsy-desk/",
+  "archived": true
  },
  {
   "date": "2026-12-24",
@@ -3286,7 +3287,7 @@
   "monetization": "무료 레시피 12개와 함께, 프로 모션 팩(40개 레시피와 프레임워크별 스니펫)을 일회성 구매나 팁으로 판다. UI 패턴 모음집이 개발자들에게 큰 관심을 받는 것처럼, 시간을 아껴 주는 검증된 모션 팩에 소액을 지불할 근거가 있다.",
   "source": "https://github.com/21ar/open-ui",
   "inspired_by": "21ar/open-ui",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -3329,8 +3330,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2027-01-01",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-24-motion-recipe-bench/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-24-motion-recipe-bench/",
+  "archived": true
  },
  {
   "date": "2026-12-24",
@@ -4496,5 +4498,65 @@
   "repo": null,
   "prune_after": "2027-01-08",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-31_180324-scanproof-qr-cards/"
+ },
+ {
+  "date": "2027-01-01",
+  "dir": "2027-01-01-seed-mascot-foundry",
+  "slug": "seed-mascot-foundry",
+  "title": "씨앗 마스코트 공방",
+  "one_liner": "인디 개발자와 스트리머가 텍스트 씨앗 하나로 나만의 픽셀 마스코트를 만들고 PNG로 내려받을 수 있다",
+  "target_user": "게임잼 참가자, 인디 게임 개발자, 개인 방송·커뮤니티 운영자처럼 이미지 제작 비용 없이 독창적인 픽셀 캐릭터 아바타가 필요한 사람",
+  "monetization": "기본 생성·PNG 저장은 무료로 두고, 추가 부품(뿔·날개·모자)과 고해상도 스프라이트 시트 내보내기를 한 번 결제로 해금한다. 게임잼·스트리머 커뮤니티에서 바로 쓸 수 있는 아바타 수요가 있어 일회성 언락이 잘 팔린다.",
+  "source": "https://github.com/EddizEge/nobody",
+  "inspired_by": "EddizEge/nobody",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2027-01-01",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2027-01-01 06:14 MVP 2027-01-01 (trend): seed-mascot-foundry"
+  ],
+  "files": 11,
+  "code_lines": 1859,
+  "tests": "-",
+  "test_summary": "22 unit tests passed (node --test app/); browser smoke passed 18/18 buttons with empty loadErrors and clickErrors, plus a manual Playwright check of PNG/sheet downloads, gallery CRUD and hash sharing (no external requests)",
+  "done": [
+   "Deterministic text-seed pixel mascot generator rendered on Canvas (16x16 logical grid, mulberry32/FNV hashing)",
+   "Seed plus options (parts, palette, locks, reroll counters) encoded in URL hash and restored on load/shared links",
+   "Part controls for head, eyes, ears/horns and body with per-part variant selects, lock toggle and reroll",
+   "Live 5-slot pixel palette editor with color pickers, per-palette lock and reroll",
+   "Whole-mascot reroll and random seed that respect locked parts",
+   "PNG export at 64/256/1024px with transparent background (RGBA)",
+   "Light/dark checker preview toggle, persisted locally",
+   "4-frame idle sprite-sheet export (320x80 PNG, bob + blink) from the same seed, with animated preview",
+   "Local gallery in localStorage: save with name/custom name, thumbnail, load, rename, delete, cap of 24",
+   "Korean UI, empty states, seed validation message, focus styles, aria labels, responsive 375px-first layout",
+   "Pure logic split into logic.js and render.js with node:test coverage"
+  ],
+  "not_done": [
+   "No paid unlock or extra part packs; monetization idea from IDEA.json is not implemented",
+   "Sprite-sheet frame size/layout is fixed at 80px cells, 4 frames in one row",
+   "Rename and delete use native prompt()/confirm() dialogs instead of inline UI with undo",
+   "No project file import/export backup of the gallery; gallery is limited to 24 local items",
+   "Share-link copy needs Clipboard API (HTTPS/localhost); otherwise it only instructs the user to copy from the address bar",
+   "No automated test of the browser UI beyond the provided smoke run; accessibility was not tested with a real screen reader",
+   "Pixel art is small (16x16) and some ear/head combinations can look slightly detached at the edges"
+  ],
+  "next": [
+   "추가 부품 팩(뿔·날개·모자)과 고해상도·커스텀 크기 스프라이트 시트를 한 번 결제로 여는 유료 언락을 붙이고, 구매 전후 라이선스 안내를 명확히 하기",
+   "갤러리 백업용 프로젝트 파일(.json) 내보내기/가져오기와 공유 링크 모음(커뮤니티 갤러리)을 만들어 재방문과 확산을 늘리기",
+   "게임잼·스트리머 커뮤니티 소규모 베타로 실제 아바타 수요와 결제 의향을 확인하고, 모바일 색상 선택기·인라인 이름 변경·접근성(고대비, 스크린리더)을 다듬기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-09",
+  "demo": "https://jeiel85.github.io/mvp-list/2027-01-01-seed-mascot-foundry/"
  }
 ]

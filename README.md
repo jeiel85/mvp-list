@@ -1,15 +1,16 @@
 # MVP 목록
 
-hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-31 18:23 KST
+hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2027-01-01 06:14 KST
 
-- 앱 82개 (완성 74 · 실패 8) · 보관 4개
-- 실행 77회 · 코드 171,912줄 · 테스트 1149개
+- 앱 83개 (완성 75 · 실패 8) · 보관 4개
+- 실행 78회 · 코드 173,771줄 · 테스트 1149개
 - 보관하지 않은 앱은 마지막 작업 뒤 약 7일이 지나면 서버에서 정리되지만, 목록과 데모는 여기 계속 남습니다.
 - 키울 앱은 MVP 개발 봇에게 "보관해"라고 하면 따로 저장소(`jeiel85/mvp-<앱>`)가 생깁니다.
 - 완성된 앱은 데모가 GitHub Pages에서 바로 열립니다: https://jeiel85.github.io/mvp-list/
 
 | 날짜 | 앱 | 상태 | 작업 횟수 | 코드(줄) | 테스트 | 최근 작업: 된 것 / 남은 것 | 링크 |
 |---|---|---|---|---|---|---|---|
+| 2027-01-01 | [씨앗 마스코트 공방](#2027-01-01-seed-mascot-foundry) | 진행 중 (~2027-01-09 정리) | 1 | 1,859 | - | 11 / 7 | [데모](https://jeiel85.github.io/mvp-list/2027-01-01-seed-mascot-foundry/) |
 | 2026-12-31 | [스캔보장 QR 카드](#2026-12-31_180324-scanproof-qr-cards) | 진행 중 (~2027-01-08 정리) | 1 | 3,306 | 51 | 8 / 8 | [데모](https://jeiel85.github.io/mvp-list/2026-12-31_180324-scanproof-qr-cards/) |
 | 2026-12-31 | [픽셀 확대 공방](#2026-12-31_120424-pixel-crisp-upscaler) | 실패 | 0 | 0 | - | 0 / 0 | - |
 | 2026-12-31 | [눈감고 체스 연습장](#2026-12-31-blindfold-chess-gym) | 진행 중 (~2027-01-08 정리) | 1 | 2,702 | 23 | 9 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-31-blindfold-chess-gym/) |
@@ -33,8 +34,8 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 | 2026-12-25 | [소리철자 코치](#2026-12-25-sound-spell-coach) | 실패 | 0 | 0 | - | 0 / 0 | - |
 | 2026-12-24 | [경로 단면 스튜디오](#2026-12-24_180424-gpx-profile-studio) | 진행 중 (~2027-01-01 정리) | 1 | 2,905 | 35 | 8 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-24_180424-gpx-profile-studio/) |
 | 2026-12-24 | [답장 선반](#2026-12-24_120224-reply-shelf) | 진행 중 (~2027-01-01 정리) | 1 | 2,073 | 28 | 8 / 10 | [데모](https://jeiel85.github.io/mvp-list/2026-12-24_120224-reply-shelf/) |
-| 2026-12-24 | [모션 조리대](#2026-12-24-motion-recipe-bench) | 진행 중 (~2027-01-01 정리) | 1 | 2,321 | 14 | 9 / 5 | [데모](https://jeiel85.github.io/mvp-list/2026-12-24-motion-recipe-bench/) |
-| 2026-12-23 | [바이트 해부대](#2026-12-23_180212-byte-autopsy-desk) | 진행 중 (~2026-12-31 정리) | 1 | 3,504 | 30 | 10 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-23_180212-byte-autopsy-desk/) |
+| 2026-12-24 | [모션 조리대](#2026-12-24-motion-recipe-bench) | 정리됨 | 1 | 2,321 | 14 | 9 / 5 | [데모](https://jeiel85.github.io/mvp-list/2026-12-24-motion-recipe-bench/) |
+| 2026-12-23 | [바이트 해부대](#2026-12-23_180212-byte-autopsy-desk) | 정리됨 | 1 | 3,504 | 30 | 10 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-23_180212-byte-autopsy-desk/) |
 | 2026-12-23 | [SVG 슬림실](#2026-12-23_120224-svg-slim-lab) | 정리됨 | 1 | 1,959 | 23 | 9 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-23_120224-svg-slim-lab/) |
 | 2026-12-23 | [대본 속도 리허설](#2026-12-23-script-pace-prompter) | 정리됨 | 1 | 2,789 | - | 7 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-23-script-pace-prompter/) |
 | 2026-12-22 | [한 컷 제품 렌더실](#2026-12-22_180324-one-cut-product-render) | 정리됨 | 1 | 3,392 | 33 | 9 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-22_180324-one-cut-product-render/) |
@@ -92,6 +93,51 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 | 2026-12-02 | [슬롭린트](#2026-12-02-slop-lint) | 실패 | 0 | 191 | - | 0 / 0 | - |
 | 2026-12-01 | [살림장부](#2026-12-01_231340-pocket-ledger) | 보관 | 1 | 1,794 | 18 | 9 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01_231340-pocket-ledger/) · [저장소](https://github.com/jeiel85/mvp-pocket-ledger) |
 | 2026-12-01 | [보표런](#2026-12-01-sight-reading-sprint) | 보관 | 2 | 2,112 | 14 | 3 / 0 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01-sight-reading-sprint/) · [저장소](https://github.com/jeiel85/mvp-sight-reading-sprint) |
+
+<a id="2027-01-01-seed-mascot-foundry"></a>
+## 씨앗 마스코트 공방 (`seed-mascot-foundry`)
+
+> 인디 개발자와 스트리머가 텍스트 씨앗 하나로 나만의 픽셀 마스코트를 만들고 PNG로 내려받을 수 있다
+
+- **상태**: 진행 중
+- **누구를 위해**: 게임잼 참가자, 인디 게임 개발자, 개인 방송·커뮤니티 운영자처럼 이미지 제작 비용 없이 독창적인 픽셀 캐릭터 아바타가 필요한 사람
+- **수익 가설**: 기본 생성·PNG 저장은 무료로 두고, 추가 부품(뿔·날개·모자)과 고해상도 스프라이트 시트 내보내기를 한 번 결제로 해금한다. 게임잼·스트리머 커뮤니티에서 바로 쓸 수 있는 아바타 수요가 있어 일회성 언락이 잘 팔린다.
+- **출처**: EddizEge/nobody (https://github.com/EddizEge/nobody)
+- **규모**: 파일 11개 · 코드 1,859줄 · 22 unit tests passed (node --test app/); browser smoke passed 18/18 buttons with empty loadErrors and clickErrors, plus a manual Playwright check of PNG/sheet downloads, gallery CRUD and hash sharing (no external requests)
+
+**작업 이력**
+
+1. `2027-01-01` 트렌드에서 새로 만듦 — 완료
+
+**최근 작업에서 된 것**
+
+- Deterministic text-seed pixel mascot generator rendered on Canvas (16x16 logical grid, mulberry32/FNV hashing)
+- Seed plus options (parts, palette, locks, reroll counters) encoded in URL hash and restored on load/shared links
+- Part controls for head, eyes, ears/horns and body with per-part variant selects, lock toggle and reroll
+- Live 5-slot pixel palette editor with color pickers, per-palette lock and reroll
+- Whole-mascot reroll and random seed that respect locked parts
+- PNG export at 64/256/1024px with transparent background (RGBA)
+- Light/dark checker preview toggle, persisted locally
+- 4-frame idle sprite-sheet export (320x80 PNG, bob + blink) from the same seed, with animated preview
+- Local gallery in localStorage: save with name/custom name, thumbnail, load, rename, delete, cap of 24
+- Korean UI, empty states, seed validation message, focus styles, aria labels, responsive 375px-first layout
+- Pure logic split into logic.js and render.js with node:test coverage
+
+**남은 것**
+
+- No paid unlock or extra part packs; monetization idea from IDEA.json is not implemented
+- Sprite-sheet frame size/layout is fixed at 80px cells, 4 frames in one row
+- Rename and delete use native prompt()/confirm() dialogs instead of inline UI with undo
+- No project file import/export backup of the gallery; gallery is limited to 24 local items
+- Share-link copy needs Clipboard API (HTTPS/localhost); otherwise it only instructs the user to copy from the address bar
+- No automated test of the browser UI beyond the provided smoke run; accessibility was not tested with a real screen reader
+- Pixel art is small (16x16) and some ear/head combinations can look slightly detached at the edges
+
+**다음에 할 일**
+
+- 추가 부품 팩(뿔·날개·모자)과 고해상도·커스텀 크기 스프라이트 시트를 한 번 결제로 여는 유료 언락을 붙이고, 구매 전후 라이선스 안내를 명확히 하기
+- 갤러리 백업용 프로젝트 파일(.json) 내보내기/가져오기와 공유 링크 모음(커뮤니티 갤러리)을 만들어 재방문과 확산을 늘리기
+- 게임잼·스트리머 커뮤니티 소규모 베타로 실제 아바타 수요와 결제 의향을 확인하고, 모바일 색상 선택기·인라인 이름 변경·접근성(고대비, 스크린리더)을 다듬기
 
 <a id="2026-12-31_180324-scanproof-qr-cards"></a>
 ## 스캔보장 QR 카드 (`scanproof-qr-cards`)
@@ -918,7 +964,7 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 
 > 프론트엔드 개발자가 UI 모션 16가지를 직접 만져 보고 CSS·JS 코드를 복사해 바로 쓰는 도구
 
-- **상태**: 진행 중
+- **상태**: 정리됨
 - **누구를 위해**: 랜딩 페이지와 앱 화면에 고급스러운 마이크로 인터랙션을 빠르게 넣고 싶은 프론트엔드 개발자와 1인 디자이너
 - **수익 가설**: 무료 레시피 12개와 함께, 프로 모션 팩(40개 레시피와 프레임워크별 스니펫)을 일회성 구매나 팁으로 판다. UI 패턴 모음집이 개발자들에게 큰 관심을 받는 것처럼, 시간을 아껴 주는 검증된 모션 팩에 소액을 지불할 근거가 있다.
 - **출처**: 21ar/open-ui (https://github.com/21ar/open-ui)
@@ -959,7 +1005,7 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 
 > 개발자와 보안 입문자가 정체를 모르는 파일을 브라우저에 끌어다 놓아 헥스 뷰, 매직 시그니처, 엔트로피 지도, 문자열을 한 화면에서 확인할 수 있습니다.
 
-- **상태**: 진행 중
+- **상태**: 정리됨
 - **누구를 위해**: 정체불명의 바이너리·덤프·로그 파일을 분석해야 하는 보안 입문자, CTF 참가자, 임베디드·백엔드 개발자
 - **수익 가설**: 무료 핵심 기능(헥스 뷰·시그니처 탐지·문자열 추출)은 열어두고, 1회성 라이선스로 '조사 리포트 팩'(북마크 주석, 구간 표시, 인쇄용 요약, 세션 저장)을 해금한다. 분석 결과를 동료와 공유하거나 증거를 정리해야 하는 보안·개발 실무자가 지불할 이유가 분명하다.
 - **출처**: Show HN: Recovering your data from an undocumented file format using only vizbin (https://github.com/scottvr/vizbin)

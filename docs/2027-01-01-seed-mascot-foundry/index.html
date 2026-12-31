@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="텍스트 씨앗 하나로 픽셀 마스코트를 만들고 PNG와 4컷 스프라이트 시트로 내려받는 무료 도구">
+  <title>씨앗 마스코트 공방 · 픽셀 마스코트 생성기</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7ddc9c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21c0-6 3-10 8-12-1 6-3 10-8 12Z"></path>
+          <path d="M12 21c0-5-2-8-7-10 1 5 3 8 7 10Z"></path>
+          <path d="M12 21v-4"></path>
+        </svg>
+      </span>
+      <div>
+        <h1>씨앗 마스코트 공방</h1>
+        <p class="tagline">텍스트 씨앗 하나로 나만의 픽셀 마스코트를 만들고 PNG로 내려받으세요.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card preview-card" aria-labelledby="preview-title">
+      <h2 id="preview-title">미리보기</h2>
+      <div id="stage" class="stage" data-theme="dark">
+        <canvas id="preview" width="320" height="320" role="img" aria-label="픽셀 마스코트 미리보기"></canvas>
+      </div>
+      <p id="seedSummary" class="seed-summary"></p>
+      <div class="actions">
+        <button id="themeBtn" type="button" class="btn ghost" aria-pressed="true">배경: 어두움</button>
+        <button id="shareBtn" type="button" class="btn ghost">공유 링크 복사</button>
+        <button id="rerollAllBtn" type="button" class="btn ghost">전체 섞기</button>
+      </div>
+      <div class="export-row">
+        <label for="pngSize" class="field-label">PNG 크기</label>
+        <select id="pngSize" class="select">
+          <option value="64">64 × 64</option>
+          <option value="256" selected>256 × 256</option>
+          <option value="1024">1024 × 1024</option>
+        </select>
+        <button id="pngBtn" type="button" class="btn primary">PNG 내보내기</button>
+        <button id="sheetBtn" type="button" class="btn ghost">4컷 시트 PNG</button>
+      </div>
+      <p class="hint">PNG는 투명 배경으로 저장돼요. 4컷 시트는 320×80px 유휴(idle) 애니메이션용이에요.</p>
+    </section>
+
+    <section class="card seed-card" aria-labelledby="seed-title">
+      <h2 id="seed-title">씨앗 문장</h2>
+      <form id="seedForm" class="seed-form" novalidate>
+        <label class="sr-only" for="seedInput">씨앗 문장</label>
+        <input id="seedInput" name="seed" type="text" maxlength="40" autocomplete="off" spellcheck="false"
+          placeholder="예: 포근한 두부 42" aria-describedby="seedError">
+        <div class="seed-buttons">
+          <button type="submit" class="btn">이 씨앗으로 만들기</button>
+          <button id="randomSeedBtn" type="button" class="btn ghost">새 씨앗</button>
+        </div>
+        <p id="seedError" class="error" role="alert" hidden></p>
+      </form>
+      <p class="hint">같은 씨앗 문장은 언제나 같은 마스코트를 만들어요. 최대 40자.</p>
+    </section>
+
+    <section class="card parts-card" aria-labelledby="parts-title">
+      <h2 id="parts-title">부품 고르기</h2>
+      <p class="hint">잠근 부품은 ‘전체 섞기’와 새 씨앗에서도 그대로 유지돼요.</p>
+      <div class="parts">
+        <div class="part-row">
+          <label for="part-head">머리</label>
+          <select id="part-head" class="select" data-part-select="head"></select>
+          <button type="button" class="btn" data-lock="head" aria-pressed="false">잠금</button>
+          <button type="button" class="btn" data-reroll="head">섞기</button>
+        </div>
+        <div class="part-row">
+          <label for="part-eyes">눈</label>
+          <select id="part-eyes" class="select" data-part-select="eyes"></select>
+          <button type="button" class="btn" data-lock="eyes" aria-pressed="false">잠금</button>
+          <button type="button" class="btn" data-reroll="eyes">섞기</button>
+        </div>
+        <div class="part-row">
+          <label for="part-ears">귀·뿔</label>
+          <select id="part-ears" class="select" data-part-select="ears"></select>
+          <button type="button" class="btn" data-lock="ears" aria-pressed="false">잠금</button>
+          <button type="button" class="btn" data-reroll="ears">섞기</button>
+        </div>
+        <div class="part-row">
+          <label for="part-body">몸</label>
+          <select id="part-body" class="select" data-part-select="body"></select>
+          <button type="button" class="btn" data-lock="body" aria-pressed="false">잠금</button>
+          <button type="button" class="btn" data-reroll="body">섞기</button>
+        </div>
+      </div>
+
+      <div class="palette-block">
+        <div class="palette-head">
+          <h3>팔레트</h3>
+          <div class="palette-actions">
+            <button type="button" class="btn" data-lock="palette" aria-pressed="false">잠금</button>
+            <button type="button" class="btn" data-reroll="palette">섞기</button>
+          </div>
+        </div>
+        <div id="paletteInputs" class="palette-inputs"></div>
+        <p class="hint">색을 바꾸면 미리보기에 바로 반영돼요.</p>
+      </div>
+    </section>
+
+    <section class="card gallery-card" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">내 갤러리</h2>
+      <div class="save-row">
+        <label class="sr-only" for="saveName">저장할 이름</label>
+        <input id="saveName" type="text" maxlength="30" autocomplete="off" placeholder="이름 (비우면 씨앗 사용)">
+        <button id="saveBtn" type="button" class="btn primary">지금 모습 저장</button>
+      </div>
+      <ul id="galleryList" class="gallery-list" aria-label="저장한 마스코트 목록"></ul>
+      <p id="galleryEmpty" class="empty">아직 저장한 마스코트가 없어요. 위의 ‘지금 모습 저장’을 누르면 여기에 쌓여요.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>모든 데이터는 이 브라우저에만 저장돼요. 로그인도, 추적도, 외부 요청도 없어요.</p>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
