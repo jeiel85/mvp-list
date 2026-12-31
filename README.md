@@ -1,8 +1,8 @@
 # MVP 목록
 
-hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-31 06:16 KST
+hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2026-12-31 12:12 KST
 
-- 앱 80개 (완성 73 · 실패 7) · 보관 4개
+- 앱 81개 (완성 73 · 실패 8) · 보관 4개
 - 실행 76회 · 코드 168,606줄 · 테스트 1098개
 - 보관하지 않은 앱은 마지막 작업 뒤 약 7일이 지나면 서버에서 정리되지만, 목록과 데모는 여기 계속 남습니다.
 - 키울 앱은 MVP 개발 봇에게 "보관해"라고 하면 따로 저장소(`jeiel85/mvp-<앱>`)가 생깁니다.
@@ -10,6 +10,7 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 
 | 날짜 | 앱 | 상태 | 작업 횟수 | 코드(줄) | 테스트 | 최근 작업: 된 것 / 남은 것 | 링크 |
 |---|---|---|---|---|---|---|---|
+| 2026-12-31 | [픽셀 확대 공방](#2026-12-31_120424-pixel-crisp-upscaler) | 실패 | 0 | 0 | - | 0 / 0 | - |
 | 2026-12-31 | [눈감고 체스 연습장](#2026-12-31-blindfold-chess-gym) | 진행 중 (~2027-01-08 정리) | 1 | 2,702 | 23 | 9 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-31-blindfold-chess-gym/) |
 | 2026-12-30 | [숨은 지시 돋보기](#2026-12-30_180512-prompt-injection-lens) | 진행 중 (~2027-01-07 정리) | 1 | 2,560 | 19 | 9 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-30_180512-prompt-injection-lens/) |
 | 2026-12-30 | [낱말 접기](#2026-12-30_120213-fold-away-words) | 실패 | 0 | 0 | - | 0 / 0 | - |
@@ -33,7 +34,7 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 | 2026-12-24 | [답장 선반](#2026-12-24_120224-reply-shelf) | 진행 중 (~2027-01-01 정리) | 1 | 2,073 | 28 | 8 / 10 | [데모](https://jeiel85.github.io/mvp-list/2026-12-24_120224-reply-shelf/) |
 | 2026-12-24 | [모션 조리대](#2026-12-24-motion-recipe-bench) | 진행 중 (~2027-01-01 정리) | 1 | 2,321 | 14 | 9 / 5 | [데모](https://jeiel85.github.io/mvp-list/2026-12-24-motion-recipe-bench/) |
 | 2026-12-23 | [바이트 해부대](#2026-12-23_180212-byte-autopsy-desk) | 진행 중 (~2026-12-31 정리) | 1 | 3,504 | 30 | 10 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-23_180212-byte-autopsy-desk/) |
-| 2026-12-23 | [SVG 슬림실](#2026-12-23_120224-svg-slim-lab) | 진행 중 (~2026-12-31 정리) | 1 | 1,959 | 23 | 9 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-23_120224-svg-slim-lab/) |
+| 2026-12-23 | [SVG 슬림실](#2026-12-23_120224-svg-slim-lab) | 정리됨 | 1 | 1,959 | 23 | 9 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-23_120224-svg-slim-lab/) |
 | 2026-12-23 | [대본 속도 리허설](#2026-12-23-script-pace-prompter) | 정리됨 | 1 | 2,789 | - | 7 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-23-script-pace-prompter/) |
 | 2026-12-22 | [한 컷 제품 렌더실](#2026-12-22_180324-one-cut-product-render) | 정리됨 | 1 | 3,392 | 33 | 9 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-22_180324-one-cut-product-render/) |
 | 2026-12-22 | [말버릇 거울](#2026-12-22_120124-chat-habit-mirror) | 정리됨 | 1 | 2,102 | 19 | 8 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-22_120124-chat-habit-mirror/) |
@@ -90,6 +91,17 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 | 2026-12-02 | [슬롭린트](#2026-12-02-slop-lint) | 실패 | 0 | 191 | - | 0 / 0 | - |
 | 2026-12-01 | [살림장부](#2026-12-01_231340-pocket-ledger) | 보관 | 1 | 1,794 | 18 | 9 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01_231340-pocket-ledger/) · [저장소](https://github.com/jeiel85/mvp-pocket-ledger) |
 | 2026-12-01 | [보표런](#2026-12-01-sight-reading-sprint) | 보관 | 2 | 2,112 | 14 | 3 / 0 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01-sight-reading-sprint/) · [저장소](https://github.com/jeiel85/mvp-sight-reading-sprint) |
+
+<a id="2026-12-31_120424-pixel-crisp-upscaler"></a>
+## 픽셀 확대 공방 (`pixel-crisp-upscaler`)
+
+> 픽셀 아티스트와 인디 개발자가 스프라이트를 흐려짐 없이 2~8배로 키우고 알고리즘별 결과를 나란히 비교해 PNG로 내려받는다.
+
+- **상태**: 실패 — 구현 실패 (app/index.html이 만들어지지 않음)
+- **누구를 위해**: 스팀·앱스토어 스크린샷이나 SNS 홍보 이미지를 만들려고 작은 스프라이트를 키우는 인디 게임 개발자, 픽셀 아티스트, 레트로 게임 팬
+- **수익 가설**: 기본 확대·비교·단건 PNG 저장은 무료로 열고, 광고와 함께 '일괄 내보내기 + 추가 알고리즘(Scale4x 등) + 추천 해상도 프리셋' 팩을 일회성 소액 결제로 판매한다. Aseprite처럼 픽셀 에셋 제작 도구에 개발자들이 기꺼이 소액을 지불한다는 점이 근거다.
+- **출처**: Spynovastaple/Lossless-Scaling-Desktop (https://github.com/Spynovastaple/Lossless-Scaling-Desktop)
+- **규모**: 파일 0개 · 코드 0줄 · 테스트 기록 없음
 
 <a id="2026-12-31-blindfold-chess-gym"></a>
 ## 눈감고 체스 연습장 (`blindfold-chess-gym`)
@@ -947,7 +959,7 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 
 > 웹 개발자와 디자이너가 SVG 파일을 붙여넣어 브라우저 안에서 바로 용량을 줄이고 전후 비교할 수 있다.
 
-- **상태**: 진행 중
+- **상태**: 정리됨
 - **누구를 위해**: 아이콘과 일러스트 SVG를 웹사이트에 올리기 전에 가볍게 정리하고 싶은 프리랜서 웹 디자이너와 프론트엔드 개발자
 - **수익 가설**: 기본 최적화는 무료로 두고, 폴더 일괄 처리와 프리셋 저장 같은 편의 기능을 한 번만 결제하는 평생 이용권으로 판매한다. 개발자 유틸리티는 설치형 도구에도 기꺼이 소액을 지불하고, 아이콘 세트를 자주 내보내는 디자이너는 반복 사용 수요가 분명하다.
 - **출처**: Show HN: Hyvector – a modern SVG editor, released at the worst possible time (https://news.ycombinator.com/item?id=51003559)

@@ -3168,7 +3168,7 @@
   "monetization": "기본 최적화는 무료로 두고, 폴더 일괄 처리와 프리셋 저장 같은 편의 기능을 한 번만 결제하는 평생 이용권으로 판매한다. 개발자 유틸리티는 설치형 도구에도 기꺼이 소액을 지불하고, 아이콘 세트를 자주 내보내는 디자이너는 반복 사용 수요가 분명하다.",
   "source": "https://news.ycombinator.com/item?id=51003559",
   "inspired_by": "Show HN: Hyvector – a modern SVG editor, released at the worst possible time",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -3213,8 +3213,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2026-12-31",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-23_120224-svg-slim-lab/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-23_120224-svg-slim-lab/",
+  "archived": true
  },
  {
   "date": "2026-12-23",
@@ -4411,5 +4412,31 @@
   "repo": null,
   "prune_after": "2027-01-08",
   "demo": "https://jeiel85.github.io/mvp-list/2026-12-31-blindfold-chess-gym/"
+ },
+ {
+  "date": "2026-12-31",
+  "dir": "2026-12-31_120424-pixel-crisp-upscaler",
+  "slug": "pixel-crisp-upscaler",
+  "title": "픽셀 확대 공방",
+  "one_liner": "픽셀 아티스트와 인디 개발자가 스프라이트를 흐려짐 없이 2~8배로 키우고 알고리즘별 결과를 나란히 비교해 PNG로 내려받는다.",
+  "target_user": "스팀·앱스토어 스크린샷이나 SNS 홍보 이미지를 만들려고 작은 스프라이트를 키우는 인디 게임 개발자, 픽셀 아티스트, 레트로 게임 팬",
+  "monetization": "기본 확대·비교·단건 PNG 저장은 무료로 열고, 광고와 함께 '일괄 내보내기 + 추가 알고리즘(Scale4x 등) + 추천 해상도 프리셋' 팩을 일회성 소액 결제로 판매한다. Aseprite처럼 픽셀 에셋 제작 도구에 개발자들이 기꺼이 소액을 지불한다는 점이 근거다.",
+  "source": "https://github.com/Spynovastaple/Lossless-Scaling-Desktop",
+  "inspired_by": "Spynovastaple/Lossless-Scaling-Desktop",
+  "state": "실패",
+  "fail_reason": "구현 실패 (app/index.html이 만들어지지 않음)",
+  "runs": [],
+  "commits": [],
+  "files": 0,
+  "code_lines": 0,
+  "tests": "-",
+  "test_summary": "",
+  "done": [],
+  "not_done": [],
+  "next": [],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-08",
+  "demo": null
  }
 ]
