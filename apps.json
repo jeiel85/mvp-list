@@ -3344,7 +3344,7 @@
   "monetization": "기본 템플릿 5개와 직접 만든 템플릿 저장은 무료로 두고, 배송·교환·환불·재입고 등 상황별 60개 문구가 든 '셀러 답장 팩'을 일회성 9달러에 판매한다. 반복 문의를 매일 처리하는 셀러는 문구 하나를 쓰기 위해 매달 구독료를 내기보다 검증된 문구 묶음에 한 번 결제할 의향이 높다.",
   "source": "https://github.com/Cevanos/CeDesk",
   "inspired_by": "Show HN: CeDesk – MIT-licensed, self-hosted alternative to Zendesk and Intercom",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -3391,8 +3391,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2027-01-01",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-24_120224-reply-shelf/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-24_120224-reply-shelf/",
+  "archived": true
  },
  {
   "date": "2026-12-24",
@@ -3404,7 +3405,7 @@
   "monetization": "고해상도 경로 카드·포스터 PNG 내보내기와 인쇄용 템플릿을 1회 구매(예: 4.99달러)로 잠금 해제한다. 등산·스키 계획자는 이미 유료 경로 앱과 인쇄 지도에 지출하고 있으며, 경로 요약 카드는 동행자 공유·기록용으로 매번 새로 만들어지는 결과물이라 재방문 소비가 꾸준하다.",
   "source": "https://games.appbrain.com/game/ski",
   "inspired_by": "Show HN: Ski simulator in the Swiss Alps (real geo data)",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -3448,8 +3449,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2027-01-01",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-24_180424-gpx-profile-studio/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-24_180424-gpx-profile-studio/",
+  "archived": true
  },
  {
   "date": "2026-12-25",
@@ -4613,5 +4615,62 @@
   "repo": null,
   "prune_after": "2027-01-09",
   "demo": "https://jeiel85.github.io/mvp-list/2027-01-01_120324-screenshot-hue-finder/"
+ },
+ {
+  "date": "2027-01-01",
+  "dir": "2027-01-01_180224-pixel-relight-studio",
+  "slug": "pixel-relight-studio",
+  "title": "픽셀 조명실",
+  "one_liner": "픽셀 아트 스프라이트에 광원을 놓고 움직여서, 그림자와 색온도가 살아있는 조명 버전을 PNG나 스프라이트 시트로 뽑아주는 도구",
+  "target_user": "인디 게임 개발자와 픽셀 아트 입문자 — 스프라이트는 있지만 밤·횃불·네온 같은 분위기 조명을 직접 그릴 시간이나 실력은 없는 사람",
+  "monetization": "조명 프리셋 팩(횃불, 네온, 달빛, 모닥불, 번개 등)과 애니메이션 스프라이트 시트 내보내기를 1회 구매 언락(약 $6)으로 판매. 근거: itch.io에서 픽셀 아트 애셋 팩과 소형 제작 도구가 꾸준히 유료로 팔리고, 인디 개발자는 분위기 연출에 몇 달러를 기꺼이 지불한다.",
+  "source": "https://github.com/DeadInternetStudios/wet-pixels",
+  "inspired_by": "DeadInternetStudios/wet-pixels",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2027-01-01_180224",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2027-01-01 18:19 MVP 2027-01-01_180224 (trend): pixel-relight-studio"
+  ],
+  "files": 12,
+  "code_lines": 2624,
+  "tests": "-",
+  "test_summary": "22 unit tests passed (node --test app/); headless browser smoke: 21/21 buttons clicked, loadErrors [], clickErrors []; additional 34-check Playwright flow (drag, brush, playback, exports, imports, projects) passed",
+  "done": [
+   "번들 샘플 스프라이트(40×40 오두막 장면)와 PNG 파일 불러오기: File API, PNG 검증, 최대 64px 최근접 축소, nearest-neighbor 캔버스 표시",
+   "밝기 기반 높이 맵 자동 추정과 높이 +/− 브러시(반지름 1~6px), 높이 초기화",
+   "점 조명 배치·드래그·키보드 화살표 이동, 색·세기·반지름·높이 조절, 주변광, 거리 감쇠 디퓨즈 셰이딩, 하드 픽셀 레이마칭 그림자",
+   "채널별 색 단계 양자화와 Bayer 4×4 디더링(강도 조절, 켜기/끄기)",
+   "조명 프리셋 5종(횃불, 모닥불, 네온, 달빛, 번개)과 조명별 애니메이션(깜빡임, 흔들림, 맥동, 번개)",
+   "애니메이션 미리보기 재생/정지, 현재 프레임 PNG 저장, 가로 애니메이션 스프라이트 시트 PNG 저장",
+   "localStorage 자동 저장과 프로젝트 저장·불러오기·삭제(최대 8개), 프로젝트 이름 빈 값 자동 처리",
+   "장면 JSON 내보내기/가져오기와 구조·범위 검증(한국어 오류 메시지), PNG/JSON 파일 오류 처리",
+   "375px 모바일 우선 반응형 레이아웃, 한국어 UI, 키보드 포커스·라벨·aria-live 상태 메시지"
+  ],
+  "not_done": [
+   "해상도 긴 변 64px, 조명 16개, 프레임 16개, fps 12가 상한이며 큰 PNG는 최근접 축소로 디테일이 일부 손실됨",
+   "그림자는 근사 레이마칭이라 1px 벽 등 얇은 구조의 그림자가 새거나 과할 수 있음",
+   "한 번에 선택한 조명 하나만 애니메이션됨(다중 조명 동시 애니메이션·키프레임 타임라인 없음)",
+   "색 양자화는 채널별 단계 방식이며 커스텀 팔레트/LUT, 실행 취소, 확대/축소, 드래그 앤 드롭 불러오기 없음",
+   "유료 프리셋 팩·언락 등 수익화 기능은 미구현(프리셋 5종 무료 포함)",
+   "프로젝트 이름 변경·복제, 게임 엔진용 atlas 메타데이터 내보내기는 없음"
+  ],
+  "next": [
+   "조명 프리셋 팩(계절·날씨·네온 등)과 애니메이션 스프라이트 시트 내보내기를 묶은 1회 구매 언락(약 $6)을 붙이고, 구매 전에도 체험할 수 있는 무료 프리셋 2~3종을 남기기",
+   "게임 엔진이 바로 읽는 JSON atlas 메타데이터(프레임 좌표·fps)와 여러 조명을 동시에 움직이는 키프레임 타임라인을 추가해 제작 파이프라인에 끼워 넣기",
+   "장면 파일에 원본 팔레트·레이어·고해상도 원본을 보존하고, 로컬 프로젝트 백업/공유(장면 파일 링크)와 사용자 팔레트 기능으로 재방문 이유 만들기"
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-09",
+  "demo": "https://jeiel85.github.io/mvp-list/2027-01-01_180224-pixel-relight-studio/"
  }
 ]

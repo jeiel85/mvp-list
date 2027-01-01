@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>픽셀 조명실 — 스프라이트에 빛과 그림자 입히기</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">
+        <rect x="9" y="2" width="6" height="2" fill="#ffd27a"/>
+        <rect x="7" y="4" width="10" height="2" fill="#c98a3c"/>
+        <rect x="6" y="6" width="12" height="10" fill="#3a2a18"/>
+        <rect x="8" y="7" width="8" height="8" fill="#ffb45a"/>
+        <rect x="10" y="9" width="4" height="4" fill="#fff1c4"/>
+        <rect x="7" y="16" width="10" height="2" fill="#c98a3c"/>
+        <rect x="9" y="18" width="6" height="2" fill="#8a5a2c"/>
+        <rect x="3" y="7" width="2" height="2" fill="#ffd27a"/>
+        <rect x="19" y="12" width="2" height="2" fill="#ffb45a"/>
+      </svg>
+      <div>
+        <h1>픽셀 조명실</h1>
+        <p class="tagline">스프라이트에 광원을 놓고 움직여<br>그림자와 색온도를 입히세요.</p>
+      </div>
+    </div>
+    <p class="offline-tag">오프라인 · 브라우저 저장</p>
+  </header>
+
+  <main class="layout">
+    <section class="stage-card" aria-labelledby="stageTitle">
+      <h2 id="stageTitle" class="sr-only">장면 미리보기</h2>
+      <div id="stage" class="stage">
+        <canvas id="view" aria-label="조명이 적용된 스프라이트 미리보기"></canvas>
+        <canvas id="overlay" tabindex="0" aria-label="편집 캔버스. 빛 도구에서는 조명을 끌어 옮기고 빈 곳을 눌러 새 조명을 놓습니다. 높이 도구에서는 픽셀을 문질러 높이를 바꿉니다. 화살표 키로 선택한 조명을 움직일 수 있습니다."></canvas>
+      </div>
+      <div class="stage-bar">
+        <span id="info" class="info">샘플 장면</span>
+        <button id="btnPlay" class="btn primary" type="button" aria-pressed="false">재생</button>
+      </div>
+      <p id="hint" class="hint">빛 도구: 조명을 끌어 옮기거나 빈 곳을 눌러 새 조명을 놓으세요.</p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <div class="panel">
+      <section class="card" aria-labelledby="hImage">
+        <h2 id="hImage">스프라이트</h2>
+        <p class="note">PNG를 불러오면 긴 변이 64px을 넘지 않도록 픽셀을 그대로 줄입니다.</p>
+        <div class="row">
+          <button id="btnLoadPng" class="btn primary" type="button">PNG 불러오기</button>
+          <button id="btnSample" class="btn" type="button">샘플 장면</button>
+        </div>
+        <input type="file" id="pngInput" accept="image/png" hidden>
+      </section>
+
+      <section class="card" aria-labelledby="hTools">
+        <h2 id="hTools">도구</h2>
+        <div class="seg" role="group" aria-label="편집 도구">
+          <button class="btn tool" type="button" data-tool="light" aria-pressed="true">빛</button>
+          <button class="btn tool" type="button" data-tool="raise" aria-pressed="false">높이 +</button>
+          <button class="btn tool" type="button" data-tool="lower" aria-pressed="false">높이 −</button>
+        </div>
+        <label class="field" for="brushRadius">브러시 반지름 <output id="brushRadiusOut" for="brushRadius">2</output>px</label>
+        <input type="range" id="brushRadius" min="1" max="6" step="0.5" value="2">
+        <p class="note">높이 도구로 픽셀을 문질러 밝기에서 추정한 높이 맵을 고치세요. 높이가 그림자와 입체감을 만듭니다.</p>
+        <button id="btnResetHeight" class="btn" type="button">높이 초기화</button>
+      </section>
+
+      <section class="card" aria-labelledby="hLights">
+        <h2 id="hLights">조명</h2>
+        <label class="field" for="lightSelect">선택한 조명</label>
+        <select id="lightSelect"></select>
+        <div class="row">
+          <button id="btnAddLight" class="btn" type="button">새 조명</button>
+          <button id="btnDeleteLight" class="btn danger" type="button">조명 삭제</button>
+        </div>
+        <div class="field-row">
+          <div class="mini">
+            <label class="field" for="lightColor">색</label>
+            <input type="color" id="lightColor" value="#ffb45a">
+          </div>
+          <div class="mini grow">
+            <label class="field" for="lightAnim">애니메이션</label>
+            <select id="lightAnim"></select>
+          </div>
+        </div>
+        <label class="field" for="lightIntensity">세기 <output id="lightIntensityOut" for="lightIntensity">1.90</output></label>
+        <input type="range" id="lightIntensity" min="0" max="2.5" step="0.05" value="1.9">
+        <label class="field" for="lightRadius">반지름 <output id="lightRadiusOut" for="lightRadius">27</output>px</label>
+        <input type="range" id="lightRadius" min="4" max="80" step="1" value="27">
+        <label class="field" for="lightElevation">높이(그림자 길이) <output id="lightElevationOut" for="lightElevation">12</output>px</label>
+        <input type="range" id="lightElevation" min="2" max="48" step="1" value="12">
+        <div class="field-row">
+          <div class="mini">
+            <label class="field" for="lightX">X</label>
+            <input type="number" id="lightX" min="0" max="40" step="0.5" inputmode="decimal">
+          </div>
+          <div class="mini">
+            <label class="field" for="lightY">Y</label>
+            <input type="number" id="lightY" min="0" max="40" step="0.5" inputmode="decimal">
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="hPresets">
+        <h2 id="hPresets">조명 프리셋</h2>
+        <p class="note">선택한 조명에 프리셋을 적용하고 주변광과 색 단계도 함께 맞춥니다. 조명이 없으면 새로 만듭니다.</p>
+        <div id="presetRow" class="preset-row">
+          <button class="btn preset" type="button" data-preset="torch"><span class="swatch" style="--c:#ff9a3c"></span>횃불</button>
+          <button class="btn preset" type="button" data-preset="campfire"><span class="swatch" style="--c:#ff7a2a"></span>모닥불</button>
+          <button class="btn preset" type="button" data-preset="neon"><span class="swatch" style="--c:#ff4fd8"></span>네온</button>
+          <button class="btn preset" type="button" data-preset="moon"><span class="swatch" style="--c:#9fc4ff"></span>달빛</button>
+          <button class="btn preset" type="button" data-preset="bolt"><span class="swatch" style="--c:#cfe4ff"></span>번개</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="hLook">
+        <h2 id="hLook">분위기</h2>
+        <div class="field-row">
+          <div class="mini">
+            <label class="field" for="ambientColor">주변광 색</label>
+            <input type="color" id="ambientColor" value="#8a9be0">
+          </div>
+          <div class="mini grow">
+            <label class="field" for="ambientIntensity">주변광 세기 <output id="ambientIntensityOut" for="ambientIntensity">0.62</output></label>
+            <input type="range" id="ambientIntensity" min="0" max="1.5" step="0.02" value="0.62">
+          </div>
+        </div>
+        <label class="field" for="quantLevels">색 단계 <output id="quantLevelsOut" for="quantLevels">14</output></label>
+        <input type="range" id="quantLevels" min="2" max="16" step="1" value="14">
+        <div class="check-row">
+          <input type="checkbox" id="quantDither" checked>
+          <label for="quantDither">디더링으로 계단 현상 완화</label>
+        </div>
+        <label class="field" for="quantDitherStrength">디더 강도 <output id="quantDitherStrengthOut" for="quantDitherStrength">0.22</output></label>
+        <input type="range" id="quantDitherStrength" min="0" max="1" step="0.05" value="0.22">
+      </section>
+
+      <section class="card" aria-labelledby="hAnim">
+        <h2 id="hAnim">애니메이션</h2>
+        <label class="field" for="animFrames">프레임 수 <output id="animFramesOut" for="animFrames">8</output></label>
+        <input type="range" id="animFrames" min="2" max="16" step="1" value="8">
+        <label class="field" for="animFps">초당 프레임 <output id="animFpsOut" for="animFps">8</output>fps</label>
+        <input type="range" id="animFps" min="2" max="12" step="1" value="8">
+        <p class="note">재생 중에는 선택한 조명만 움직입니다. 스프라이트 시트에는 이 조명의 동작이 프레임별로 담깁니다.</p>
+      </section>
+
+      <section class="card" aria-labelledby="hExport">
+        <h2 id="hExport">내보내기</h2>
+        <p class="note">현재 프레임을 PNG로 저장하거나, 가로로 이어 붙인 애니메이션 스프라이트 시트를 저장합니다.</p>
+        <div class="row">
+          <button id="btnExportPng" class="btn primary" type="button">PNG 저장</button>
+          <button id="btnExportSheet" class="btn" type="button">스프라이트 시트 저장</button>
+        </div>
+        <p id="exportInfo" class="note"></p>
+      </section>
+
+      <section class="card" aria-labelledby="hProject">
+        <h2 id="hProject">프로젝트</h2>
+        <label class="field" for="projectName">프로젝트 이름</label>
+        <input id="projectName" type="text" maxlength="24" placeholder="예: 오두막 횃불" autocomplete="off">
+        <div class="row">
+          <button id="btnSaveProject" class="btn primary" type="button">저장</button>
+          <button id="btnLoadProject" class="btn" type="button" disabled>불러오기</button>
+          <button id="btnDeleteProject" class="btn danger" type="button" disabled>삭제</button>
+        </div>
+        <label class="field" for="savedList">저장된 프로젝트</label>
+        <select id="savedList"><option value="">저장된 프로젝트가 없습니다</option></select>
+        <div class="row">
+          <button id="btnJsonExport" class="btn" type="button">장면 JSON 내보내기</button>
+          <button id="btnJsonImport" class="btn" type="button">장면 JSON 가져오기</button>
+        </div>
+        <input type="file" id="jsonInput" accept="application/json,.json" hidden>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>작업 내용은 이 브라우저의 localStorage에만 저장됩니다. 계정도, 서버도, 추적도 없습니다.</p>
+  </footer>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
