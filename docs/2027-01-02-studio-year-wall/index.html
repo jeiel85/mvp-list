@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>작업실 연간 벽 · 12개월 프로젝트·휴무 계획</title>
+  <meta name="description" content="프리랜서 디자이너와 소형 스튜디오를 위한 12개월 연간 벽. 프로젝트 일정과 휴무를 한 화면에 배치하고 남은 작업 주간을 확인하세요.">
+  <link rel="stylesheet" href="./styles.css">
+  <style id="pageStyle">@page { size: A3 landscape; margin: 9mm; }</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="3" y="6" width="34" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M3 14h34M12 3v6M28 3v6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="8" y="18" width="9" height="4" rx="1.5" fill="#be123c"/>
+        <rect x="19" y="24" width="13" height="4" rx="1.5" fill="#4338ca"/>
+      </svg>
+      <div>
+        <p class="eyebrow">프리랜서 · 소형 스튜디오 연간 계획</p>
+        <h1>작업실 연간 벽</h1>
+      </div>
+    </div>
+
+    <div class="year-nav" role="group" aria-label="연도 선택">
+      <button type="button" id="prevYear" class="icon-btn" aria-label="이전 연도">‹</button>
+      <label class="year-field">
+        <span class="sr-only">연도</span>
+        <input id="yearInput" type="number" inputmode="numeric" min="2000" max="2100" step="1" value="2027" aria-label="연도 입력">
+        <span class="year-unit">년</span>
+      </label>
+      <button type="button" id="nextYear" class="icon-btn" aria-label="다음 연도">›</button>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" id="printBtn" class="btn btn-primary">인쇄 / PDF</button>
+      <button type="button" id="exportBtn" class="btn">JSON 내보내기</button>
+      <button type="button" id="importBtn" class="btn">JSON 가져오기</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button type="button" id="resetBtn" class="btn btn-ghost">새 해 시작</button>
+    </div>
+  </header>
+
+  <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+
+  <main id="main">
+    <section id="printHead" class="print-only print-sheet-head" aria-hidden="true"></section>
+    <section class="card capacity-card" aria-labelledby="capacityTitle">
+      <div class="card-head">
+        <div>
+          <h2 id="capacityTitle">작업 가능 용량</h2>
+          <p class="hint">주말과 선택한 공휴일을 뺀 작업 가능 일수입니다. 휴무와 프로젝트가 겹치는 날은 한 번만 차감합니다.</p>
+        </div>
+      </div>
+
+      <div class="control-grid">
+        <label class="field">
+          <span class="field-label">공휴일 프리셋</span>
+          <select id="holidayPreset"></select>
+        </label>
+        <label class="field">
+          <span class="field-label">스튜디오 이름 <span class="field-note">(인쇄 제목)</span></span>
+          <input id="studioName" type="text" maxlength="60" placeholder="예: 모노 작업실" autocomplete="organization">
+        </label>
+        <label class="field">
+          <span class="field-label">인쇄 용지</span>
+          <select id="printSize">
+            <option value="A3">A3 가로 (420 × 297 mm)</option>
+            <option value="A2">A2 가로 (594 × 420 mm)</option>
+          </select>
+        </label>
+      </div>
+      <p id="presetNotice" class="field-note preset-notice"></p>
+
+      <ul id="capacityGrid" class="metrics" aria-label="용량 요약"></ul>
+
+      <div class="month-overview-wrap">
+        <h3 class="subhead">월별 남은 자유 주간</h3>
+        <ol id="monthOverview" class="month-overview" aria-label="월별 남은 자유 주간"></ol>
+      </div>
+    </section>
+
+    <section class="card wall-card" aria-labelledby="wallTitle">
+      <div class="card-head wall-head">
+        <div>
+          <h2 id="wallTitle">12개월 벽</h2>
+          <p class="hint">막대를 끌어 옮기고, 양끝 손잡이로 기간을 늘리거나 줄이세요. 빈 벽을 드래그하면(마우스) 폼에 기간이 채워집니다.<br>
+          키보드: 막대에서 <kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> 7일 · <kbd>Alt</kbd>+<kbd>←</kbd><kbd>→</kbd> 기간 조절 · <kbd>Enter</kbd> 편집 · <kbd>Delete</kbd> 삭제</p>
+        </div>
+      </div>
+
+      <div id="legend" class="legend" role="list" aria-label="색상 범례"></div>
+
+      <div id="wallScroll" class="wall-scroll" role="region" aria-label="연간 타임라인. 가로로 스크롤할 수 있습니다." tabindex="0">
+        <div id="wall" class="wall">
+          <div id="wallMonths" class="wall-months" aria-hidden="true"></div>
+          <div id="wallBody" class="wall-body">
+            <div id="dayBg" class="day-bg" aria-hidden="true"></div>
+            <div class="band">
+              <div class="band-head">
+                <span class="band-title">프로젝트</span>
+                <span id="projectCount" class="band-count"></span>
+              </div>
+              <div id="projectLanes" class="lane-area" data-band="project"></div>
+            </div>
+            <div class="band">
+              <div class="band-head">
+                <span class="band-title">휴무</span>
+                <span id="vacationCount" class="band-count"></span>
+              </div>
+              <div id="vacationLanes" class="lane-area" data-band="vacation"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="wall-footnote hint">휴무 막대는 빗금 무늬로 표시됩니다. 좁은 화면에서는 벽을 좌우로 밀어 12개월을 볼 수 있습니다. 막대 하나는 최소 20px 폭으로 그려져 짧은 일정은 실제보다 넓어 보일 수 있습니다.</p>
+    </section>
+
+    <section class="card editor-card" aria-labelledby="editorTitle">
+      <div class="card-head">
+        <div>
+          <h2 id="editorTitle">일정 추가</h2>
+          <p id="editorHint" class="hint">프로젝트는 색상으로 구분되고, 휴무는 빗금 막대로 표시됩니다. 날짜는 현재 선택한 연도 안에서 지정하세요.</p>
+        </div>
+      </div>
+
+      <form id="itemForm" class="item-form" novalidate>
+        <input type="hidden" id="editId" value="">
+        <div class="form-row form-row-wide">
+          <label class="field" for="itemName">
+            <span class="field-label">일정 이름</span>
+            <input id="itemName" name="name" type="text" maxlength="40" placeholder="예: 브랜드 리뉴얼" autocomplete="off" aria-describedby="nameError">
+          </label>
+          <p class="field-error" id="nameError" aria-live="polite"></p>
+        </div>
+
+        <fieldset class="field fieldset-inline">
+          <legend class="field-label">종류</legend>
+          <div class="segmented">
+            <input type="radio" name="itemType" id="typeProject" value="project" checked>
+            <label for="typeProject">프로젝트</label>
+            <input type="radio" name="itemType" id="typeVacation" value="vacation">
+            <label for="typeVacation">휴무</label>
+          </div>
+        </fieldset>
+
+        <div class="form-row">
+          <div>
+            <label class="field" for="itemStart">
+              <span class="field-label">시작 날짜</span>
+              <input id="itemStart" name="start" type="date" aria-describedby="startError">
+            </label>
+            <p class="field-error" id="startError" aria-live="polite"></p>
+          </div>
+          <div>
+            <label class="field" for="itemEnd">
+              <span class="field-label">종료 날짜</span>
+              <input id="itemEnd" name="end" type="date" aria-describedby="endError">
+            </label>
+            <p class="field-error" id="endError" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <fieldset class="field fieldset-inline" id="colorField">
+          <legend class="field-label">프로젝트 색상</legend>
+          <div id="colorSwatches" class="swatches"></div>
+          <p class="field-error" id="colorError" aria-live="polite"></p>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn btn-primary">일정 추가</button>
+          <button type="button" id="cancelEdit" class="btn btn-ghost" hidden>편집 취소</button>
+        </div>
+      </form>
+
+      <div class="list-section">
+        <div class="list-head">
+          <h3 class="subhead">일정 목록 <span id="listCount" class="count-badge">0</span></h3>
+        </div>
+        <ul id="itemList" class="item-list" aria-label="이 해의 일정 목록"></ul>
+        <div id="listEmpty" class="empty-state">
+          <p>아직 이 해에 등록한 일정이 없습니다. 위 폼에서 첫 일정을 추가하거나, 예시 일정으로 벽을 먼저 채워 보세요.</p>
+          <button type="button" id="sampleBtn" class="btn">예시 일정 불러오기</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>모든 데이터는 이 브라우저의 localStorage에만 저장됩니다. 서버로 보내지 않으며, JSON 내보내기로 직접 백업할 수 있습니다.</p>
+    <p>인쇄할 때는 인쇄 대화상자에서 <strong>A3/A2 가로</strong>, <strong>배경 그래픽 켜기</strong>를 선택하면 색상 막대와 주말 음영이 그대로 나옵니다.</p>
+  </footer>
+
+  <div id="liveRegion" class="sr-only" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
