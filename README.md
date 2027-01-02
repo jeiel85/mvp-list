@@ -1,15 +1,16 @@
 # MVP 목록
 
-hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2027-01-02 06:21 KST
+hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 작업량을 정리한 목록입니다. 갱신: 2027-01-02 12:18 KST
 
-- 앱 86개 (완성 78 · 실패 8) · 보관 4개
-- 실행 81회 · 코드 182,084줄 · 테스트 1149개
+- 앱 87개 (완성 79 · 실패 8) · 보관 4개
+- 실행 82회 · 코드 184,637줄 · 테스트 1149개
 - 보관하지 않은 앱은 마지막 작업 뒤 약 7일이 지나면 서버에서 정리되지만, 목록과 데모는 여기 계속 남습니다.
 - 키울 앱은 MVP 개발 봇에게 "보관해"라고 하면 따로 저장소(`jeiel85/mvp-<앱>`)가 생깁니다.
 - 완성된 앱은 데모가 GitHub Pages에서 바로 열립니다: https://jeiel85.github.io/mvp-list/
 
 | 날짜 | 앱 | 상태 | 작업 횟수 | 코드(줄) | 테스트 | 최근 작업: 된 것 / 남은 것 | 링크 |
 |---|---|---|---|---|---|---|---|
+| 2027-01-02 | [키맵 드릴](#2027-01-02_120424-keymap-drill) | 진행 중 (~2027-01-10 정리) | 1 | 2,553 | - | 8 / 5 | [데모](https://jeiel85.github.io/mvp-list/2027-01-02_120424-keymap-drill/) |
 | 2027-01-02 | [작업실 연간 벽](#2027-01-02-studio-year-wall) | 진행 중 (~2027-01-10 정리) | 1 | 2,950 | - | 11 / 8 | [데모](https://jeiel85.github.io/mvp-list/2027-01-02-studio-year-wall/) |
 | 2027-01-01 | [픽셀 조명실](#2027-01-01_180224-pixel-relight-studio) | 진행 중 (~2027-01-09 정리) | 1 | 2,624 | - | 9 / 6 | [데모](https://jeiel85.github.io/mvp-list/2027-01-01_180224-pixel-relight-studio/) |
 | 2027-01-01 | [스크린샷 색 수색대](#2027-01-01_120324-screenshot-hue-finder) | 진행 중 (~2027-01-09 정리) | 1 | 2,739 | - | 7 / 6 | [데모](https://jeiel85.github.io/mvp-list/2027-01-01_120324-screenshot-hue-finder/) |
@@ -33,7 +34,7 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 | 2026-12-26 | [여분 부품 조립책](#2026-12-26_120124-spare-parts-buildbook) | 진행 중 (~2027-01-03 정리) | 1 | 2,523 | - | 8 / 5 | [데모](https://jeiel85.github.io/mvp-list/2026-12-26_120124-spare-parts-buildbook/) |
 | 2026-12-26 | [꾸벅 주머니펫](#2026-12-26-dozy-pocket-pet) | 진행 중 (~2027-01-03 정리) | 1 | 2,593 | 29 | 7 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-26-dozy-pocket-pet/) |
 | 2026-12-25 | [벽화 현장기록](#2026-12-25_180221-wall-mural-fieldlog) | 진행 중 (~2027-01-02 정리) | 1 | 2,895 | - | 7 / 5 | [데모](https://jeiel85.github.io/mvp-list/2026-12-25_180221-wall-mural-fieldlog/) |
-| 2026-12-25 | [페이월 판정소](#2026-12-25_120354-paywall-verdict) | 진행 중 (~2027-01-02 정리) | 1 | 1,856 | 18 | 8 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-25_120354-paywall-verdict/) |
+| 2026-12-25 | [페이월 판정소](#2026-12-25_120354-paywall-verdict) | 정리됨 | 1 | 1,856 | 18 | 8 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-25_120354-paywall-verdict/) |
 | 2026-12-25 | [소리철자 코치](#2026-12-25-sound-spell-coach) | 실패 | 0 | 0 | - | 0 / 0 | - |
 | 2026-12-24 | [경로 단면 스튜디오](#2026-12-24_180424-gpx-profile-studio) | 정리됨 | 1 | 2,905 | 35 | 8 / 7 | [데모](https://jeiel85.github.io/mvp-list/2026-12-24_180424-gpx-profile-studio/) |
 | 2026-12-24 | [답장 선반](#2026-12-24_120224-reply-shelf) | 정리됨 | 1 | 2,073 | 28 | 8 / 10 | [데모](https://jeiel85.github.io/mvp-list/2026-12-24_120224-reply-shelf/) |
@@ -96,6 +97,46 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 | 2026-12-02 | [슬롭린트](#2026-12-02-slop-lint) | 실패 | 0 | 191 | - | 0 / 0 | - |
 | 2026-12-01 | [살림장부](#2026-12-01_231340-pocket-ledger) | 보관 | 1 | 1,794 | 18 | 9 / 6 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01_231340-pocket-ledger/) · [저장소](https://github.com/jeiel85/mvp-pocket-ledger) |
 | 2026-12-01 | [보표런](#2026-12-01-sight-reading-sprint) | 보관 | 2 | 2,112 | 14 | 3 / 0 | [데모](https://jeiel85.github.io/mvp-list/2026-12-01-sight-reading-sprint/) · [저장소](https://github.com/jeiel85/mvp-sight-reading-sprint) |
+
+<a id="2027-01-02_120424-keymap-drill"></a>
+## 키맵 드릴 (`keymap-drill`)
+
+> 디자이너와 개발자가 매일 쓰는 앱의 단축키를 실제 키 입력으로 5분씩 연습하고 체득하는 웹 트레이너.
+
+- **상태**: 진행 중
+- **누구를 위해**: VS Code·Figma·Blender처럼 매일 쓰는 도구의 단축키를 외워 마우스 없이 작업하고 싶은 주니어 개발자, 디자이너, 3D 아티스트
+- **수익 가설**: 앱별 단축키 인쇄용 치트시트 팩과 사용자 정의 덱을 한 번 구매하거나 팁으로 판매한다. 매일 연습 기록이 브라우저에 쌓여 재방문율이 높고, 시험 기간이나 팀 온보딩 때 여러 팩을 살 이유가 생긴다.
+- **출처**: anomalyco/switchblade (https://github.com/anomalyco/switchblade)
+- **규모**: 파일 9개 · 코드 2,553줄 · 26 unit tests passed with node --test app/. Browser smoke at 375px clicked 9/9 home buttons with empty loadErrors and clickErrors. An extra Playwright run (removed afterward) verified drill wrong/correct/auto-advance, hint/reveal, summary, retry-missed, persistence after reload, platform toggle, cheat sheet, and custom deck create/validate/edit/delete.
+
+**작업 이력**
+
+1. `2027-01-02_120424` 트렌드에서 새로 만듦 — 완료
+
+**최근 작업에서 된 것**
+
+- VS Code(20)·Figma(19)·Blender(19) 내장 단축키 덱과 Mac/Windows 보조키 전환(표시·판정 모두)
+- 실제 keydown 키 조합 캡처 드릴 모드: 브라우저 기본 동작 차단, 키캡 피드백, 오답/정답 보기 시 세션 내 1회 재출제
+- 힌트(보조키 개수·첫 보조키)와 정답 보기, 틀린 단축키 목록, 세션 요약(첫 시도 정답률·총 시도·시간·연속 학습)
+- 간격 반복 복습 큐(복습 대기 → 새 단축키 → 예정 순), 단축키별 숙련도 0~5 레벨과 10분/1일/3일/7일/21일 간격
+- localStorage에 플랫폼·진도·연속 학습·커스텀 덱 저장(로그인·추적·네트워크 없음)
+- 플랫폼별 치트시트 보기와 인쇄용 스타일(2단 인쇄, 인쇄 시 버튼·UI 숨김)
+- 커스텀 덱 생성·편집·이름 변경·삭제, 키 조합 실제 캡처 또는 직접 입력, 이름/중복/형식 검증 메시지
+- 375px 모바일 우선 반응형 UI, 키보드 포커스 이동, aria-live 피드백, 한국어 UI와 lang/title
+
+**남은 것**
+
+- 터치 기기에서 화면 키보드/보기로 답을 고르는 대체 입력 없음(힌트·정답 보기로만 진행 가능)
+- 진도 초기화 버튼, 덱 가져오기/내보내기, 계정 동기화 없음
+- 브라우저/OS가 먼저 가로채는 단축키(예: 일부 Ctrl+W)는 막지 못할 수 있고 Numpad·마우스 클릭 조합은 미지원
+- 내장 덱은 널리 알려진 기본 키맵 기준이라 도구 버전·사용자 설정에 따라 다를 수 있음(특히 Blender의 Mac 키맵)
+- 실제 스크린 리더와 다양한 브라우저에서의 접근성 검증은 하지 못함
+
+**다음에 할 일**
+
+- 유료 단축키 팩 스토어: 직군·앱별 큐레이션 덱(터미널, 영상 편집, 디자인 시스템 등)과 인쇄용 PDF 치트시트를 묶어 일회 구매로 판매
+- 팀 온보딩 플랜: 공유 덱 링크, 신입 온보딩 미션, 관리자 진도 대시보드를 묶어 팀 좌석 단위 과금
+- 계정 동기화와 습관 리텐션: 기기 간 진도 동기화, 매일 알림·주간 약점 리포트·연속 학습 배지로 재방문을 구독으로 전환
 
 <a id="2027-01-02-studio-year-wall"></a>
 ## 작업실 연간 벽 (`studio-year-wall`)
@@ -956,7 +997,7 @@ hermes-a1의 MVP 봇(`nightly-mvp`, 하루 3번 06·12·18시)이 만든 앱과 
 
 > 인디 앱 개발자가 요금제 A/B 테스트 숫자를 넣으면 지금 배포할지, 더 기다릴지, 되돌릴지 근거와 함께 판정받는다.
 
-- **상태**: 진행 중
+- **상태**: 정리됨
 - **누구를 위해**: 가격 페이지 개편이나 페이월 A/B 테스트를 돌리는 1인 앱·사스 개발자. 특히 통계 전문가 없이 적은 트래픽으로 배포 여부를 결정해야 하는 인디 해커.
 - **수익 가설**: 핵심 판정 계산기는 무료로 열고, 실험 여러 개 저장·시나리오 나란히 비교·결정 로그 CSV 내보내기·인쇄용 판정 카드 템플릿을 묶은 '스튜디오 팩'을 1회 결제(예: $12, Gumroad 링크)로 판매. 결정이 필요할 때마다 다시 찾는 도구이고, 가격 실험을 하는 개발자는 이미 지불 의향이 검증된 사용자다.
 - **출처**: adaptyteam/paywall-expert (https://github.com/adaptyteam/paywall-expert)

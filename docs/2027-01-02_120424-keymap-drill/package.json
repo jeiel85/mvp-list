@@ -1,0 +1,6 @@
+{
+  "name": "keymap-drill",
+  "private": true,
+  "type": "module",
+  "description": "단축키를 실제 키 입력으로 연습하는 오프라인 웹 트레이너"
+}
