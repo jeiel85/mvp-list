@@ -3547,7 +3547,7 @@
   "monetization": "기본 기록은 무료로 두고, 축제·마을 단위 보고서용 인쇄 템플릿과 일괄 내보내기 기능을 1회 결제(약 9달러) 언락으로 판매한다. 벽화 축제와 지자체 기록 사업은 보조금·용역 보고에 쓸 공식 문서가 필요해 지불 의사가 분명하다.",
   "source": "https://mackgrenfell.com/berlin-wall",
   "inspired_by": "Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti",
-  "state": "진행 중",
+  "state": "정리됨",
   "fail_reason": "",
   "runs": [
    {
@@ -3588,8 +3588,9 @@
   ],
   "kept": false,
   "repo": null,
-  "prune_after": "2027-01-02",
-  "demo": "https://jeiel85.github.io/mvp-list/2026-12-25_180221-wall-mural-fieldlog/"
+  "prune_after": "",
+  "demo": "https://jeiel85.github.io/mvp-list/2026-12-25_180221-wall-mural-fieldlog/",
+  "archived": true
  },
  {
   "date": "2026-12-26",
@@ -4790,5 +4791,63 @@
   "repo": null,
   "prune_after": "2027-01-10",
   "demo": "https://jeiel85.github.io/mvp-list/2027-01-02_120424-keymap-drill/"
+ },
+ {
+  "date": "2027-01-02",
+  "dir": "2027-01-02_180224-pipeline-hazard-lab",
+  "slug": "pipeline-hazard-lab",
+  "title": "파이프라인 해저드 실험실",
+  "one_liner": "컴퓨터구조를 공부하는 학생과 엔지니어가 직접 작성한 명령어를 한 사이클씩 돌려 데이터 해저드, 전방전달, 스톨, 비순차 실행을 눈으로 확인하는 브라우저 실습실",
+  "target_user": "컴퓨터구조 과목을 수강 중인 학부생, 임베디드·성능 엔지니어 면접을 준비하는 취업 준비생, CPU 파이프라인을 처음 가르치려는 조교",
+  "monetization": "무료로 기본 단계별 시뮬레이터를 제공하고, 해저드 유형별 40개 도전 과제와 인쇄용 실습 워크시트를 담은 일회성 '시험 대비 팩'을 소액 결제로 판매한다. Show HN의 높은 참여도와 통계·구조 과목의 반복 학습 수요가 구매 근거다.",
+  "source": "https://ooopsie.dev/",
+  "inspired_by": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+  "state": "진행 중",
+  "fail_reason": "",
+  "runs": [
+   {
+    "run": "2027-01-02_180224",
+    "job": "trend",
+    "status": "done",
+    "tests": "yes",
+    "smoke": "yes"
+   }
+  ],
+  "commits": [
+   "2027-01-02 18:28 MVP 2027-01-02_180224 (trend): pipeline-hazard-lab"
+  ],
+  "files": 17,
+  "code_lines": 3113,
+  "tests": "53",
+  "test_summary": "node --test app/: 53 tests passed, 0 failed (parser, in-order, OoO, challenges, share). Headless Chromium smoke: loadErrors=[], clickErrors=[], external=[], 10 buttons / 8 clicked. 추가 Playwright 점검: 375px/1100px 가로 넘침 없음, 콘솔·페이지 오류 없음.",
+  "done": [
+   "RISC 스타일 어셈블리 편집기(예제 5종, 줄 단위 한국어 파싱 오류, nop/레이블/주석 지원)",
+   "순차 5단계(IF/ID/EX/MEM/WB) 파이프라인 SVG 다이어그램, 셀 클릭·키보드로 사이클 이동",
+   "전방전달·스톨 토글로 데이터 해저드, 버블(ST), 전방전달(F), 분기 플러시(X) 시각화 및 해저드 무시 경고",
+   "순차/비순차 실행 전환과 ROB 패널(대기·실행·완료, 의존성/스토어 대기, 커밋/플러시 이벤트, 최대 ROB 사용량)",
+   "처음/이전/자동 실행/다음/끝 스텝 컨트롤, 사이클 카운터, 사이클별 이벤트·32개 레지스터 상태·메모리 접근 표시",
+   "도전 과제 4종(목표 사이클 + 기대 레지스터 검증, 과제별 참고 해법으로 목표 달성 확인, 달성 현황 저장)",
+   "localStorage 자동 저장·복원, URL 해시(#p=) 링크 공유(클립보드 차단 시 수동 복사 fallback), JSON 내보내기",
+   "모바일 우선 반응형(375px) + 데스크톱(700px 이상) 레이아웃, 순수 HTML/CSS/JS·무빌드·무외부요청",
+   "잘못된 경로 스토어가 메모리를 오염시키지 않도록 스토어 커밋 시점 기록, 로드는 앞선 스토어 커밋 대기"
+  ],
+  "not_done": [
+   "도전 과제는 4개만 제공(계획한 해저드 유형별 40개 과제 팩과 인쇄용 실습 워크시트 미구현)",
+   "JSON 내보내기는 있으나 JSON 가져오기 UI 없음(공유는 URL 해시로만 불러오기 가능)",
+   "비순차 모델은 단일 발급, not-taken 예측, 고정 ROB 크기 8만 지원(ROB 크기 조절·다중 발급·예측기·스토어 버퍼 설정 없음)",
+   "순차 모델은 분기 해결 EX 단순화, 지연 슬롯·다중 사이클 연산 없음",
+   "메모리 1024바이트 고정, 워드 단위 lw/sw만 지원, 데이터 영역 초기값 편집 UI 없음",
+   "$t0/a0 등 ABI 레지스터 별칭 미지원",
+   "헤드리스 환경에 한국어 글꼴이 없어 실제 기기에서의 글꼴 렌더링은 육안 확인하지 못함"
+  ],
+  "next": [
+   "유료 '시험 대비 팩'의 핵심인 해저드 유형별 40개 도전 과제와 인쇄용 워크시트(PDF/인쇄 CSS)를 추가해 결제 가치를 만든다.",
+   "JSON 가져오기와 교사용 과제 묶음 공유(URL/파일)를 넣어 수업 배포와 오프라인 채점 흐름을 완성한다.",
+   "비순차 모델에 ROB 크기 조절, 다중 발급, 간단한 분기 예측기를 추가해 면접·시험 대비 심화 콘텐츠로 확장한다."
+  ],
+  "kept": false,
+  "repo": null,
+  "prune_after": "2027-01-10",
+  "demo": "https://jeiel85.github.io/mvp-list/2027-01-02_180224-pipeline-hazard-lab/"
  }
 ]

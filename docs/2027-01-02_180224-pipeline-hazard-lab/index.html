@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="어셈블리 명령어를 한 사이클씩 실행하며 데이터 해저드, 전방전달, 스톨, 비순차 실행을 눈으로 확인하는 무료 브라우저 실습실">
+  <meta name="color-scheme" content="light">
+  <title>파이프라인 해저드 실험실</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="hero">
+    <svg class="hero-mark" viewBox="0 0 120 36" role="img" aria-label="5단계 파이프라인 아이콘">
+      <rect x="1" y="6" width="20" height="24" rx="4" fill="#2f5fd0"></rect>
+      <rect x="25" y="6" width="20" height="24" rx="4" fill="#1f8a5b"></rect>
+      <rect x="49" y="6" width="20" height="24" rx="4" fill="#b9681b"></rect>
+      <rect x="73" y="6" width="20" height="24" rx="4" fill="#6b4bb8"></rect>
+      <rect x="97" y="6" width="20" height="24" rx="4" fill="#b03a48"></rect>
+      <path d="M21 18h4M45 18h4M69 18h4M93 18h4" stroke="#1c2430" stroke-width="2"></path>
+    </svg>
+    <div>
+      <h1>파이프라인 해저드 실험실</h1>
+      <p class="hero-sub">직접 쓴 RISC 스타일 명령어를 한 사이클씩 돌려 데이터 해저드, 전방전달, 스톨, 비순차 실행을 눈으로 확인하세요. 설치도 로그인도 필요 없습니다.</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="card" aria-labelledby="setup-title">
+      <div class="card-head">
+        <h2 id="setup-title"><span class="step">1</span> 프로그램과 실습 설정</h2>
+        <span id="save-state" class="pill">자동 저장</span>
+      </div>
+
+      <div class="row two">
+        <label class="field">
+          <span>예제 프로그램</span>
+          <select id="sample-select"></select>
+        </label>
+        <fieldset class="segmented">
+          <legend>실행 방식</legend>
+          <label><input type="radio" name="mode" value="inorder" checked><span>순차 실행</span></label>
+          <label><input type="radio" name="mode" value="ooo"><span>비순차 실행</span></label>
+        </fieldset>
+      </div>
+      <p id="sample-hint" class="note"></p>
+
+      <fieldset class="toggles">
+        <legend>실습 설정</legend>
+        <label class="switch"><input type="checkbox" id="forwarding-toggle" checked><span class="track" aria-hidden="true"></span><span>전방전달 (Forwarding)</span></label>
+        <label class="switch"><input type="checkbox" id="stalls-toggle" checked><span class="track" aria-hidden="true"></span><span>스톨 삽입 (Hazard Detection)</span></label>
+      </fieldset>
+      <p id="config-note" class="note"></p>
+
+      <label class="field block">
+        <span>어셈블리 프로그램
+          <small>add, sub, and, or, addi, li, mv, lw, sw, beq, bne, nop · 레지스터 x0~x31 · 레이블 <code>loop:</code></small>
+        </span>
+        <textarea id="program-editor" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="editor-help parse-errors"></textarea>
+      </label>
+      <p id="editor-help" class="note">메모리 초기값: 0x100=10, 0x104=20, 0x108=30, 0x10C=40 (그 외 0). 주석은 <code>#</code> 또는 <code>;</code> 뒤에 씁니다. 빈 줄과 레이블은 사이클에 포함되지 않습니다.</p>
+      <div id="parse-errors" class="errors" role="alert" hidden></div>
+
+      <div class="actions">
+        <button id="run-btn" type="button" class="primary">적용하고 실행</button>
+        <span id="dirty-note" class="note" hidden>수정됨 — “적용하고 실행”을 누르거나 Ctrl+Enter를 누르세요.</span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="timeline-title">
+      <div class="card-head">
+        <h2 id="timeline-title"><span class="step">2</span> 사이클별 파이프라인</h2>
+        <span id="mode-badge" class="pill"></span>
+      </div>
+
+      <div class="status-row">
+        <div class="cycle-box">
+          <span class="cycle-label">현재 사이클</span>
+          <strong id="cycle-counter">– / –</strong>
+        </div>
+        <div id="metrics" class="metrics" aria-live="polite"></div>
+      </div>
+
+      <div class="controls" role="group" aria-label="사이클 재생 컨트롤">
+        <button id="reset-btn" type="button" aria-label="처음 사이클로">⏮ 처음</button>
+        <button id="back-btn" type="button" aria-label="이전 사이클">◀ 이전</button>
+        <button id="play-btn" type="button" class="primary" aria-pressed="false">▶ 자동 실행</button>
+        <button id="fwd-btn" type="button" aria-label="다음 사이클">다음 ▶</button>
+        <button id="end-btn" type="button" aria-label="마지막 사이클로">끝 ⏭</button>
+      </div>
+
+      <div id="instr-key" class="instr-key" aria-label="명령어 번호와 코드"></div>
+      <div id="diagram-wrap" class="diagram-wrap" tabindex="0" role="group" aria-label="파이프라인 다이어그램. 좌우 화살표 키로 사이클을 이동할 수 있습니다."></div>
+      <div id="diagram-status" class="sr-only" role="status" aria-live="polite"></div>
+      <div id="legend" class="legend" aria-label="단계 범례"></div>
+      <p class="note" id="diagram-help">칸을 누르면 그 사이클로 이동합니다. 현재 사이클은 세로로 강조되고, 초점을 맞추면 ←/→ 키로도 이동할 수 있습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="details-title">
+      <h2 id="details-title"><span class="step">3</span> 이번 사이클에서 무슨 일이?</h2>
+      <div class="detail-grid">
+        <div>
+          <h3>사이클 이벤트</h3>
+          <ul id="events-list" class="events"></ul>
+        </div>
+        <div>
+          <h3>레지스터 상태 <small>(노란 표시 = 이번 사이클에 변경)</small></h3>
+          <div id="reg-grid" class="reg-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card rob-card" id="rob-card" aria-labelledby="rob-title" hidden>
+      <div class="card-head">
+        <h2 id="rob-title">리오더 버퍼 (ROB) 현황</h2>
+        <span class="pill accent">비순차 실행 전용</span>
+      </div>
+      <p class="note">명령은 프로그램 순서대로 ROB에 들어가고(디스패치), 피연산자가 준비된 것부터 비순차로 실행되며, ROB 머리부터 순서대로 커밋됩니다. 로드 지연은 3사이클, 분기는 not-taken으로 예측합니다. ROB 크기는 8입니다.</p>
+      <div id="rob-committed" class="rob-committed"></div>
+      <div id="rob-list" class="rob-list"></div>
+    </section>
+
+    <section class="card" aria-labelledby="summary-title">
+      <h2 id="summary-title"><span class="step">4</span> 실행 요약</h2>
+      <dl id="summary-grid" class="summary-grid"></dl>
+      <p id="summary-warning" class="warning" hidden></p>
+      <p id="memory-note" class="note"></p>
+    </section>
+
+    <section class="card challenge" aria-labelledby="challenge-title">
+      <h2 id="challenge-title"><span class="step">5</span> 도전 과제</h2>
+      <p class="note">주어진 프로그램을 고쳐 목표 사이클 이하로 줄이세요. 결과 레지스터가 기대값과 다르면 명령어를 지워서 통과할 수 없습니다.</p>
+      <div class="row challenge-row">
+        <label class="field grow">
+          <span>과제 선택</span>
+          <select id="challenge-select"></select>
+        </label>
+        <button id="challenge-start" type="button">도전 시작</button>
+        <button id="challenge-check" type="button" class="primary">정답 확인</button>
+      </div>
+      <div id="challenge-info" class="challenge-info">
+        <p id="challenge-desc" class="note"></p>
+        <p id="challenge-hint" class="note hint" hidden></p>
+        <p id="challenge-status" class="challenge-status" role="status" aria-live="polite"></p>
+      </div>
+      <ul id="challenge-list" class="solved-list" aria-label="과제 달성 현황"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="share-title">
+      <h2 id="share-title"><span class="step">6</span> 저장과 공유</h2>
+      <p class="note">작성한 프로그램과 설정은 이 브라우저의 localStorage에 자동 저장됩니다. 링크나 JSON으로 다른 기기나 친구에게 보낼 수 있고, 모두 브라우저 안에서만 처리됩니다.</p>
+      <div class="actions">
+        <button id="copy-link-btn" type="button">링크 복사</button>
+        <button id="export-json-btn" type="button">JSON 내보내기</button>
+      </div>
+      <div id="share-notice" class="share-notice" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>파이프라인 해저드 실험실 · 모든 계산은 브라우저 안에서, 서버·로그인·추적 없음</p>
+  </footer>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
